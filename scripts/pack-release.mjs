@@ -27,7 +27,12 @@ export const DEFAULT_BASE = `https://github.com/Pactwright/Pactwright-Kit/releas
 
 const args = process.argv.slice(2);
 const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
-const base = (flag("--base") ?? DEFAULT_BASE).replace(/\/+$/, "");
+const withoutTrailingSlashes = (url) => {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === "/") end--;
+  return url.slice(0, end);
+};
+const base = withoutTrailingSlashes(flag("--base") ?? DEFAULT_BASE);
 const out = resolve(flag("--out") ?? join(ROOT, "release"));
 
 /** Directory, and how its staging copy is prepared. Order does not matter: URLs are computed up front. */

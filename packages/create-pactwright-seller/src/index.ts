@@ -135,7 +135,7 @@ export const settings = {
 }
 
 function packageJson(name: string, target: string, kit: string | undefined, packages: string | undefined): Record<string, unknown> {
-  const base = (packages ?? RELEASE_BASE).replace(/\/+$/, "");
+  const base = withoutTrailingSlashes(packages ?? RELEASE_BASE);
   const dep = (pkg: string) => (kit ? `link:${relative(target, join(kit, "packages", pkg)) || "."}` : `${base}/pactwright-${pkg}-${VERSION}.tgz`);
   return {
     name,
@@ -152,6 +152,13 @@ function packageJson(name: string, target: string, kit: string | undefined, pack
     },
     devDependencies: { "@types/express": "^5.0.0" },
   };
+}
+
+/** A loop, not a regular expression: `/\/+$/` backtracks badly on a long run of slashes. */
+function withoutTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === "/") end--;
+  return url.slice(0, end);
 }
 
 function readmeValues(name: string, options: ScaffoldOptions, kit: string | undefined): Record<string, string> {
