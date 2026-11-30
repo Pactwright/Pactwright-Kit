@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-11-30 |
-| Progress | **56 / 63 tasks (89%)** |
+| Progress | **57 / 64 tasks (89%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 20 | 17 | 85% |
+| Phase 3 — Kit | 21 | 18 | 86% |
 | Phase 4 — Verifier | 15 | 14 | 93% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
@@ -59,7 +59,8 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-18** Drop `shardId` from `CertificateSchema` and the ARCHITECTURE copy (#86 + #89, 2026-10-29) — wave · T · S-04
 - [x] **K-19** State the four MCP behaviour hints on every tool, from what the handler actually does — wave · T · K-11 · FR-I2 · Done when: `ToolDefinition` requires all four so a tool cannot compile without them, and `mcp.test.ts` asserts each value on the `tools/list` wire (`feat/mcp-tool-annotations`, 2026-11-05)
 - [x] **K-20** `pactwright envelope`: load a verdict envelope from a reference, a URL or a file and report every check — wave · M · K-12 · kit#158 · `feat/cli-envelope` (2026-11-30)
-- [ ] **K-17** Publish `@pactwright/*` 0.1.0 to npm — core · T · K-16 — reopened: `@pactwright/*` is not on npm (E404); needs the npm scope (F-01) and a token
+- [x] **K-21** `create-pactwright-seller`: scaffold a seller with one pact-protected route — core · M · K-15 · `feat/create-seller` (2026-11-30) · Installs from npm only once K-17 lands; until then `--kit` links a built checkout
+- [ ] **K-17** Publish `@pactwright/*` 0.1.0 to npm — core · T · K-16 — reopened: `@pactwright/*` is not on npm (E404); needs the npm scope (F-01) and a token. **2026-11-30:** a second blocker, found while scaffolding a seller: `@pactwright/seller` depends on `@accensa/sdk` and `@pactwright/cli` on `@witness/core`, both `workspace:*` packages vendored here and marked `private`, so a published `@pactwright/seller` would name a dependency that is not on npm. Publishing needs those two bundled into the packages that use them, or published under a Pactwright name with their licences
 
 ## Phase 4 — Verifier
 
@@ -121,6 +122,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-11-30 | `feat/create-seller` | K-21 (new, `[x]`), K-17 note | `create-pactwright-seller <directory>` writes an Express server with one pact-protected route, `src/settings.ts` (mode, price, route), `.env.example` and a README that says what to change and what must be true before taking a payment. The template is real code, not text: the package's tests import it and get a 402 with pact terms from it. It refuses a non-empty directory, a bad price, route, mode or name, a `--kit` that is not a Kit or is not built, and writes nothing when it refuses. Running a generated project for real found a defect that predates it: `examples/seller-express` could not start under plain Node either, because the vendored `@accensa/sdk` wrapper exported TypeScript source whose imports name `.js` files and its build emitted declarations only. The wrapper (`package.json`, `tsconfig.build.json`; no vendored source touched) now emits JavaScript and exports it. After that a generated project installs with `--kit`, starts, answers `/health`, answers an unpaid call with 402 and the `pact` scheme terms, and its startup check reports a missing USDC trustline on the test account. K-17 is still open: nothing is on npm, nobody is logged in to npm on the machine this ran on, and K-17 now records a second blocker (the two vendored `workspace:*` dependencies). 21 new tests; suite 477 passed, 3 skipped. |
 | 2026-11-30 | `feat/cli-envelope` | K-20 (new, `[x]`) | kit#158. `pactwright verify` says valid or not; `pactwright envelope` says who signed, what was decided, and the result of each check on its own line: schema, proof hash, signature, and the reference hash when a `verdict-v1 sha256=… uri=…` reference is given. The reference hash passes against either meaning it has had, Witness's proof hash (today) or the hash of the canonical signed envelope (ADR-018, proposed), and the line says which matched. `--expect-verifier` takes a G address or hex. `--expect-pact` was added beyond the issue because the need is real: on 2026-11-30 the hosted verifier answered `/v1/envelopes/6a01ac1b…`, the hash recorded on-chain for pact `40725564…`, with a validly signed envelope for pact `2bda4ddd…`, which is the collision ADR-018 describes. Loading failures each have their own sentence (404, other status, timeout, unreachable, not JSON, empty, missing file, a `urn:` reference with nowhere to fetch from); plain `http` is refused. Tested against that real envelope as a fixture, so the signature check runs on bytes a real verifier produced: 17 tests, suite 473 passed / 3 skipped. `vendor/witness-core` is untouched. |
 | 2026-11-30 | `docs/readme-plain-language` | — | README rewritten in plainer language: emoji and title case removed from headings, dashes and decorative bold replaced, a few staged sentences stated directly. No fact, number or link target changed except the in-page anchors that followed the heading names, and two links to headings that live in `docs/OVERVIEW.md` ("What Supported means here", "The hosted verifier"), which pointed at this file and went nowhere. |
 | 2026-11-09 | `chore/update-readme-brand` | — | Update README header and brand asset to use the canonical transparent mark matching the organization profile avatar. |
