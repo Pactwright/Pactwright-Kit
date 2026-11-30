@@ -189,6 +189,24 @@ importers:
         specifier: ^4.1.0
         version: 4.6.7
 
+  packages/create-pactwright-seller:
+    devDependencies:
+      '@pactwright/core':
+        specifier: workspace:*
+        version: link:../core
+      '@pactwright/seller':
+        specifier: workspace:*
+        version: link:../seller
+      '@types/express':
+        specifier: ^5.0.0
+        version: 5.0.6
+      '@x402/core':
+        specifier: 2.28.0
+        version: 2.28.0
+      express:
+        specifier: ^5.1.0
+        version: 5.3.0
+
   packages/mcp:
     dependencies:
       '@modelcontextprotocol/sdk':

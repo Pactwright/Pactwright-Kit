@@ -294,6 +294,16 @@ are not wired to a pact read or a dispute submission and refuse instead of answe
 ([`packages/mcp/src/tools/get-pact.ts`](packages/mcp/src/tools/get-pact.ts),
 [`dispute.ts`](packages/mcp/src/tools/dispute.ts)).
 
+**Starting a seller.** `create-pactwright-seller <directory>` writes a small Express server with one
+pact-protected route, an `.env.example` and a README: `--mode exact-refund|escrow`, `--price`, `--route`.
+The `@pactwright/*` packages are not on npm yet (K-17), so for now pass `--kit <path>` to link them from
+a built checkout of this repo:
+
+```bash
+pnpm install && pnpm build
+node packages/create-pactwright-seller/dist/index.js ../my-shop --kit .
+```
+
 **Checking a verdict yourself.** `pactwright envelope <reference | https-url | file>` loads a verdict
 envelope and prints the verifier, the decision and the result of each check (schema, proof hash,
 signature, and the reference hash when you give a reference). `--expect-verifier <G… | hex>` and
