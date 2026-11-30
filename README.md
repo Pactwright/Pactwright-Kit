@@ -284,7 +284,7 @@ x402 route into a pact-protected route. Runnable examples:
 
 **Agent and MCP.** `@pactwright/agent` exposes find, buy, await and certificate, plus metered sessions;
 `@pactwright/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
-`get_certificate`; `@pactwright/cli` exposes `pactwright verify`, `pact`, `agent-create`,
+`get_certificate`; `@pactwright/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
 `agent-topup`.
 
 Every MCP tool states the four behaviour hints a host warns users from (`readOnlyHint`,
@@ -293,6 +293,12 @@ fifth tool cannot be added without saying what it does. `pactwright_get_pact` an
 are not wired to a pact read or a dispute submission and refuse instead of answering
 ([`packages/mcp/src/tools/get-pact.ts`](packages/mcp/src/tools/get-pact.ts),
 [`dispute.ts`](packages/mcp/src/tools/dispute.ts)).
+
+**Checking a verdict yourself.** `pactwright envelope <reference | https-url | file>` loads a verdict
+envelope and prints the verifier, the decision and the result of each check (schema, proof hash,
+signature, and the reference hash when you give a reference). `--expect-verifier <G… | hex>` and
+`--expect-pact <id>` fail the run when the envelope was signed by a different key or is about a
+different pact. It exits 1 when any check fails.
 
 **Verifier HTTP API.**
 
