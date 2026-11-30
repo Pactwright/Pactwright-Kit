@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Keypair } from "@pactwright/core";
 import type { FacilitatorClient } from "@x402/core/server";
-import { main, parseArgs, problemWith, scaffold, type ScaffoldOptions } from "../src/index.ts";
+import { main, parseArgs, problemWith, RELEASE_BASE, scaffold, type ScaffoldOptions } from "../src/index.ts";
 import { createApp } from "../template/src/index.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -50,17 +50,20 @@ describe("scaffold", () => {
 
     const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
     expect(pkg.name).toBe("my-shop");
-    expect(pkg.dependencies["@pactwright/seller"]).toBe("^0.1.0");
+    // Not on npm: the default is the release tarball, by URL.
+    expect(pkg.dependencies["@pactwright/seller"]).toBe(`${RELEASE_BASE}/pactwright-seller-0.1.0.tgz`);
+    expect(pkg.dependencies["@pactwright/core"]).toBe(`${RELEASE_BASE}/pactwright-core-0.1.0.tgz`);
     expect(readFileSync(join(o.directory, ".gitignore"), "utf8")).toContain(".env");
   });
 
-  it("fills the README and says plainly that the packages are not on npm yet", () => {
+  it("fills the README and says where the packages come from", () => {
     const o = opts({ mode: "escrow", route: "/summarize" });
     scaffold(o);
     const readme = readFileSync(join(o.directory, "README.md"), "utf8");
     expect(readme).toContain("# my-shop");
     expect(readme).toContain("`GET /summarize`");
-    expect(readme).toContain("not on npm yet");
+    expect(readme).toContain("release tarballs on GitHub");
+    expect(readme).toContain("npm install");
     expect(readme).toContain("Escrow mode");
     expect(readme).not.toMatch(/\{\{\w+\}\}/);
   });
@@ -76,6 +79,17 @@ describe("scaffold", () => {
     const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
     expect(pkg.dependencies["@pactwright/seller"]).toMatch(/^link:.*packages\/seller$/);
     expect(readFileSync(join(o.directory, "README.md"), "utf8")).toContain("pnpm install");
+  });
+
+  it("takes the tarballs from another base when given one, and refuses a base that is not a URL", () => {
+    const o = opts({ packages: "file:///tmp/mirror/" });
+    expect(scaffold(o).ok).toBe(true);
+    const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
+    expect(pkg.dependencies["@pactwright/seller"]).toBe("file:///tmp/mirror/pactwright-seller-0.1.0.tgz");
+
+    expect(problemWith(opts({ packages: "../somewhere" }))).toContain("--packages must be");
+    expect(problemWith(opts({ packages: "http://insecure.example" }))).toContain("--packages must be");
+    expect(problemWith(opts({ packages: "https://mirror.example", kit: "/x" }))).toContain("give one");
   });
 
   it("refuses a directory that is not a Kit, and a Kit that is not built, before writing anything", () => {
@@ -155,7 +169,7 @@ describe("command line", () => {
     const dir = join(tmp(), "shop");
     expect(main([dir], io)).toBe(0);
     expect(out.join("\n")).toContain("Created 6 files");
-    expect(out.join("\n")).toContain("not on npm yet");
+    expect(out.join("\n")).toContain("npm install");
 
     expect(main([dir], io)).toBe(1);
     expect(err.join("\n")).toContain("is not empty");

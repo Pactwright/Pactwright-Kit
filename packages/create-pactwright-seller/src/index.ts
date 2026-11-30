@@ -12,6 +12,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const VERSION = "0.1.0";
 
+/**
+ * Where the `@pactwright/*` tarballs for this version are served. The packages are not on npm (K-17), so a
+ * scaffolded project depends on the release tarballs by URL; `--packages` points it at a mirror.
+ */
+export const RELEASE_BASE = `https://github.com/Pactwright/Pactwright-Kit/releases/download/v${VERSION}`;
+
 export interface ScaffoldOptions {
   /** Where to write. Must not exist, or must be an empty directory. */
   directory: string;
@@ -20,8 +26,10 @@ export interface ScaffoldOptions {
   price: string;
   /** The path buyers call, starting with `/`. */
   route: string;
-  /** A local Pactwright-Kit checkout to link `@pactwright/*` from, while the packages are not on npm. */
+  /** A local Pactwright-Kit checkout to link `@pactwright/*` from, for working on the Kit itself. */
   kit?: string;
+  /** Base URL of the release tarballs, when not the default GitHub release (a mirror, or local files). */
+  packages?: string;
   /** Where the template lives; tests point this at the source tree. */
   templateDir?: string;
 }
@@ -37,11 +45,12 @@ Options:
   --price <usdc>                   price per call, e.g. 0.25 (default: 0.25)
   --route <path>                   the path buyers call (default: /translate)
   --kit <path>                     link @pactwright/* from a local Pactwright-Kit checkout
+  --packages <url>                 take the @pactwright/* tarballs from this base URL
   --help, -h                       show this text
   --version, -v                    show the version
 
-The @pactwright packages are not on npm yet. Until they are, pass --kit so the
-project installs against a Kit checkout you have built (pnpm install && pnpm build).`;
+The project installs @pactwright/* from the release tarballs on GitHub, since the
+packages are not on npm. Use --kit to work against a Kit checkout you have built.`;
 
 const PRICE = /^(?:0|[1-9]\d*)(?:\.\d{1,7})?$/;
 const ROUTE = /^\/[A-Za-z0-9\-._~/]*$/;
@@ -55,6 +64,10 @@ export function problemWith(options: ScaffoldOptions): string | null {
   if (!PRICE.test(options.price) || Number(options.price) <= 0) return `--price must be a positive USDC amount with at most 7 decimals, like 0.25; got "${options.price}".`;
   if (!ROUTE.test(options.route)) return `--route must be a URL path starting with "/", like /translate; got "${options.route}".`;
   if (options.route === "/health") return `--route can't be /health: the server uses it to report that it is up.`;
+  if (options.kit && options.packages) return "--kit and --packages both say where @pactwright/* comes from; give one.";
+  if (options.packages !== undefined && !/^(https:\/\/|file:\/\/\/)\S+$/.test(options.packages)) {
+    return `--packages must be an https:// or file:/// base URL; got "${options.packages}".`;
+  }
   return null;
 }
 
@@ -96,7 +109,7 @@ export function scaffold(options: ScaffoldOptions): ScaffoldResult {
     renameSync(join(target, "env.example"), join(target, ".env.example"));
 
     writeFileSync(join(target, "src", "settings.ts"), settingsSource(options));
-    writeFileSync(join(target, "package.json"), JSON.stringify(packageJson(name, target, kit), null, 2) + "\n");
+    writeFileSync(join(target, "package.json"), JSON.stringify(packageJson(name, target, kit, options.packages), null, 2) + "\n");
     writeFileSync(join(target, "README.md"), fill(readFileSync(join(target, "README.md"), "utf8"), readmeValues(name, options, kit)));
   } catch (err) {
     return { ok: false, reason: `Could not write to ${target}: ${err instanceof Error ? err.message : String(err)}` };
@@ -121,8 +134,9 @@ export const settings = {
 `;
 }
 
-function packageJson(name: string, target: string, kit: string | undefined): Record<string, unknown> {
-  const dep = (pkg: string) => (kit ? `link:${relative(target, join(kit, "packages", pkg)) || "."}` : "^0.1.0");
+function packageJson(name: string, target: string, kit: string | undefined, packages: string | undefined): Record<string, unknown> {
+  const base = (packages ?? RELEASE_BASE).replace(/\/+$/, "");
+  const dep = (pkg: string) => (kit ? `link:${relative(target, join(kit, "packages", pkg)) || "."}` : `${base}/pactwright-${pkg}-${VERSION}.tgz`);
   return {
     name,
     version: "0.0.0",
@@ -149,7 +163,7 @@ function readmeValues(name: string, options: ScaffoldOptions, kit: string | unde
     install: kit ? "pnpm install" : "npm install",
     installNote: kit
       ? `\`@pactwright/*\` is linked from the Kit checkout at \`${kit}\`. If you move either directory, fix the \`link:\` paths in \`package.json\`.`
-      : "> **The `@pactwright/*` packages are not on npm yet**, so `npm install` fails today. Until they are published, re-run the scaffolder with `--kit <path to a built Pactwright-Kit checkout>` to link them locally.",
+      : "`@pactwright/*` is installed from the release tarballs on GitHub (see the URLs in `package.json`), because the packages are not on npm.",
     modeNote:
       options.mode === "escrow"
         ? "Escrow mode: the pact contract holds the buyer's money until the verifier's verdict, and you call `settle` to collect. `PACT_CONTRACT_ID` must be set."
@@ -176,12 +190,13 @@ export function parseArgs(args: string[]): Parsed {
     const arg = args[i] ?? "";
     if (arg === "--help" || arg === "-h") return { kind: "help" };
     if (arg === "--version" || arg === "-v") return { kind: "version" };
-    if (arg === "--mode" || arg === "--price" || arg === "--route" || arg === "--kit") {
+    if (arg === "--mode" || arg === "--price" || arg === "--route" || arg === "--kit" || arg === "--packages") {
       const value = args[++i];
       if (value === undefined || value.startsWith("--")) return { kind: "error", reason: `${arg} needs a value.` };
       if (arg === "--mode") options.mode = value as ScaffoldOptions["mode"];
       else if (arg === "--price") options.price = value;
       else if (arg === "--route") options.route = value;
+      else if (arg === "--packages") options.packages = value;
       else options.kit = value;
     } else if (arg.startsWith("-")) return { kind: "error", reason: `Unknown option ${arg}.` };
     else positional.push(arg);
@@ -221,11 +236,7 @@ export function main(args: string[], io: { log?: (m: string) => void; error?: (m
   log("");
   log("Next:");
   log(`  cd ${where}`);
-  if (result.linked) log("  pnpm install");
-  else {
-    log("  npm install        # fails today: @pactwright/* is not on npm yet");
-    log("                     # until it is, re-run with --kit <path to a built Pactwright-Kit checkout>");
-  }
+  log(result.linked ? "  pnpm install" : "  npm install");
   log("  cp .env.example .env   # then fill in SELLER_ADDRESS and SELLER_DELIVERY_KEY");
   log("  npm start");
   return 0;

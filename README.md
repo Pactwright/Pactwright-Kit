@@ -296,13 +296,18 @@ are not wired to a pact read or a dispute submission and refuse instead of answe
 
 **Starting a seller.** `create-pactwright-seller <directory>` writes a small Express server with one
 pact-protected route, an `.env.example` and a README: `--mode exact-refund|escrow`, `--price`, `--route`.
-The `@pactwright/*` packages are not on npm yet (K-17), so for now pass `--kit <path>` to link them from
-a built checkout of this repo:
+The `@pactwright/*` packages are not on npm (K-17). A scaffolded project installs them from the release
+tarballs on GitHub instead, by URL, so `npm install` works without a checkout of this repo. To work
+against a checkout you have built, pass `--kit <path>`:
 
 ```bash
 pnpm install && pnpm build
 node packages/create-pactwright-seller/dist/index.js ../my-shop --kit .
 ```
+
+`pnpm pack:release` builds those tarballs into `release/`: the eight packages plus the two vendored ones
+they depend on (`@witness/core`, `@accensa/sdk`), each with its own licence, with every `workspace:*`
+dependency rewritten to the URL of its sibling tarball.
 
 **Checking a verdict yourself.** `pactwright envelope <reference | https-url | file>` loads a verdict
 envelope and prints the verifier, the decision and the result of each check (schema, proof hash,
