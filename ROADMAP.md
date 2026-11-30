@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Last updated | 2026-11-09 |
+| Last updated | 2026-11-30 |
 | Progress | **55 / 62 tasks (89%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
@@ -120,6 +120,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-11-30 | `docs/readme-plain-language` | — | README rewritten in plainer language: emoji and title case removed from headings, dashes and decorative bold replaced, a few staged sentences stated directly. No fact, number or link target changed except the in-page anchors that followed the heading names, and two links to headings that live in `docs/OVERVIEW.md` ("What Supported means here", "The hosted verifier"), which pointed at this file and went nowhere. |
 | 2026-11-09 | `chore/update-readme-brand` | — | Update README header and brand asset to use the canonical transparent mark matching the organization profile avatar. |
 | 2026-11-08 | #177 | V-15 added `[x]` | Pre-launch review finding #2: a verdict request without a delivery receipt got a signed DENY at once. The challenge went to one global `SELLER_WEBHOOK_URL`, and with it unset (the hosted verifier) the verifier denied immediately, so anyone could refund any escrow pact after delivery. Now (ADR-020) DENY needs a `2xx` answer without a receipt from the pact's own seller at an endpoint the requester can't choose; no endpoint, no answer or an error is no verdict (`202 no_delivery_receipt`) and escrow falls to its silence policy. The global fallback is removed. PRD FR-V6 and ARCHITECTURE §5.1 updated. 6 new tests, 3 updated. |
 | 2026-11-08 | #176 | V-14 added `[x]` | Pre-launch review finding #1: `POST /v1/verdicts` signed attestations for whatever terms the caller sent, and `signVerdict` used a caller-supplied `conditionHash` without checking it against the condition it judged. A seller could get ALLOW for an easier condition; a buyer could sign its own "delivery receipt" and get DENY. The verifier now checks every request against the chain first (ADR-019): the condition hash and `pact_id` are recomputed, escrow pacts are read with `get_pact`, and the delivery key must be the seller account key or its `pactwright.delivery_key` data entry. Mismatches get 422, an unreadable chain 503, and nothing is signed. New config: `PACT_CONTRACT_ID`, `STELLAR_NETWORK_PASSPHRASE`. 13 new tests; the real reader was checked against testnet. |

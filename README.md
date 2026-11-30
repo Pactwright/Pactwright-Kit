@@ -15,8 +15,8 @@
 
 <p align="center">
   <a href="https://pactwright.github.io/docs/"><strong>Documentation</strong></a> ·
-  <a href="#-quick-start"><strong>Quick start</strong></a> ·
-  <a href="#-testnet-evidence"><strong>Evidence</strong></a> ·
+  <a href="#quick-start"><strong>Quick start</strong></a> ·
+  <a href="#testnet-evidence"><strong>Evidence</strong></a> ·
   <a href="https://github.com/Pactwright/Pactwright-studio/releases/download/v0.1.0-rc.1/brag.mp4"><strong>Watch Film (1080p)</strong></a> ·
   <a href="https://github.com/Pactwright/Pactwright-studio/releases/download/v0.1.0-rc.1/pactwright-product-flow.mp4"><strong>Product demo</strong></a>
 </p>
@@ -27,21 +27,21 @@
   </a>
 </p>
 
-> 🔊 **Turn sound on.** [Download or watch the full film (1080p, 60 fps, with music & sound)](https://github.com/Pactwright/Pactwright-studio/releases/download/v0.1.0-rc.1/brag.mp4)  
+> [Watch the full film (1080p, 60 fps, with music and sound)](https://github.com/Pactwright/Pactwright-studio/releases/download/v0.1.0-rc.1/brag.mp4)  
 > *One agent, four purchases, four different endings on Stellar testnet: paid pro rata for 3 of 4 pages, refunded for a tortilla recipe, refunded when nobody answered, and half refunded after a dispute.*
 >
-> 🎬 **Product demo (80 s):** [a real purchase through the hosted services](https://github.com/Pactwright/Pactwright-studio/releases/download/v0.1.0-rc.1/pactwright-product-flow.mp4). An escrow pact is opened on testnet, the Vercel-hosted verifier judges the delivered translation, `record_verdict` accepts its signature, the pact settles, and Studio shows the timeline. The terminal output is replayed from the run on 2026-11-03.
+> Product demo (80 s): [a real purchase through the hosted services](https://github.com/Pactwright/Pactwright-studio/releases/download/v0.1.0-rc.1/pactwright-product-flow.mp4). An escrow pact is opened on testnet, the Vercel-hosted verifier judges the delivered translation, `record_verdict` accepts its signature, the pact settles, and Studio shows the timeline. The terminal output is replayed from the run on 2026-11-03.
 
 > [!IMPORTANT]
 > **Testnet only, not published yet.** Every MVP scenario runs as real Stellar testnet transactions
 > through the Kit's own code, including full x402 purchases through Accensa's hosted facilitator, and
-> a verdict from the hosted verifier has been accepted on-chain ([evidence](#-testnet-evidence)).
+> a verdict from the hosted verifier has been accepted on-chain ([evidence](#testnet-evidence)).
 > Nothing is on npm: [`.github/workflows/release.yml`](.github/workflows/release.yml) still has its
-> publish line commented out (ROADMAP K-17). The safest first read is
-> [Testnet evidence](#-testnet-evidence), then
-> [What "Supported" means here](#what-supported-means-here) for what CI actually proves.
+> publish line commented out (ROADMAP K-17). Start with
+> [Testnet evidence](#testnet-evidence), then
+> [What "Supported" means here](docs/OVERVIEW.md#what-supported-means-here) for what CI proves.
 
-## 📖 Overview
+## Overview
 
 A pact is an AI agent's purchase held in escrow on Stellar. The buyer locks a cap, a verifier checks
 the delivery against a condition frozen before payment, and the seller is paid only what the verdict
@@ -53,28 +53,28 @@ the seller answers `402 Payment Required`, the agent pays in USDC and retries. O
 moved, though, the agent has no way to get it back if the delivery is wrong, partial or missing. The
 `pact` contract fixes that on-chain. To use it, an agent, a seller and a verifier each need code that
 speaks the same formats: they have to hash the condition the same way, sign the same bytes and agree
-on what a delivery receipt is. This kit is that shared code, so neither side re-implements the
-protocol and gets a byte wrong.
+on what a delivery receipt is. This kit is that shared code, so neither side has to re-implement
+the protocol and risk getting a byte wrong.
 
 What runs today is the path money takes: hashing that matches the contract byte for byte, the
 verifier's rules, receipt checks and signing, the contract client, and the seller's on-chain refund
 and settle hooks. All seven MVP scenarios plus two full x402 purchases have run end to end on testnet
-as 18 real transactions, [linked below](#-testnet-evidence). The rest — the agent's account
-sponsoring, the MCP tools and the CLI — is tested offline.
+as 18 real transactions, [linked below](#testnet-evidence). The rest (the agent's account
+sponsoring, the MCP tools and the CLI) is tested offline.
 
-How it is checked: `pnpm test` measured **418 passed | 3 skipped (421 tests) across 45 test files** on
+How it is checked: `pnpm test` measured 418 passed | 3 skipped (421 tests) across 45 test files on
 2026-10-30, the vendored Witness and Accensa suites included, and Merkle proofs are tested against
 Accensa's conformance vectors. A nightly workflow repeats the testnet run. The full documentation is
-at **[pactwright.github.io/docs](https://pactwright.github.io/docs/)**.
+at [pactwright.github.io/docs](https://pactwright.github.io/docs/).
 
 | Who | What they get from the kit |
 |---|---|
-| **Agent builders** | `@pactwright/agent` and `@pactwright/mcp`: find a seller, open a pact, wait for the verdict and keep the certificate. Available as a library or as tools an LLM agent can call |
-| **Sellers** | `@pactwright/seller`: one middleware call turns an x402 route into a pact-protected route with terms, delivery receipts and settlement |
-| **Verifier operators** | `services/verifier`: a model reads the delivery, deterministic rules decide, and every verdict is a signed, re-checkable envelope |
-| **Everyone** | `@pactwright/core`: the schemas, hashing, amounts and Merkle code all of the above share |
+| Agent builders | `@pactwright/agent` and `@pactwright/mcp`: find a seller, open a pact, wait for the verdict and keep the certificate. Available as a library or as tools an LLM agent can call |
+| Sellers | `@pactwright/seller`: one middleware call turns an x402 route into a pact-protected route with terms, delivery receipts and settlement |
+| Verifier operators | `services/verifier`: a model reads the delivery, deterministic rules decide, and every verdict is a signed, re-checkable envelope |
+| Everyone | `@pactwright/core`: the schemas, hashing, amounts and Merkle code all of the above share |
 
-The kit builds on six projects rather than inventing their formats:
+The kit reuses the formats of six projects:
 
 | Project | What the kit uses | How |
 |---|---|---|
@@ -85,7 +85,7 @@ The kit builds on six projects rather than inventing their formats:
 | [Ficha](https://github.com/beto-rocha-blockchain/ficha-stellar) | Refunding unused units | Metered sessions with signed usage vouchers |
 | [Pollar](https://docs.pollar.xyz) | Seedless wallets | Wallet adapter, through the public SDK only |
 
-### 🏗️ Architecture
+### Architecture
 
 ```mermaid
 sequenceDiagram
@@ -109,16 +109,16 @@ sequenceDiagram
 
 In order:
 
-1. The **seller middleware** answers `402` with the pact terms: the condition, the verifier's key and the deadlines.
-2. The **agent** checks the terms, freezes the condition hash and opens the pact, which locks the cap in escrow.
-3. The **seller** delivers and signs a receipt over the exact bytes delivered.
-4. The **verifier** has a model read the delivery, applies deterministic rules, and signs a verdict envelope (Witness format) plus an on-chain attestation.
-5. The **contract** pays the seller what the verdict allows and returns the rest.
-6. **Studio** indexes the events and anchors a receipt, so the agent gets a certificate anyone can verify.
+1. The seller middleware answers `402` with the pact terms: the condition, the verifier's key and the deadlines.
+2. The agent checks the terms, freezes the condition hash and opens the pact, which locks the cap in escrow.
+3. The seller delivers and signs a receipt over the exact bytes delivered.
+4. The verifier has a model read the delivery, applies deterministic rules, and signs a verdict envelope (Witness format) plus an on-chain attestation.
+5. The contract pays the seller what the verdict allows and returns the rest.
+6. Studio indexes the events and anchors a receipt, so the agent gets a certificate anyone can verify.
 
 The packages, the verifier pipeline and the fixtures are described in [docs/OVERVIEW.md](docs/OVERVIEW.md#architecture-continued).
 
-## 📊 Testnet evidence
+## Testnet evidence
 
 On 2026-10-29, every MVP scenario ran on Stellar testnet against the deployed
 [`pact` contract](https://stellar.expert/explorer/testnet/contract/CDUXJJUNYFILEYHE3LITANJEKCDFERNAABOSG75OWATFVM776BCMFEV6)
@@ -130,7 +130,7 @@ deployed by the run itself. The Kit's own code did the work: core hashing, the v
 signing, the contract client, and the seller's refund and settle hooks. The addresses above are the
 ones recorded in the run's report; every run deploys its own vault, so they change each night.
 
-The two **x402** rows are the full purchase flow:
+The two x402 rows are the full purchase flow:
 
 1. The Kit agent requests a resource from the Kit's `pact()` seller middleware and gets a 402.
 2. The agent pays with its built-in x402 payment, signing only auth entries.
@@ -160,9 +160,9 @@ For M2, the verdict and the seller's settle also go through the facilitator's `/
 |  |  | record_verdict via /pact/submit | [`9d63a621…`](https://stellar.expert/explorer/testnet/tx/9d63a621dda5573a36a8eb2e8aab0f2715a14674e9804691799b0ca1b82fe895) |
 |  |  | settle via /pact/submit (seller-signed) | [`51d659e4…`](https://stellar.expert/explorer/testnet/tx/51d659e4ee18c066088ec922202b3380d179909d2f8745f09b25f5878a2cb073) |
 
-What isn't real here: in this run the model's reading of each delivery is a fixture, so the verdict
-depends only on the deterministic rules, and the non-x402 rows send their payments directly rather
-than over x402. A run with a real model reading is [the hosted verifier](#the-hosted-verifier). The
+Two things in this run are not real. The model's reading of each delivery is a fixture, so the
+verdict depends only on the deterministic rules. The non-x402 rows send their payments directly,
+without x402. A run with a real model reading is [the hosted verifier](docs/OVERVIEW.md#the-hosted-verifier). The
 full report, with buyer, seller and receipt leaves, is
 [`e2e/testnet/results/2026-10-29.json`](e2e/testnet/results/2026-10-29.json).
 
@@ -179,7 +179,7 @@ signature is the Vault key's. Report:
 [`fcb0d7a8…`](https://stellar.expert/explorer/testnet/tx/fcb0d7a88dcc826c8725934f47076f8d5ffffa6180acf3dd76b0d017d7d001be)
 at ledger 5451648. Reproduce with `VAULT_ADDR=… VAULT_TOKEN=… KMS_KEY_ID=vault:… pnpm e2e:kms`.
 
-## ⚙️ Supported Versions & Compatibility
+## Supported versions and compatibility
 
 Testnet only, pre-1.0, and not yet on npm. What "supported" means for this repo is in [docs/OVERVIEW.md](docs/OVERVIEW.md#what-supported-means-here).
 
@@ -187,30 +187,30 @@ Testnet only, pre-1.0, and not yet on npm. What "supported" means for this repo 
 
 | Pin | Layer | Status | Notes |
 |---|---|---|---|
-| **Node 24** | Runtime | **Supported** | `.nvmrc` and `engines.node >=24`; `ci.yml` and `vectors.yml` install it from `.nvmrc`, the nightly e2e and release workflows pin `24` explicitly |
-| Node 22 and older | Runtime | **Untested** | No CI job runs them; `@types/node` is pinned to 24 |
-| **pnpm 10.34.7** | Package manager | **Supported** | `packageManager` in [`package.json`](package.json), which is what `ci.yml` installs |
-| pnpm 9 | Package manager | **Supported** | Only in the nightly e2e and release jobs, which request it explicitly; the unit-test gates do not run on it |
-| **TypeScript 5.9.x** | Build | **Supported** | `pnpm typecheck` in `ci.yml`; strict settings in [`tsconfig.base.json`](tsconfig.base.json) |
-| **Stellar testnet** | Network | **Supported** | Every scenario run against the deployed `pact` on 2026-10-29; the nightly repeats it, and the facilitator's `/supported` answers `stellar:testnet` only |
-| Stellar pubnet | Network | **Untested** | `STELLAR_NETWORK` accepts `pubnet`, but nothing here has run against it; the hosted facilitator serves testnet only |
-| **`@stellar/stellar-sdk` 16.4.x** | Protocol client | **Supported** | Resolved in the lockfile; used by the contract client, the agent and the testnet run |
-| **`@stellar/stellar-base` 15.x** | Keys and signing | **Supported** | Resolved `15.0.0`, through the vendored Witness core and the seller and agent packages |
-| **x402 v2** | Payment protocol | **Supported** | `@x402/core` and `@x402/stellar` pinned at `2.28.0`; the 402s the seller emits and the payments the agent makes in the x402 rows are v2 |
-| x402 v1 | Payment protocol | **Not implemented** | The kit builds and consumes v2 headers only |
-| **`pact` contract bindings** | On-chain interface | **Supported** | Bindings regenerated from the pinned contracts release; `vectors.yml` and the nightly fail on a mismatch |
-| **Express 5** | Seller runtime | **Supported** | Optional peer, exercised by [`examples/seller-express`](examples/seller-express) and the seller tests |
-| **Hono 4** | Seller and verifier runtime | **Supported** | Optional peer for the seller; the verifier's own HTTP server (P7-07, parity guide P9-08) |
-| **Postgres 16** | Envelope store | **Supported** | CI service and `pg` `8.23.1`; production refuses to start without `DATABASE_URL` |
-| In-memory envelope store | Envelope store | **Supported** | Local runs only; a restart forgets envelopes, so production uses Postgres |
-| HashiCorp Vault transit (`KMS_KEY_ID=vault:…`) | Seller signing keys | **Supported** | `VAULT_ADDR` / `VAULT_TOKEN`; unit-tested and proven on testnet with a real refund (P7-08) |
-| HTTP remote signer (`KMS_ENDPOINT`) | Seller signing keys | **Supported** | The second transport in `packages/seller/src/kms.ts`, unit-tested; never exercised against a third-party signer on network |
-| AWS KMS, GCP KMS | Seller signing keys | **Not implemented** | The provider names sit in the type union and `AWS_KMS_KEY_ARN` is read as a key id, but there is no transport: a `KMS_KEY_ID` with no Vault address or endpoint throws instead of signing |
-| **`@witness/core`** (commit `1f9a8e2`) | Verdict format | **Supported** | Vendored unmodified, with its own tests in the suite |
-| **Vespi, Pollar APIs** | Adapters | **Untested** | Fail closed against a real network today; needs partner access (F-08 / F-09, P7-12 / P7-13) |
-| npm publication | Distribution | **Not implemented** | K-17: the publish step in [`release.yml`](.github/workflows/release.yml) is commented out |
+| Node 24 | Runtime | Supported | `.nvmrc` and `engines.node >=24`; `ci.yml` and `vectors.yml` install it from `.nvmrc`, the nightly e2e and release workflows pin `24` explicitly |
+| Node 22 and older | Runtime | Untested | No CI job runs them; `@types/node` is pinned to 24 |
+| pnpm 10.34.7 | Package manager | Supported | `packageManager` in [`package.json`](package.json), which is what `ci.yml` installs |
+| pnpm 9 | Package manager | Supported | Only in the nightly e2e and release jobs, which request it explicitly; the unit-test gates do not run on it |
+| TypeScript 5.9.x | Build | Supported | `pnpm typecheck` in `ci.yml`; strict settings in [`tsconfig.base.json`](tsconfig.base.json) |
+| Stellar testnet | Network | Supported | Every scenario run against the deployed `pact` on 2026-10-29; the nightly repeats it, and the facilitator's `/supported` answers `stellar:testnet` only |
+| Stellar pubnet | Network | Untested | `STELLAR_NETWORK` accepts `pubnet`, but nothing here has run against it; the hosted facilitator serves testnet only |
+| `@stellar/stellar-sdk` 16.4.x | Protocol client | Supported | Resolved in the lockfile; used by the contract client, the agent and the testnet run |
+| `@stellar/stellar-base` 15.x | Keys and signing | Supported | Resolved `15.0.0`, through the vendored Witness core and the seller and agent packages |
+| x402 v2 | Payment protocol | Supported | `@x402/core` and `@x402/stellar` pinned at `2.28.0`; the 402s the seller emits and the payments the agent makes in the x402 rows are v2 |
+| x402 v1 | Payment protocol | Not implemented | The kit builds and consumes v2 headers only |
+| `pact` contract bindings | On-chain interface | Supported | Bindings regenerated from the pinned contracts release; `vectors.yml` and the nightly fail on a mismatch |
+| Express 5 | Seller runtime | Supported | Optional peer, exercised by [`examples/seller-express`](examples/seller-express) and the seller tests |
+| Hono 4 | Seller and verifier runtime | Supported | Optional peer for the seller; the verifier's own HTTP server (P7-07, parity guide P9-08) |
+| Postgres 16 | Envelope store | Supported | CI service and `pg` `8.23.1`; production refuses to start without `DATABASE_URL` |
+| In-memory envelope store | Envelope store | Supported | Local runs only; a restart forgets envelopes, so production uses Postgres |
+| HashiCorp Vault transit (`KMS_KEY_ID=vault:…`) | Seller signing keys | Supported | `VAULT_ADDR` / `VAULT_TOKEN`; unit-tested and proven on testnet with a real refund (P7-08) |
+| HTTP remote signer (`KMS_ENDPOINT`) | Seller signing keys | Supported | The second transport in `packages/seller/src/kms.ts`, unit-tested; never exercised against a third-party signer on network |
+| AWS KMS, GCP KMS | Seller signing keys | Not implemented | The provider names sit in the type union and `AWS_KMS_KEY_ARN` is read as a key id, but there is no transport: a `KMS_KEY_ID` with no Vault address or endpoint throws instead of signing |
+| `@witness/core` (commit `1f9a8e2`) | Verdict format | Supported | Vendored unmodified, with its own tests in the suite |
+| Vespi, Pollar APIs | Adapters | Untested | Fail closed against a real network today; needs partner access (F-08 / F-09, P7-12 / P7-13) |
+| npm publication | Distribution | Not implemented | K-17: the publish step in [`release.yml`](.github/workflows/release.yml) is commented out |
 
-## 🚀 Quick Start
+## Quick start
 
 ### 1. Installation
 
@@ -248,8 +248,8 @@ testnet contract addresses are in
 
 There are no defaults for anything that touches money: no default payee, delivery key, verifier or
 model. The verifier's model provider is configurable, and the provider, model ID and reasoning effort
-are recorded in every envelope, so a verdict can always be traced to what produced it — which is also
-why the adapter fails closed instead of inventing a reading.
+are recorded in every envelope, so a verdict can always be traced to what produced it. For the same
+reason the adapter fails closed when it has no reading.
 
 ### 3. Usage
 
@@ -282,13 +282,13 @@ x402 route into a pact-protected route. Runnable examples:
 [`examples/agent-node`](examples/agent-node),
 [`examples/metered-minutes`](examples/metered-minutes).
 
-**Agent and MCP.** `@pactwright/agent` exposes find → buy → await → certificate plus metered sessions;
+**Agent and MCP.** `@pactwright/agent` exposes find, buy, await and certificate, plus metered sessions;
 `@pactwright/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
 `get_certificate`; `@pactwright/cli` exposes `pactwright verify`, `pact`, `agent-create`,
 `agent-topup`.
 
-Every MCP tool states the four behaviour hints a host warns users from — `readOnlyHint`,
-`destructiveHint`, `idempotentHint`, `openWorldHint` — and they are required on `ToolDefinition`, so a
+Every MCP tool states the four behaviour hints a host warns users from (`readOnlyHint`,
+`destructiveHint`, `idempotentHint`, `openWorldHint`), and they are required on `ToolDefinition`, so a
 fifth tool cannot be added without saying what it does. `pactwright_get_pact` and `pactwright_dispute`
 are not wired to a pact read or a dispute submission and refuse instead of answering
 ([`packages/mcp/src/tools/get-pact.ts`](packages/mcp/src/tools/get-pact.ts),
@@ -307,29 +307,28 @@ are not wired to a pact read or a dispute submission and refuse instead of answe
 own README is [`services/verifier/README.md`](services/verifier/README.md), including the Vercel
 deployment and the container build.
 
-## 🤝 Community & Maintainers
+## Community and maintainers
 
-Join the discussion and get support:
+- Discord: [discord.gg/4WFU6fwPe](https://discord.gg/4WFU6fwPe)
+- Telegram: [t.me/Pactwright](https://t.me/Pactwright)
+- Documentation hub: [pactwright.github.io/docs](https://pactwright.github.io/docs/)
+- Issues and pull requests: [Pactwright-Kit issues](https://github.com/Pactwright/Pactwright-Kit/issues)
+- Sibling repositories: [Pactwright-contracts](https://github.com/Pactwright/Pactwright-contracts) (MIT), [Pactwright-studio](https://github.com/Pactwright/Pactwright-studio) (MIT)
+- Vulnerabilities: report privately through [SECURITY.md](SECURITY.md), never in a public issue
 
-- **Discord**: [discord.gg/4WFU6fwPe](https://discord.gg/4WFU6fwPe)
-- **Telegram**: [t.me/Pactwright](https://t.me/Pactwright)
-- **Documentation hub**: [pactwright.github.io/docs](https://pactwright.github.io/docs/)
-- **Issues and pull requests**: [Pactwright-Kit issues](https://github.com/Pactwright/Pactwright-Kit/issues)
-- **Sibling repositories**: [Pactwright-contracts](https://github.com/Pactwright/Pactwright-contracts) (MIT), [Pactwright-studio](https://github.com/Pactwright/Pactwright-studio) (MIT)
-- **Vulnerabilities**: report privately through [SECURITY.md](SECURITY.md), never as a public issue
 | Maintainer | Role | Scope |
 |---|---|---|
 | Allison ([@mallison031](https://github.com/mallison031)) | Lead maintainer; reach out on [Telegram](https://t.me/Pactwright) or [Discord](https://discord.gg/4WFU6fwPe) | Everything |
 | `@Pactwright/maintainers` | Repository owners | Everything not listed below |
-| `@Pactwright/core` | Core team | [`packages/core/src/hashing.ts`](packages/core/src/hashing.ts), [`packages/seller/src/delivery.ts`](packages/seller/src/delivery.ts), [`services/verifier/src/pipeline.ts`](services/verifier/src/pipeline.ts), [`services/verifier/src/sign.ts`](services/verifier/src/sign.ts), [`vendor/`](vendor/) — see [`.github/CODEOWNERS`](.github/CODEOWNERS) |
+| `@Pactwright/core` | Core team | [`packages/core/src/hashing.ts`](packages/core/src/hashing.ts), [`packages/seller/src/delivery.ts`](packages/seller/src/delivery.ts), [`services/verifier/src/pipeline.ts`](services/verifier/src/pipeline.ts), [`services/verifier/src/sign.ts`](services/verifier/src/sign.ts), [`vendor/`](vendor/); see [`.github/CODEOWNERS`](.github/CODEOWNERS) |
 
 The two handles are the teams named in [`.github/CODEOWNERS`](.github/CODEOWNERS); requests to a
 core-team path are reviewed by `@Pactwright/core` before they merge.
 
-## 🛠️ Contributing
+## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [AGENTS.md](AGENTS.md) first.
-The rule that has no exception: **every contribution updates [ROADMAP.md](ROADMAP.md)** — the status
+Every contribution updates [ROADMAP.md](ROADMAP.md): the status
 of the tasks you touched, the progress counts, and one line in the Update log.
 [`roadmap-check.yml`](.github/workflows/roadmap-check.yml) fails any pull request that does not
 change the file. `main` is protected, so a pull request needs green checks before it merges.
@@ -340,7 +339,7 @@ Setup is `nvm use && pnpm install && pnpm typecheck && pnpm test`;
 [CHANGELOG.md](CHANGELOG.md) and the changesets in [`.changeset/`](.changeset) are how a release is
 assembled once K-17 lands.
 
-### 🧑‍💻 Contributors
+### Contributors
 
 <a href="https://github.com/Pactwright/Pactwright-Kit/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=Pactwright/Pactwright-Kit" alt="Contributors">
@@ -348,7 +347,7 @@ assembled once K-17 lands.
 
 ## License
 
-Pactwright-Kit is released under the **[Apache License 2.0](LICENSE)**.
+Pactwright-Kit is released under the [Apache License 2.0](LICENSE).
 
 ```text
 Copyright 2026 Pactwright contributors
