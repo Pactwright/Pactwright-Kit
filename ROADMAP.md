@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-11-30 |
-| Progress | **55 / 62 tasks (89%)** |
+| Progress | **56 / 63 tasks (89%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 19 | 16 | 84% |
+| Phase 3 — Kit | 20 | 17 | 85% |
 | Phase 4 — Verifier | 15 | 14 | 93% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
@@ -58,6 +58,7 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-16** `e2e-testnet.yml` nightly covering every MVP scenario in ARCH §13 — wave · H · K-09, V-10, S-04 (#76, 2026-10-29)
 - [x] **K-18** Drop `shardId` from `CertificateSchema` and the ARCHITECTURE copy (#86 + #89, 2026-10-29) — wave · T · S-04
 - [x] **K-19** State the four MCP behaviour hints on every tool, from what the handler actually does — wave · T · K-11 · FR-I2 · Done when: `ToolDefinition` requires all four so a tool cannot compile without them, and `mcp.test.ts` asserts each value on the `tools/list` wire (`feat/mcp-tool-annotations`, 2026-11-05)
+- [x] **K-20** `pactwright envelope`: load a verdict envelope from a reference, a URL or a file and report every check — wave · M · K-12 · kit#158 · `feat/cli-envelope` (2026-11-30)
 - [ ] **K-17** Publish `@pactwright/*` 0.1.0 to npm — core · T · K-16 — reopened: `@pactwright/*` is not on npm (E404); needs the npm scope (F-01) and a token
 
 ## Phase 4 — Verifier
@@ -120,6 +121,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-11-30 | `feat/cli-envelope` | K-20 (new, `[x]`) | kit#158. `pactwright verify` says valid or not; `pactwright envelope` says who signed, what was decided, and the result of each check on its own line: schema, proof hash, signature, and the reference hash when a `verdict-v1 sha256=… uri=…` reference is given. The reference hash passes against either meaning it has had, Witness's proof hash (today) or the hash of the canonical signed envelope (ADR-018, proposed), and the line says which matched. `--expect-verifier` takes a G address or hex. `--expect-pact` was added beyond the issue because the need is real: on 2026-11-30 the hosted verifier answered `/v1/envelopes/6a01ac1b…`, the hash recorded on-chain for pact `40725564…`, with a validly signed envelope for pact `2bda4ddd…`, which is the collision ADR-018 describes. Loading failures each have their own sentence (404, other status, timeout, unreachable, not JSON, empty, missing file, a `urn:` reference with nowhere to fetch from); plain `http` is refused. Tested against that real envelope as a fixture, so the signature check runs on bytes a real verifier produced: 17 tests, suite 473 passed / 3 skipped. `vendor/witness-core` is untouched. |
 | 2026-11-30 | `docs/readme-plain-language` | — | README rewritten in plainer language: emoji and title case removed from headings, dashes and decorative bold replaced, a few staged sentences stated directly. No fact, number or link target changed except the in-page anchors that followed the heading names, and two links to headings that live in `docs/OVERVIEW.md` ("What Supported means here", "The hosted verifier"), which pointed at this file and went nowhere. |
 | 2026-11-09 | `chore/update-readme-brand` | — | Update README header and brand asset to use the canonical transparent mark matching the organization profile avatar. |
 | 2026-11-08 | #177 | V-15 added `[x]` | Pre-launch review finding #2: a verdict request without a delivery receipt got a signed DENY at once. The challenge went to one global `SELLER_WEBHOOK_URL`, and with it unset (the hosted verifier) the verifier denied immediately, so anyone could refund any escrow pact after delivery. Now (ADR-020) DENY needs a `2xx` answer without a receipt from the pact's own seller at an endpoint the requester can't choose; no endpoint, no answer or an error is no verdict (`202 no_delivery_receipt`) and escrow falls to its silence policy. The global fallback is removed. PRD FR-V6 and ARCHITECTURE §5.1 updated. 6 new tests, 3 updated. |

@@ -4,11 +4,13 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { verify } from "./commands/verify.ts";
 import { pact } from "./commands/pact.ts";
+import { envelope } from "./commands/envelope.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
+export { envelope, checkEnvelope, verifierAddress, type EnvelopeCommandOptions, type EnvelopeCheckLine } from "./commands/envelope.ts";
 export { agentCreate, type AgentCreateCommandOptions } from "./commands/agent-create.ts";
 export { agentTopup, type AgentTopupCommandOptions } from "./commands/agent-topup.ts";
 
@@ -16,6 +18,7 @@ export const VERSION = "0.1.0";
 
 const commands: Record<string, (args: string[]) => Promise<void>> = {
   verify,
+  envelope,
   pact,
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
@@ -26,6 +29,7 @@ export function showHelp(): void {
 
 Commands:
   verify        Verify a signed verdict offline
+  envelope      Load a verdict envelope and show the result of every check
   pact          Display terms, receipt, or certificate for a pact
   agent-create  Create and fund an agent keypair with testnet USDC
   agent-topup   Top up an existing agent keypair from a sponsor account
