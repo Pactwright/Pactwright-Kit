@@ -29,6 +29,7 @@ export function createServer(options?: ServerOptions): Server {
 
   const context: ToolContext = {
     agent: options?.agent,
+    pacts: new Map(),
   };
 
   server.setRequestHandler(ListToolsRequestSchema, async () => {

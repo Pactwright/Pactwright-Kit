@@ -1,8 +1,18 @@
 import type { z } from "zod";
 import type { Pactwright } from "@pactwright/agent";
+import type { PactTerms } from "@pactwright/core";
+
+/** What this server learned when it bought a pact: enough to read and dispute it later by id. */
+export interface KnownPact {
+  terms: PactTerms;
+  deliveryReceipt?: string;
+  paymentTx?: string;
+}
 
 export interface ToolContext {
   agent?: Pactwright;
+  /** Pacts bought through this server, by lower-case id. Lives as long as the server process. */
+  pacts?: Map<string, KnownPact>;
 }
 
 /**

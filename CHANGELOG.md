@@ -6,6 +6,7 @@ pre-1.0 minor versions may contain breaking changes.
 ## [Unreleased]
 - `pactwright demo` and a hosted demo seller (`services/demo-seller`): one real testnet purchase, with the receipt checked (K-24).
 - Seller: a delivery ledger and a non-delivery challenge endpoint (`challengeHandler`, `challengeHandlerHono`); the verifier reads it from the seller's `pactwright.challenge_url` account entry and denies only on an explicit `delivered: false` (ADR-025, K-23).
+- Agent and MCP: `agent.pact()` / `pactwright_get_pact` read a pact from the chain, and `agent.dispute()` / `pactwright_dispute` file a dispute milestone; the verifier client now speaks the verifier's real protocol (evidence fields, milestone, stroops, 202/409/422 as stated errors) (K-26).
 - Verifier: three conditions decided without a model, `file.sha256`, `json.schema` and `http.ok` (V-16).
 - `pnpm pack:release` packs every package as an installable tarball, and `create-pactwright-seller` depends on the release tarballs by URL, so a scaffolded project installs without npm or a Kit checkout (K-22).
 - `create-pactwright-seller`: scaffolds an Express seller with one pact-protected route (K-21). `@accensa/sdk`'s vendored wrapper now builds JavaScript, so a seller starts under plain Node.
