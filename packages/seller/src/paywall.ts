@@ -29,7 +29,7 @@ export interface PaywallRequest {
 }
 
 export type PaywallOutcome =
-  | { kind: "respond"; status: 402 | 409; headers: Record<string, string>; body: unknown }
+  | { kind: "respond"; status: 402 | 409 | 502; headers: Record<string, string>; body: unknown }
   | { kind: "paid"; pactId: string; settlement: SettleResponse; headers: Record<string, string> };
 
 export function facilitatorFor(cfg: ResolvedSellerConfig): FacilitatorClient {
@@ -44,6 +44,38 @@ export function facilitatorFor(cfg: ResolvedSellerConfig): FacilitatorClient {
         }
       : {}),
   });
+}
+
+/** What a thrown facilitator call means for the buyer. */
+type FacilitatorFailure =
+  /** The facilitator judged the payment and refused it: the buyer's problem, answered 402. */
+  | { kind: "rejected"; reason: string }
+  /** The facilitator refused the seller (401/403) or could not be reached: answered 502. */
+  | { kind: "unavailable"; reason: string };
+
+/**
+ * The x402 client throws, rather than returns, for any non-2xx from the facilitator. A 4xx whose body
+ * is a verdict on the payment (`isValid` / `success` false) is a rejection; a 401 or 403 means the
+ * seller's own facilitator credentials are wrong; anything else (5xx, timeout, network) is an outage.
+ */
+export function classifyFacilitatorError(err: unknown): FacilitatorFailure {
+  const e = (err ?? {}) as { statusCode?: unknown; invalidReason?: unknown; errorReason?: unknown; message?: unknown };
+  const status = typeof e.statusCode === "number" ? e.statusCode : undefined;
+  const reason = typeof e.invalidReason === "string" ? e.invalidReason : typeof e.errorReason === "string" ? e.errorReason : undefined;
+  if (status === 401 || status === 403) return { kind: "unavailable", reason: reason ?? "facilitator_refused_seller" };
+  if (status !== undefined && status >= 400 && status < 500 && reason) return { kind: "rejected", reason };
+  return { kind: "unavailable", reason: reason ?? "facilitator_unreachable" };
+}
+
+function facilitatorUnavailable(stage: "verify" | "settle", reason: string): PaywallOutcome {
+  // Before settle nothing moved. If settle itself failed we cannot know; a signed payment settles at
+  // most once, so the buyer can safely retry the same request with the same payment.
+  const body =
+    stage === "verify"
+      ? { error: "payment_not_processed", stage, reason, charged: false }
+      : { error: "settlement_unconfirmed", stage, reason, charged: "unknown", retry: "send the same request with the same payment; it settles at most once" };
+  console.warn(JSON.stringify({ level: "warn", msg: "facilitator call failed", stage, reason }));
+  return { kind: "respond", status: 502, headers: {}, body };
 }
 
 function paymentRequired(pr: PaymentRequired, error?: string): PaywallOutcome {
@@ -83,7 +115,13 @@ export async function processPayment<Req>(
   if (!nonceHeader || !/^\d{1,20}$/.test(nonceHeader)) return paymentRequired(pr, `missing ${NONCE_HEADER}`);
   const nonce = BigInt(nonceHeader);
 
-  const verified = await facilitator.verify(payload, requirement);
+  let verified: Awaited<ReturnType<FacilitatorClient["verify"]>>;
+  try {
+    verified = await facilitator.verify(payload, requirement);
+  } catch (err) {
+    const failure = classifyFacilitatorError(err);
+    return failure.kind === "rejected" ? paymentRequired(pr, failure.reason) : facilitatorUnavailable("verify", failure.reason);
+  }
   if (!verified.isValid || !verified.payer) {
     return paymentRequired(pr, verified.invalidReason ?? "payment rejected");
   }
@@ -93,7 +131,14 @@ export async function processPayment<Req>(
     return { kind: "respond", status: 409, headers: {}, body: { error: `pact ${expectedId} was already served` } };
   }
 
-  const settlement = await facilitator.settle(payload, requirement);
+  let settlement: SettleResponse;
+  try {
+    settlement = await facilitator.settle(payload, requirement);
+  } catch (err) {
+    const failure = classifyFacilitatorError(err);
+    // A facilitator that judged the settlement and refused it moved nothing.
+    return failure.kind === "rejected" ? paymentRequired(pr, failure.reason) : facilitatorUnavailable("settle", failure.reason);
+  }
   if (!settlement.success) return paymentRequired(pr, settlement.errorReason ?? "settlement failed");
 
   // M2: the contract's own pact_id, which must equal the one the seller derived.
