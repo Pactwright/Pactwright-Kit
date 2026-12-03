@@ -4,6 +4,7 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- Seller: a facilitator that throws is answered with a 402 (payment rejected) or a 502 that says whether the buyer was charged, instead of a 500 (K-25).
 - Verifier: three conditions decided without a model, `file.sha256`, `json.schema` and `http.ok` (V-16).
 - `pnpm pack:release` packs every package as an installable tarball, and `create-pactwright-seller` depends on the release tarballs by URL, so a scaffolded project installs without npm or a Kit checkout (K-22).
 - `create-pactwright-seller`: scaffolds an Express seller with one pact-protected route (K-21). `@accensa/sdk`'s vendored wrapper now builds JavaScript, so a seller starts under plain Node.
