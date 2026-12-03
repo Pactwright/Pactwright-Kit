@@ -13,7 +13,7 @@ import {
   HTTPFacilitatorClient,
 } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
-import type { PaymentPayload, PaymentRequired, SettleResponse } from "@x402/core/types";
+import type { PaymentPayload, PaymentRequired, PaymentRequirements, SettleResponse } from "@x402/core/types";
 import { buildPaymentRequired } from "./payment-required.ts";
 import type { PactRouteOptions, ResolvedSellerConfig } from "./pact.ts";
 
@@ -84,6 +84,22 @@ function paymentRequired(pr: PaymentRequired, error?: string): PaywallOutcome {
 }
 
 /**
+ * The requirement sent to `settle`. For an exact-refund payment it also names the pact (ADR-026): nothing
+ * on-chain does, and the facilitator cannot derive the id (it never sees the nonce). The exact scheme
+ * checks scheme, network, asset, amount and payee, never `extra`, so this changes nothing about the
+ * payment; Studio recomputes the id from these fields and checks the transfer before showing the pact.
+ * Escrow pacts are on-chain already and are sent unchanged.
+ */
+export function settleRequirement(requirement: PaymentRequirements, pactId: string, nonce: bigint): PaymentRequirements {
+  if (requirement.scheme !== "exact") return requirement;
+  const terms = requirement.extra.pactwright as Record<string, unknown> & { condition: Record<string, unknown> };
+  return {
+    ...requirement,
+    extra: { ...requirement.extra, pactwright: { ...terms, pactId, nonce: nonce.toString(), conditionHash: conditionHash(terms.condition) } },
+  };
+}
+
+/**
  * Runs the paywall for one request. `isServed` lets the caller refuse a pact that already
  * received its content (checked before settling, so a repeat isn't charged twice).
  */
@@ -133,7 +149,7 @@ export async function processPayment<Req>(
 
   let settlement: SettleResponse;
   try {
-    settlement = await facilitator.settle(payload, requirement);
+    settlement = await facilitator.settle(payload, settleRequirement(requirement, expectedId, nonce));
   } catch (err) {
     const failure = classifyFacilitatorError(err);
     // A facilitator that judged the settlement and refused it moved nothing.
