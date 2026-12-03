@@ -8,7 +8,7 @@ import { Hono, type Context } from "hono";
 import { z } from "zod";
 import { NotImplementedError, PactTermsSchema, type PactTerms } from "@pactwright/core";
 import { EvidenceItemSchema, parseAnchorReference, type Keypair } from "@witness/core";
-import { checkTermsAgainstChain, rpcChainReader } from "./chain-terms.ts";
+import { checkTermsAgainstChain, rpcChainReader, type ChainReader } from "./chain-terms.ts";
 import type { VerifierConfig } from "./config.ts";
 import { createEvidenceLoader } from "./evidence.ts";
 import { VerdictMetrics } from "./metrics.ts";
@@ -166,6 +166,9 @@ export async function buildVerifierApp(config: VerifierConfig): Promise<Hono> {
     checkTerms: (terms, milestone) => checkTermsAgainstChain(terms, milestone, chain),
     pipeline: async (input) =>
       runPipeline(input, {
+        // Only asked when the buyer brings no receipt. The terms were checked against the chain first,
+        // so this is the pact's own seller's endpoint, read from its account (ADR-025).
+        ...(input.deliveryReceipt ? {} : await challengeUrlFor(chain, input.terms.seller)),
         verifierKey: config.verifierKey,
         modelAdapter,
         evidenceLoader,
@@ -175,6 +178,16 @@ export async function buildVerifierApp(config: VerifierConfig): Promise<Hono> {
         envelopeBaseUrl: config.publicUrl,
       }),
   });
+}
+
+/** The seller's challenge endpoint, if it publishes one. A failed read is no endpoint, so no DENY. */
+async function challengeUrlFor(chain: ChainReader, seller: string): Promise<{ sellerWebhookUrl?: string }> {
+  try {
+    const url = await chain.sellerChallengeUrl?.(seller);
+    return url ? { sellerWebhookUrl: url } : {};
+  } catch {
+    return {};
+  }
 }
 
 /** The network's latest ledger, stamped into attestations as `issued_ledger`. */

@@ -8,6 +8,7 @@
  */
 import { conditionHash, pactId as derivePactId, toStroops, type PactTerms } from "@pactwright/core";
 import { Client, Keypair, StrKey, rpc, xdr } from "@pactwright/contracts-client";
+import { CHALLENGE_URL_DATA_NAME, challengeUrlFromDataValue } from "./non-delivery.ts";
 
 /** The Stellar account data entry where a seller publishes a delivery key other than its account key. */
 export const DELIVERY_KEY_DATA_NAME = "pactwright.delivery_key";
@@ -29,6 +30,8 @@ export interface ChainReader {
   getPact(pactIdHex: string): Promise<OnChainPact | null>;
   /** Hex of the seller's published delivery key, or null when it publishes none. Throws when the chain can't be read. */
   sellerDeliveryKey(seller: string): Promise<string | null>;
+  /** The seller's published challenge endpoint (ADR-025), or null. Throws when the chain can't be read. */
+  sellerChallengeUrl?(seller: string): Promise<string | null>;
 }
 
 const FUNDED = 1;
@@ -125,6 +128,15 @@ export function rpcChainReader(options: { rpcUrl: string; networkPassphrase: str
       const entry = res.entries[0];
       if (!entry) return null;
       return deliveryKeyFromDataValue(entry.val.data().dataValue());
+    },
+    async sellerChallengeUrl(seller) {
+      const key = xdr.LedgerKey.data(
+        new xdr.LedgerKeyData({ accountId: Keypair.fromPublicKey(seller).xdrAccountId(), dataName: CHALLENGE_URL_DATA_NAME }),
+      );
+      const res = await server.getLedgerEntries(key);
+      const entry = res.entries[0];
+      if (!entry) return null;
+      return challengeUrlFromDataValue(entry.val.data().dataValue());
     },
   };
 }

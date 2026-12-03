@@ -45,7 +45,7 @@ describe("Verifier Dispute Milestones (P7-05, FR-S6)", () => {
         settledLedger: 100,
         // The seller's own endpoint answers without a receipt, so the verdict is a DENY (ADR-020).
         sellerWebhookUrl: "https://seller.test/webhook",
-        fetchImpl: async () => new Response(JSON.stringify({}), { status: 200 }),
+        fetchImpl: async () => new Response(JSON.stringify({ delivered: false }), { status: 200 }),
       },
     );
 

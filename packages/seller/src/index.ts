@@ -1,5 +1,16 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export {
+  answerChallenge,
+  challengeHandler,
+  challengeHandlerHono,
+  defaultDeliveryLedger,
+  MemoryDeliveryLedger,
+  recordDelivery,
+  type ChallengeAnswer,
+  type DeliveryLedger,
+  type DeliveryRecord,
+} from "./challenge.ts";
 export type { PactRouteOptions, SellerConfig } from "./pact.ts";
 export { resolveSellerConfig, SellerConfigError, DEFAULT_DEADLINES, DEFAULT_DEADLINES_BY_KIND, resolveDeadlines, type ResolvedSellerConfig } from "./pact.ts";
 export { processPayment, facilitatorFor, PAYMENT_HEADERS, NONCE_HEADER, type PaywallOutcome, type PaywallRequest } from "./paywall.ts";
