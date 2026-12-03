@@ -8,12 +8,14 @@ import { envelope } from "./commands/envelope.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { demo } from "./commands/demo.ts";
+import { canary } from "./commands/canary.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
 export { envelope, checkEnvelope, verifierAddress, type EnvelopeCommandOptions, type EnvelopeCheckLine } from "./commands/envelope.ts";
 export { agentCreate, type AgentCreateCommandOptions } from "./commands/agent-create.ts";
 export { agentTopup, type AgentTopupCommandOptions } from "./commands/agent-topup.ts";
+export { canary, runCanary, canaryEnv, reportToStudio, CANARY_STAGES, type CanaryResult, type CanaryDeps, type CanaryStage } from "./commands/canary.ts";
 export { demo, readOffer, checkReceipt, DEFAULT_DEMO_SELLER, type DemoCommandOptions, type DemoOffer } from "./commands/demo.ts";
 
 export const VERSION = "0.1.0";
@@ -25,6 +27,7 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
   demo,
+  canary,
 };
 
 export function showHelp(): void {
@@ -37,6 +40,7 @@ Commands:
   agent-create  Create and fund an agent keypair with testnet USDC
   agent-topup   Top up an existing agent keypair from a sponsor account
   demo          Buy once from a pact-protected seller on testnet and check the receipt
+  canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
 
 Options:
   --help, -h     Show help

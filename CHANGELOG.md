@@ -4,6 +4,7 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- `pactwright canary`: one complete testnet pact (buy, receipt, evidence, verdict, sweep) reported to Studio. Fixed on the way: `buy()` left the seller's delivery key out of the pact terms, so the verifier denied every verdict, and `pactwright demo` sent an empty verifier key (K-27).
 - `pactwright demo` and a hosted demo seller (`services/demo-seller`): one real testnet purchase, with the receipt checked (K-24).
 - Seller: a delivery ledger and a non-delivery challenge endpoint (`challengeHandler`, `challengeHandlerHono`); the verifier reads it from the seller's `pactwright.challenge_url` account entry and denies only on an explicit `delivered: false` (ADR-025, K-23).
 - Agent and MCP: `agent.pact()` / `pactwright_get_pact` read a pact from the chain, and `agent.dispute()` / `pactwright_dispute` file a dispute milestone; the verifier client now speaks the verifier's real protocol (evidence fields, milestone, stroops, 202/409/422 as stated errors) (K-26).
