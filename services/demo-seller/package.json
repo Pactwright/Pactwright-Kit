@@ -1,0 +1,26 @@
+{
+  "name": "@pactwright/demo-seller",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "vitest run --root ../.. --dir .",
+    "build:vercel": "node scripts/build-vercel.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.5",
+    "@pactwright/core": "workspace:*",
+    "@pactwright/seller": "workspace:*",
+    "@x402/core": "2.28.0",
+    "hono": "^4.10.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@stellar/stellar-base": "^15.0.0"
+  }
+}

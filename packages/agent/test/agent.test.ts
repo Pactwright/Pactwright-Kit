@@ -127,7 +127,7 @@ describe("Pactwright Agent Runtime", () => {
           amount: opts.amount,
           payTo: opts.payTo ?? VALID_ADDRESS_2,
           maxTimeoutSeconds: 60,
-          extra: { areFeesSponsored: true, pactwright: { condition: opts.condition } },
+          extra: { areFeesSponsored: true, pactwright: { condition: opts.condition, deliveryKey: "AB".repeat(32) } },
         },
       ],
     };
@@ -161,6 +161,8 @@ describe("Pactwright Agent Runtime", () => {
     const pact = await pw.buy(listing, { condition, idempotencyKey: "idem_key_m0", fetchImpl: s.fetchImpl });
 
     expect(pact.terms.mode).toBe("exact-refund");
+    // The seller's delivery key travels into the terms, or the verifier denies every verdict (K-27).
+    expect(pact.terms.deliveryKey).toBe("ab".repeat(32));
     expect(pact.deliveryReceipt).toBe("sha256=abcdef; sig=123456");
     expect(pact.paymentTx).toBe("ef".repeat(32));
     expect(Buffer.from(pact.body).toString("utf8")).toBe("Translated text result");

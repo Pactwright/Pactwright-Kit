@@ -19,12 +19,19 @@
     "@pactwright/core": "workspace:*",
     "@pactwright/agent": "workspace:*",
     "@witness/core": "workspace:*",
-    "@stellar/stellar-base": "^15.0.0"
+    "@stellar/stellar-base": "^15.0.0",
+    "@pactwright/adapters": "workspace:*",
+    "@x402/core": "2.28.0",
+    "@stellar/stellar-sdk": "^16.4.1"
   },
   "bin": {
     "pactwright": "./dist/index.js"
   },
   "files": [
     "dist"
-  ]
+  ],
+  "devDependencies": {
+    "@pactwright/seller": "workspace:*",
+    "@pactwright/demo-seller": "workspace:*"
+  }
 }
