@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-11-30 |
-| Progress | **58 / 65 tasks (89%)** |
+| Last updated | 2026-12-03 |
+| Progress | **59 / 66 tasks (89%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -19,7 +19,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 22 | 19 | 86% |
-| Phase 4 — Verifier | 15 | 14 | 93% |
+| Phase 4 — Verifier | 16 | 15 | 94% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -82,6 +82,7 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [ ] **V-13** The envelope hash commits to the signed envelope, not the proof hash; unique store key; test vector (ADR-018) — core · M · V-05
 - [x] **V-14** The verifier judges the pact on the chain, not the terms it is sent: condition hash and `pact_id` recomputed, escrow terms read with `get_pact`, delivery key bound to the seller account (ADR-019) — core · H · V-02, V-05 · ADR-019 (#176, 2026-11-08)
 - [x] **V-15** A non-delivery DENY needs an answer from the pact's own seller: no receipt and no trusted seller endpoint → no verdict, the `SELLER_WEBHOOK_URL` fallback removed (ADR-020, FR-V6) — core · H · V-07 · ADR-020 (#177, 2026-11-08)
+- [x] **V-16** Conditions decided without a model: `file.sha256`, `json.schema`, `http.ok` — core · M · V-04 · `feat/model-free-conditions` (2026-12-03) · Claim no more than the delivery receipt proves
 
 ## Phase 7 — v1
 
@@ -123,6 +124,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-03 | `feat/model-free-conditions` | V-16 (new, `[x]`) | Every verdict cost a model call, even for deliveries a machine can check exactly. `src/rules/model-free.ts` adds three kinds decided from the delivered body alone, routed in the pipeline after the receipt and evidence-hash checks and before any model: `file.sha256` (the body hashes to a frozen value; needs only the signed receipt), `json.schema` (UTF-8 JSON matching a schema subset: type, enum, const, properties, required, additionalProperties, items, min/max Items, Length and value), and `http.ok` (the seller answered with success, within size bounds). They are bounded by what the receipt proves: it signs the body's sha256, and `express.ts:62` signs only 2xx answers, so `http.ok` claims success and never a status code. A schema with any other keyword is refused at judgement, so nothing unenforced looks enforced; `pattern` is left out so a seller's regex cannot hang the verifier; nesting and collected errors are bounded. A kind that needs bytes the verifier could not load gives no verdict, not a guess. 17 tests, four of them through `runPipeline` with a model spy that is never called; suite 518 passed, 3 skipped. |
 | 2026-11-30 | release `v0.1.0` | K-22 → `[x]` | The ten tarballs are attached to release `v0.1.0`, built from `main` at `425cd10` with `pnpm pack:release`. Checked from an empty directory against the live release: `create-pactwright-seller` installed by URL, a project scaffolded with no options installed with `npm install` (131 packages), started, answered `/health` and answered an unpaid call with 402; `@pactwright/cli` installed by URL passed all three checks on the real testnet envelope; all ten published checksums match the local build. K-17 (npm) stays open. |
 | 2026-11-30 | `feat/release-tarballs` | K-22 (new, `[~]`), K-17 note | K-17 is blocked on an npm account and on two vendored dependencies that are not on npm, and a scaffolded seller could not `npm install` at all. `scripts/pack-release.mjs` (`pnpm pack:release`) packs ten tarballs into `release/`: the eight packages and the two vendored ones, `@witness/core` and `@accensa/sdk`, under their own names with their own LICENSE and NOTICE. Each package is copied to a staging directory, its `workspace:*` dependencies are rewritten to the URL of the sibling tarball, the `source` export condition is dropped, and `@witness/core` is compiled to JavaScript there, because Node refuses to strip types from a file under `node_modules`. Nothing in the repo is modified and no vendored source changes. `create-pactwright-seller` now writes those URLs into the project's `package.json` (`--packages <base>` for a mirror; `--kit` still links a checkout). Tested outside the repo, from an empty directory with local tarballs: the scaffolder installed with `npm install`, the project it wrote installed with `npm install`, started, answered `/health` and answered an unpaid call with 402; `@pactwright/cli` installed the same way ran `pactwright envelope` on the real testnet envelope and passed all three checks. `[~]` because no release exists yet: the default URLs point at `releases/download/v0.1.0/`, which is empty until the tarballs are uploaded. 6 new tests on the tarballs' contents; suite 501 passed, 3 skipped. |
 | 2026-11-30 | `feat/create-seller` | K-21 (new, `[x]`), K-17 note | `create-pactwright-seller <directory>` writes an Express server with one pact-protected route, `src/settings.ts` (mode, price, route), `.env.example` and a README that says what to change and what must be true before taking a payment. The template is real code, not text: the package's tests import it and get a 402 with pact terms from it. It refuses a non-empty directory, a bad price, route, mode or name, a `--kit` that is not a Kit or is not built, and writes nothing when it refuses. Running a generated project for real found a defect that predates it: `examples/seller-express` could not start under plain Node either, because the vendored `@accensa/sdk` wrapper exported TypeScript source whose imports name `.js` files and its build emitted declarations only. The wrapper (`package.json`, `tsconfig.build.json`; no vendored source touched) now emits JavaScript and exports it. After that a generated project installs with `--kit`, starts, answers `/health`, answers an unpaid call with 402 and the `pact` scheme terms, and its startup check reports a missing USDC trustline on the test account. K-17 is still open: nothing is on npm, nobody is logged in to npm on the machine this ran on, and K-17 now records a second blocker (the two vendored `workspace:*` dependencies). 21 new tests; suite 477 passed, 3 skipped. |
