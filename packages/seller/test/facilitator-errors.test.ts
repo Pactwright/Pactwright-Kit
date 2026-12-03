@@ -115,12 +115,12 @@ describe("ADR-026: an exact-refund settlement names its pact", () => {
     app.post("/r", (c) => c.json({}));
     const res = await app.request("/r", { method: "POST", headers: { "PAYMENT-SIGNATURE": payment, "X-Pactwright-Nonce": "42" } });
     expect(res.status).toBe(200);
-    const sent = settle.mock.calls[0]![1] as { extra: { pactwright: Record<string, unknown> } };
+    const sent = (settle.mock.calls[0] as unknown as [unknown, { extra: { pactwright: Record<string, unknown> } }])[1];
     const condHash = conditionHash({ kind: "http.ok" });
     expect(sent.extra.pactwright).toMatchObject({ nonce: "42", conditionHash: condHash, pactId: pactId(buyer, seller, 42n, condHash) });
     expect(res.headers.get("x-pactwright-pact")).toBe(sent.extra.pactwright.pactId);
     // Verification is against the 402's own requirement, without the added fields.
-    expect((verify.mock.calls[0]![1] as { extra: { pactwright: Record<string, unknown> } }).extra.pactwright.pactId).toBeUndefined();
+    expect((verify.mock.calls[0] as unknown as [unknown, { extra: { pactwright: Record<string, unknown> } }])[1].extra.pactwright.pactId).toBeUndefined();
   });
 
   it("leaves escrow requirements unchanged", async () => {
