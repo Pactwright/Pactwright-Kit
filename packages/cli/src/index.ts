@@ -7,12 +7,14 @@ import { pact } from "./commands/pact.ts";
 import { envelope } from "./commands/envelope.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
+import { demo } from "./commands/demo.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
 export { envelope, checkEnvelope, verifierAddress, type EnvelopeCommandOptions, type EnvelopeCheckLine } from "./commands/envelope.ts";
 export { agentCreate, type AgentCreateCommandOptions } from "./commands/agent-create.ts";
 export { agentTopup, type AgentTopupCommandOptions } from "./commands/agent-topup.ts";
+export { demo, readOffer, checkReceipt, DEFAULT_DEMO_SELLER, type DemoCommandOptions, type DemoOffer } from "./commands/demo.ts";
 
 export const VERSION = "0.1.0";
 
@@ -22,6 +24,7 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
   pact,
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
+  demo,
 };
 
 export function showHelp(): void {
@@ -33,6 +36,7 @@ Commands:
   pact          Display terms, receipt, or certificate for a pact
   agent-create  Create and fund an agent keypair with testnet USDC
   agent-topup   Top up an existing agent keypair from a sponsor account
+  demo          Buy once from a pact-protected seller on testnet and check the receipt
 
 Options:
   --help, -h     Show help

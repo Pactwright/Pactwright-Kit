@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-03 |
-| Progress | **60 / 67 tasks (90%)** |
+| Progress | **61 / 68 tasks (90%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 23 | 20 | 87% |
+| Phase 3 — Kit | 24 | 21 | 88% |
 | Phase 4 — Verifier | 16 | 15 | 94% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
@@ -62,6 +62,7 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-21** `create-pactwright-seller`: scaffold a seller with one pact-protected route — core · M · K-15 · `feat/create-seller` (2026-11-30) · Installs from npm only once K-17 lands; until then `--kit` links a built checkout
 - [x] **K-22** Install the packages without npm: release tarballs on GitHub, and a scaffolder that depends on them by URL — core · M · K-21 · kit#185, release [`v0.1.0`](https://github.com/Pactwright/Pactwright-Kit/releases/tag/v0.1.0) (2026-11-30)
 - [x] **K-23** Sellers answer non-delivery challenges: a delivery ledger, `challengeHandler`, and the verifier reading `pactwright.challenge_url` from the seller's account — core · M · V-07, ADR-020 · `feat/seller-challenge` (2026-12-03) · ADR-025 (Proposed); a 404 for an unknown pact is no verdict, never a DENY
+- [x] **K-24** `pactwright demo` and a hosted demo seller: one real testnet purchase, terms shown first, receipt verified — core · M · K-23, V-16 · `feat/demo-seller` (2026-12-03) · Sells a fortune for 0.01 USDC; condition `json.schema`, judged without a model
 - [ ] **K-17** Publish `@pactwright/*` 0.1.0 to npm — core · T · K-16 — reopened: `@pactwright/*` is not on npm (E404); needs the npm scope (F-01) and a token. **2026-11-30:** a second blocker, found while scaffolding a seller: `@pactwright/seller` depends on `@accensa/sdk` and `@pactwright/cli` on `@witness/core`, both `workspace:*` packages vendored here and marked `private`, so a published `@pactwright/seller` would name a dependency that is not on npm. Publishing needs those two bundled into the packages that use them, or published under a Pactwright name with their licences. K-22 distributes all ten packages as release tarballs in the meantime
 
 ## Phase 4 — Verifier
@@ -125,6 +126,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-03 | `feat/demo-seller` | K-24 (new, `[x]`) | Nobody could see a pact happen without writing a seller and an agent. `services/demo-seller` is a Hono app (Vercel Function bundle and a Node server) that sells a one-line fortune for 0.01 testnet USDC, exact-refund, behind the real `pact` paywall, with a `json.schema` condition (V-16), a delivery receipt and the ADR-025 challenge endpoint; unconfigured, every route answers 503 with the missing settings. `pactwright demo` reads the 402, prints the terms, refuses over `--max` (default 0.05), off testnet, or without a key, pays with `buy()`, and reports success only when the receipt is the seller's signature over the bytes that arrived. `--dry-run` needs no key. Tests: the demo seller's 402 and delivery (the body passes the verifier's own `json.schema` rule; the challenge returns the same receipt), and the CLI against the real demo seller app through the real `buy()` with only the payment signature and facilitator stubbed, including a body swapped in transit that must not verify. Suite 538 passed, 3 skipped. |
 | 2026-12-03 | `feat/seller-challenge` | K-23 (new, `[x]`), ADR-025 | ADR-020 made a non-delivery DENY need the seller's own answer, but no seller could give one, so FR-V6 only worked through the silence policy. `pact()` and `pactHono()` now record each paid request in a `DeliveryLedger` (the receipt signed for a 2xx, or the status of a failed paid request; a delivery is never overwritten; a failed write leaves the pact unknown). `challengeHandler`/`challengeHandlerHono` answer 200 with the receipt, 200 `delivered:false`, 404 for an unknown pact, 503 for an unreadable ledger. The verifier reads the endpoint from the on-chain seller's `pactwright.challenge_url` account entry (https, dotted public host name, no credentials, no redirects) and denies only on an explicit `delivered:false` for the same pact; `{}`, `null`, a redirect or an answer about another pact is now no answer, tightening ADR-020. Tests: a real Hono and a real Express seller answered through the verifier's own client (receipt round-trips and verifies against the delivery key; a 502/500 paid request is an admission; an unknown pact is unanswered); URL refusals for http, credentials, localhost, .internal, .local, bare IPv4/IPv6 and single-label hosts. Suite 529 passed, 3 skipped. |
 | 2026-12-03 | `feat/model-free-conditions` | V-16 (new, `[x]`) | Every verdict cost a model call, even for deliveries a machine can check exactly. `src/rules/model-free.ts` adds three kinds decided from the delivered body alone, routed in the pipeline after the receipt and evidence-hash checks and before any model: `file.sha256` (the body hashes to a frozen value; needs only the signed receipt), `json.schema` (UTF-8 JSON matching a schema subset: type, enum, const, properties, required, additionalProperties, items, min/max Items, Length and value), and `http.ok` (the seller answered with success, within size bounds). They are bounded by what the receipt proves: it signs the body's sha256, and `express.ts:62` signs only 2xx answers, so `http.ok` claims success and never a status code. A schema with any other keyword is refused at judgement, so nothing unenforced looks enforced; `pattern` is left out so a seller's regex cannot hang the verifier; nesting and collected errors are bounded. A kind that needs bytes the verifier could not load gives no verdict, not a guess. 17 tests, four of them through `runPipeline` with a model spy that is never called; suite 518 passed, 3 skipped. |
 | 2026-11-30 | release `v0.1.0` | K-22 → `[x]` | The ten tarballs are attached to release `v0.1.0`, built from `main` at `425cd10` with `pnpm pack:release`. Checked from an empty directory against the live release: `create-pactwright-seller` installed by URL, a project scaffolded with no options installed with `npm install` (131 packages), started, answered `/health` and answered an unpaid call with 402; `@pactwright/cli` installed by URL passed all three checks on the real testnet envelope; all ten published checksums match the local build. K-17 (npm) stays open. |
