@@ -1,0 +1,34 @@
+{
+  "name": "@pactwright/ai-tools",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Pactwright's buyer tools for the Vercel AI SDK, LangChain.js and the OpenAI Agents SDK.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "vitest run --root ../.. --dir .",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@pactwright/agent": "workspace:*",
+    "@pactwright/mcp": "workspace:*",
+    "zod": "^4.1.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@langchain/core": "1.5.1",
+    "@openai/agents": "0.23.1",
+    "@pactwright/seller": "workspace:*",
+    "@pactwright/testing": "workspace:*",
+    "ai": "7.0.188",
+    "hono": "^4.13.14"
+  }
+}
