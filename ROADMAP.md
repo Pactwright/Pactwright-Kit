@@ -17,6 +17,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 
 | Section | Tasks | Done | % |
 |---|---|---|---|
+| 2026-12-03 | `feat/demo-seller` | — | CodeQL flagged the canary test stub's `startsWith("https://demo.test")` as incomplete URL sanitization; the stub now parses the URL and routes by `origin`. No task status change. |
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 26 | 23 | 88% |
 | Phase 4 — Verifier | 16 | 15 | 94% |
