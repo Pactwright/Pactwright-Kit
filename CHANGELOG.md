@@ -4,6 +4,7 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- Seller: an exact-refund settlement names its pact (`pactId`, `nonce`, `conditionHash` in `extra.pactwright` sent to `settle`), so the facilitator can record it and Studio can show it (ADR-026, K-30).
 - `@pactwright/ai-tools`: the buyer tools for the Vercel AI SDK, LangChain.js and the OpenAI Agents SDK, with an `approveSpend` hook (K-29).
 - `@pactwright/testing`: an in-memory network (balances, a checking facilitator, a model of the escrow contract, the real verifier) for testing sellers and agents; the verifier now ships as a library (`@pactwright/verifier`) (K-28).
 - Seller: a facilitator that throws is answered with a 402 (payment rejected) or a 502 that says whether the buyer was charged, instead of a 500 (K-25).

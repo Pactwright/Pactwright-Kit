@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-03 |
-| Progress | **66 / 73 tasks (90%)** |
+| Progress | **67 / 74 tasks (91%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 29 | 26 | 90% |
+| Phase 3 — Kit | 30 | 27 | 90% |
 | Phase 4 — Verifier | 16 | 15 | 94% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
@@ -68,6 +68,7 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-27** `pactwright canary`: a scheduled, complete testnet pact (buy, receipt, evidence, verdict, sweep) reported to Studio's `/status` — core · M · K-24, K-26 · `feat/canary` (2026-12-03) · Runs every 6 h from `pactwright-evidence`; needs `FACILITATOR_API_KEY` on the demo seller to pass
 - [x] **K-28** `@pactwright/testing`: an in-memory network for testing sellers and agents, with the real verifier; the verifier ships as a library — core · M · K-26, K-27 · `feat/testing-kit` (2026-12-03)
 - [x] **K-29** `@pactwright/ai-tools`: the buyer tools for the Vercel AI SDK, LangChain.js and the OpenAI Agents SDK — core · M · K-26, K-28 · `feat/ai-tools` (2026-12-03)
+- [x] **K-30** An exact-refund settlement names its pact, so the facilitator can record it and Studio can show it — core · S · K-06 · ADR-026 (Studio) · `feat/exact-pact-record` (2026-12-03)
 - [ ] **K-17** Publish `@pactwright/*` 0.1.0 to npm — core · T · K-16 — reopened: `@pactwright/*` is not on npm (E404); needs the npm scope (F-01) and a token. **2026-11-30:** a second blocker, found while scaffolding a seller: `@pactwright/seller` depends on `@accensa/sdk` and `@pactwright/cli` on `@witness/core`, both `workspace:*` packages vendored here and marked `private`, so a published `@pactwright/seller` would name a dependency that is not on npm. Publishing needs those two bundled into the packages that use them, or published under a Pactwright name with their licences. K-22 distributes all ten packages as release tarballs in the meantime
 
 ## Phase 4 — Verifier
@@ -131,6 +132,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-03 | `feat/exact-pact-record` | K-30 (new, `[x]`) | Studio could not show exact-refund pacts: nothing on-chain names them, and the facilitator never sees the nonce, so it cannot derive the id (and must not, outside `hashing.ts`). `settleRequirement` adds `pactId`, `nonce` and `conditionHash` to the `extra.pactwright` of the requirement the paywall sends to `settle`, for `exact` only; escrow is unchanged. The exact scheme checks scheme, network, asset, amount and payee, never `extra`, so the payment is unchanged, and verification still uses the 402's own requirement. Pairs with accensa/x402-facilitator-stellar#852 (records it) and Studio ADR-026 (recomputes the id and checks the transfer before showing it). Tests: the id sent to settle equals `pactId(buyer, seller, nonce, conditionHash)` and the `X-Pactwright-Pact` header; verify sees no added fields; escrow passes through. |
 | 2026-12-03 | `feat/ai-tools` | K-29 (new, `[x]`) | MCP covers hosts like Claude Desktop, but most agent developers wire tools in code. `@pactwright/ai-tools` wraps the five MCP tool definitions (not a copy) for the Vercel AI SDK 7, LangChain.js 1.5 and the OpenAI Agents SDK 0.23 (its zod path forces strict mode, which would make optional fields required, so it gets plain JSON Schema with `strict: false`, still validated by zod). One subpath per framework, all optional peers; one tool set shares one context; `approveSpend` runs before every purchase and a refusal pays nothing. Tests drive each framework's own tool-calling path against a seller on `@pactwright/testing`. Releases pack 13 tarballs. |
 | 2026-12-03 | `feat/testing-kit` | K-28 (new, `[x]`) | A developer integrating Pactwright had to work out a fake facilitator, keys, evidence and a verifier before writing one test. `@pactwright/testing` gives each test a network in memory: USDC balances; a facilitator that checks every payment against the seller's own requirement (scheme, payee, asset, amount) and the payer's balance, and can be told to `reject`, refuse the seller, or be down at verify or settle; a model of the `pact` contract (open, record_verdict, settle, release, strict deadlines, ledger clock) whose payouts were checked against `lifecycle.rs` (release always returns the whole cap; settle is up to the allowed amount, before the settle deadline, or the cap under silence pay); and the real verifier, checking terms against that chain with the sellers' published delivery keys. `net.seller()`, `net.agent()`, `net.mount()` (Hono, Express on a real socket, or a fetch handler), `net.offer()`, `net.verdict()`. An unmounted origin throws, so nothing leaves the process. The verifier ships as `@pactwright/verifier` (build, exports, in the release tarballs), and the release now packs twelve tarballs. Checking the model against the contract found that `agent.pact()`'s release wording claimed an allowed pact past its deadline returns only what is unpaid; fixed on K-26. 10 developer-style tests (Hono and Express sellers, exact-refund and escrow, a DENY, no funds, a settle outage that moves nothing, a rejected payment); suite 594 passed, 3 skipped. |
 | 2026-12-03 | `fix/facilitator-errors` (merge `origin/main`) | — | Merged `origin/main` (`27e079c`, #188 K-23) into the branch: kept both sides in CHANGELOG, `packages/seller/README.md` (facilitator failures and challenge endpoint) and ROADMAP, and recounted to 62 / 69 (90%) with K-25, K-23 and K-26 all present. |
