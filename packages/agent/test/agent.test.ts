@@ -60,12 +60,14 @@ describe("Pactwright Agent Runtime", () => {
   const verifier = new VerifierWitness({
     fetchImpl: vi.fn(async () =>
       new Response(
+        // The verifier's real 201 answer (services/verifier/src/server.ts): stroops, decision inside the envelope.
         JSON.stringify({
-          verdict: "ALLOW",
-          amount: "1.00",
-          envelopeRef: "env_test_123",
+          envelope: { verdict: { decision: "ALLOW" } },
+          envelopeRef: "verdict-v1 sha256=" + "ee".repeat(32),
+          amount: "10000000",
+          attestation: null,
         }),
-        { status: 200 },
+        { status: 201 },
       ),
     ),
   });

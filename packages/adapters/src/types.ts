@@ -44,16 +44,35 @@ export interface BudgetResult {
  */
 export type AuthEntry = string;
 
+/** An evidence item the verifier can load: `uri` must resolve under its evidence bucket. */
+export interface VerdictEvidence {
+  uri: string;
+  sha256: string;
+  mimeType: string;
+  /** Default `document`. */
+  type?: "document" | "invoice_photo" | "receipt_photo" | "delivery_note_photo" | "task_photo";
+  /** Default: the pact's buyer. */
+  uploader?: string;
+  /** Default: now. */
+  createdAt?: string;
+}
+
 export interface VerdictInput {
   terms: PactTerms;
-  evidence: { uri: string; sha256: string; mimeType: string }[];
+  evidence: VerdictEvidence[];
   deliveryReceipt?: string;
+  /** `delivery` (default), or `dispute-<n>` for a dispute inside the refund window. */
+  milestone?: "delivery" | `dispute-${number}`;
 }
 
 export interface VerdictOutput {
   verdict: Verdict;
+  /** Decimal USDC, e.g. "1.00". */
   amount: string;
+  /** `verdict-v1 sha256=<hex> …`: the signed envelope's reference (fetch it at `/v1/envelopes/<hex>`). */
   envelopeRef: string;
+  /** The on-chain attestation, for escrow pacts; absent for disputes and exact-refund pacts. */
+  attestation?: unknown;
 }
 
 export interface Discovery {
