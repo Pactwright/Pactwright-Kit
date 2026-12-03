@@ -285,7 +285,19 @@ x402 route into a pact-protected route. Runnable examples:
 **Agent and MCP.** `@pactwright/agent` exposes find, buy, await and certificate, plus metered sessions;
 `@pactwright/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
 `get_certificate`; `@pactwright/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
-`agent-topup`.
+`agent-topup`, `demo`.
+
+**Watching one pact happen.** `pactwright demo` buys once from the hosted
+[demo seller](services/demo-seller) on testnet: it shows the seller's terms, refuses anything above
+`--max` (0.05 USDC by default) or off testnet, pays through the facilitator, and only reports success
+once the delivery receipt verifies against the seller's key. `--dry-run` shows the terms and needs no
+key; `--seller <url>` points it at any other pact-protected route.
+
+**The canary.** `pactwright canary` does the same purchase and then the rest of a pact's life: it
+publishes the delivered bytes to the evidence store, asks the hosted verifier for a verdict on them
+(the only healthy answer is a signed ALLOW), sweeps the 0.01 USDC back to the buyer, and posts the
+run to Studio's `/api/ops/canary`, which keeps it for `/status`. A workflow in
+[`pactwright-evidence`](https://github.com/Pactwright/pactwright-evidence) runs it every six hours.
 
 Every MCP tool states the four behaviour hints a host warns users from (`readOnlyHint`,
 `destructiveHint`, `idempotentHint`, `openWorldHint`), and they are required on `ToolDefinition`, so a
