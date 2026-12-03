@@ -1,4 +1,5 @@
 /** Route options → behavior. ARCHITECTURE §6.3. */
+import { defaultDeliveryLedger, type DeliveryLedger } from "./challenge.ts";
 import { Keypair, type Mode, type Silence } from "@pactwright/core";
 
 export interface PactRouteOptions<Req = unknown> {
@@ -66,6 +67,11 @@ export interface SellerConfig {
   facilitatorApiKey?: string;
   /** How long a signed payment stays valid. Default 60. */
   maxTimeoutSeconds?: number;
+  /**
+   * Where each paid request's outcome is recorded, for the non-delivery challenge (ADR-025). Default:
+   * in memory, shared by every route of this process. Give a durable one in production.
+   */
+  deliveryLedger?: DeliveryLedger;
 }
 
 export type ResolvedSellerConfig = Required<
@@ -127,6 +133,7 @@ export function resolveSellerConfig(override?: Partial<SellerConfig>): ResolvedS
     usdcSac,
     facilitatorUrl,
     maxTimeoutSeconds: override?.maxTimeoutSeconds ?? 60,
+    deliveryLedger: override?.deliveryLedger ?? defaultDeliveryLedger,
     ...(pactContractId ? { pactContractId } : {}),
     ...(refundVaultId ? { refundVaultId } : {}),
     ...(facilitatorApiKey ? { facilitatorApiKey } : {}),

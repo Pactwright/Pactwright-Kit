@@ -184,33 +184,21 @@ describe("VerifierWitness", () => {
     refundWindowLedgers: 17280,
   };
 
-  it("requests verdict over HTTP", async () => {
-    const fetchImpl = vi.fn<typeof fetch>(async () =>
-      new Response(
-        JSON.stringify({
-          verdict: "allow",
-          amount: "1.00",
-          envelopeRef: "envelope_abc_123",
-        }),
-        { status: 200 },
-      ),
-    );
-
-    const verifier = new VerifierWitness({
-      verifierUrl: "https://mock.verifier.io",
-      fetchImpl,
-    });
-
-    const output = await verifier.requestVerdict({
-      terms: mockTerms,
-      evidence: [{ uri: "https://blob.test/doc.pdf", sha256: "03".repeat(32), mimeType: "application/pdf" }],
-      deliveryReceipt: "sha256=xxx; sig=yyy",
-    });
-
-    expect(fetchImpl).toHaveBeenCalledOnce();
-    expect(output.verdict).toBe("ALLOW");
-    expect(output.amount).toBe("1.00");
-    expect(output.envelopeRef).toBe("envelope_abc_123");
+  // The protocol itself is pinned against the real verifier app in verifier-protocol.test.ts.
+  it("fills the evidence fields the verifier requires and sends the milestone", async () => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ verdict: null, reason: "model_refusal" }), { status: 202 }));
+    const verifier = new VerifierWitness({ verifierUrl: "https://mock.verifier.io", fetchImpl });
+    await expect(
+      verifier.requestVerdict({
+        terms: mockTerms,
+        evidence: [{ uri: "https://blob.test/doc.pdf", sha256: "AB".repeat(32), mimeType: "application/pdf" }],
+        milestone: "dispute-2",
+      }),
+    ).rejects.toThrow(/signed no verdict \(model_refusal\)/);
+    const sent = JSON.parse(String(fetchImpl.mock.calls[0]![1]!.body)) as { milestone: string; evidence: Record<string, unknown>[] };
+    expect(sent.milestone).toBe("dispute-2");
+    expect(sent.evidence[0]).toMatchObject({ type: "document", sha256: "ab".repeat(32), uploader: mockTerms.buyer });
+    expect(typeof sent.evidence[0]!.createdAt).toBe("string");
   });
 
   it("fetches and verifies envelope authenticity", async () => {

@@ -62,8 +62,10 @@ chain can't be read, the answer is `503 {"error":"chain_unavailable"}`.
 
 A request without `deliveryReceipt` gets `202 {"verdict":null,"reason":"no_delivery_receipt"}`
 ([ADR-020](../../docs/adr/ADR-020-non-delivery-needs-the-seller.md)). The verifier signs a
-non-delivery DENY only when the pact's own seller, at an endpoint the requester can't choose,
-answers `2xx` without a receipt; an unreachable or slow seller is no answer. There is no
+non-delivery DENY only when the pact's own seller, at the endpoint it publishes in its
+`pactwright.challenge_url` account data entry, answers `2xx {"delivered": false}` for that pact
+([ADR-025](../../docs/adr/ADR-025-seller-challenge-endpoint.md)). An unreachable or slow seller, a
+404, a redirect or an answer that says neither is no answer. There is no
 `SELLER_WEBHOOK_URL`: one URL for every seller challenged the wrong party. An escrow pact without a
 verdict falls to its silence policy at the verdict deadline (refund by default).
 

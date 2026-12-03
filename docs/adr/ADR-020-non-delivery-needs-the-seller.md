@@ -39,4 +39,5 @@ given seller would answer one.
   That was already true whenever the verifier was down; the buyer accepted it in the 402.
 - M0: no verdict means no refund decision; the buyer can still dispute with a receipt.
 - FR-V6 holds again once sellers publish a challenge endpoint the verifier can trust (for example a
-  seller account data entry, as ADR-019 does for the delivery key). That is future work.
+  seller account data entry, as ADR-019 does for the delivery key). ADR-025 does this, and narrows
+  point 2 to an explicit `delivered: false`.

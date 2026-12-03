@@ -2,6 +2,7 @@
 import type { Context, MiddlewareHandler, Next } from "hono";
 import type { FacilitatorClient } from "@x402/core/server";
 import { DELIVERY_HEADER, signDelivery } from "./delivery.ts";
+import { recordDelivery } from "./challenge.ts";
 import { type PactRouteOptions, type SellerConfig, resolveSellerConfig } from "./pact.ts";
 import { isPactTerminal, markPactTerminal } from "./express.ts";
 import { facilitatorFor, processPayment } from "./paywall.ts";
@@ -31,8 +32,13 @@ export function pactHono(
     for (const [name, value] of Object.entries(outcome.headers)) c.res.headers.set(name, value);
     if (c.res.status >= 200 && c.res.status < 300) {
       const body = new Uint8Array(await c.res.clone().arrayBuffer());
-      c.res.headers.set(DELIVERY_HEADER, signDelivery(outcome.pactId, body, cfg.deliverySecret));
+      const receipt = signDelivery(outcome.pactId, body, cfg.deliverySecret);
+      c.res.headers.set(DELIVERY_HEADER, receipt);
       markPactTerminal(outcome.pactId);
+      await recordDelivery(cfg.deliveryLedger, outcome.pactId, c.res.status, receipt);
+    } else {
+      // Paid, and answered with a failure: the one fact that lets the seller admit non-delivery (ADR-025).
+      await recordDelivery(cfg.deliveryLedger, outcome.pactId, c.res.status, null);
     }
   };
 }

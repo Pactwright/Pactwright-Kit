@@ -1,30 +1,41 @@
 import { z } from "zod";
 import type { ToolDefinition } from "../tool.ts";
 
-const input = z.object({ pactId: z.string() });
+const input = z.object({ pactId: z.string().regex(/^[0-9a-fA-F]{64}$/, "a pact id is 64 hexadecimal characters") });
 
 export const getPactTool: ToolDefinition<typeof input> = {
   name: "pactwright_get_pact",
   description:
-    "Get a pact's state and timeline. Not yet wired to a pact read: the agent has no get_pact path, so this refuses rather than describes.",
-  // `openWorldHint: false` is true only of the current handler: it throws before any request. When the
-  // real read is wired, this becomes a chain/indexer read and the hint must flip to true with it.
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    "Read a pact from the chain: its state, amounts, deadlines, and whether `release` would return money now. " +
+    "Exact-refund pacts have no contract state; for those it says so and returns what this server saw when it bought them.",
+  // A chain read: no side effects, same answer for the same ledger, but it reaches the network.
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   input,
   inputSchema: {
     type: "object",
     properties: {
-      pactId: { type: "string", description: "Pact ID hex" },
+      pactId: { type: "string", description: "Pact ID, 64 hex characters" },
     },
     required: ["pactId"],
   },
-  handler: async (args) => {
-    // A fabricated `state: "settled"` is worse than an error here: an agent reads this to decide
-    // whether its money is gone. The real read is the `pact` contract's `get_pact`
-    // (@pactwright/contracts-client), which no agent-facing API reaches yet.
-    throw new Error(
-      `pactwright_get_pact cannot read pact ${args.pactId}: no pact-state read is wired into the agent, ` +
-        "and this tool will not invent one. Read the certificate with pactwright_get_certificate, or the Studio API.",
-    );
+  handler: async (args, context) => {
+    if (!context?.agent) throw new Error("Pactwright agent runtime is not initialized");
+    const id = args.pactId.toLowerCase();
+    // A failed chain read throws: an agent deciding whether its money is gone must not get a guess.
+    const status = await context.agent.pact(id);
+    const known = context.pacts?.get(id);
+    if (status.found) return status;
+    if (known?.terms.mode === "exact-refund") {
+      return {
+        found: false,
+        pactId: id,
+        mode: "exact-refund",
+        reason: "an exact-refund pact is a plain USDC transfer to the seller, with no contract state; a refund is the seller's own transfer back",
+        paymentTx: known.paymentTx ?? null,
+        deliveryReceipt: known.deliveryReceipt ?? null,
+        delivered: Boolean(known.deliveryReceipt),
+      };
+    }
+    return status;
   },
 };

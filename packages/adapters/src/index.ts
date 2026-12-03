@@ -6,7 +6,7 @@ export { GateManual } from "./gate-manual/index.ts";
 export { GateVespi } from "./gate-vespi/index.ts";
 export { WalletKeypair } from "./wallet-keypair/index.ts";
 export { WalletPollar } from "./wallet-pollar/index.ts";
-export { VerifierWitness } from "./verifier-witness/index.ts";
+export { VerifierWitness, NoVerdictError, VerdictExistsError, VerdictRequestError } from "./verifier-witness/index.ts";
 export {
   computeWeightedReputation,
   type PactHistoryRecord,
