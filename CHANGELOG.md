@@ -4,6 +4,7 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- `@pactwright/testing`: an in-memory network (balances, a checking facilitator, a model of the escrow contract, the real verifier) for testing sellers and agents; the verifier now ships as a library (`@pactwright/verifier`) (K-28).
 - Seller: a facilitator that throws is answered with a 402 (payment rejected) or a 502 that says whether the buyer was charged, instead of a 500 (K-25).
 - `pactwright canary`: one complete testnet pact (buy, receipt, evidence, verdict, sweep) reported to Studio. Fixed on the way: `buy()` left the seller's delivery key out of the pact terms, so the verifier denied every verdict, and `pactwright demo` sent an empty verifier key (K-27).
 - `pactwright demo` and a hosted demo seller (`services/demo-seller`): one real testnet purchase, with the receipt checked (K-24).

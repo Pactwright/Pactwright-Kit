@@ -38,7 +38,7 @@ afterAll(() => {
 describe("release tarballs", () => {
   const tarballs = () => readdirSync(out).filter((f) => f.endsWith(".tgz")).sort();
 
-  it("packs the eight packages and the two vendored ones they depend on", () => {
+  it("packs the ten packages and the two vendored ones they depend on", () => {
     expect(tarballs()).toEqual([
       "accensa-sdk-0.1.0.tgz",
       "create-pactwright-seller-0.1.0.tgz",
@@ -49,6 +49,8 @@ describe("release tarballs", () => {
       "pactwright-core-0.1.0.tgz",
       "pactwright-mcp-0.1.0.tgz",
       "pactwright-seller-0.1.0.tgz",
+      "pactwright-testing-0.1.0.tgz",
+      "pactwright-verifier-0.1.0.tgz",
       "witness-core-0.0.1.tgz",
     ]);
   });
@@ -104,10 +106,10 @@ describe("release tarballs", () => {
 
   it("writes checksums and a manifest for the release", () => {
     const sums = readFileSync(join(out, "SHA256SUMS"), "utf8").trim().split("\n");
-    expect(sums).toHaveLength(10);
+    expect(sums).toHaveLength(12);
     for (const line of sums) expect(line).toMatch(/^[0-9a-f]{64} {2}\S+\.tgz$/);
     const packages = JSON.parse(readFileSync(join(out, "packages.json"), "utf8"));
     expect(packages.base).toBe(BASE);
-    expect(packages.packages).toHaveLength(10);
+    expect(packages.packages).toHaveLength(12);
   });
 });

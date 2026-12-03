@@ -39,7 +39,9 @@ const out = resolve(flag("--out") ?? join(ROOT, "release"));
 const PACKAGES = [
   { dir: "vendor/witness-core", vendored: true, compile: true },
   { dir: "vendor/accensa-sdk", vendored: true },
-  ...["core", "contracts-client", "adapters", "agent", "seller", "mcp", "cli", "create-pactwright-seller"].map((name) => ({ dir: `packages/${name}` })),
+  ...["core", "contracts-client", "adapters", "agent", "seller", "mcp", "cli", "create-pactwright-seller", "testing"].map((name) => ({ dir: `packages/${name}` })),
+  // The verifier as a library: the testing kit runs it in-process, and anyone can run their own.
+  { dir: "services/verifier" },
 ];
 
 const manifest = (dir) => JSON.parse(readFileSync(join(ROOT, dir, "package.json"), "utf8"));
