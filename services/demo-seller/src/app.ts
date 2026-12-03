@@ -74,7 +74,10 @@ export function createDemoSeller(options: DemoSellerOptions = {}): Hono {
   app.get("/health", (c) => c.json({ ok: config !== null, ...(config ? { seller: config.sellerAddress } : { problems }) }, config ? 200 : 503));
 
   app.get("/", (c) => {
-    const base = new URL(c.req.url).origin;
+    // Behind a proxy (Vercel) the request arrives as http; the address people use is https.
+    const url = new URL(c.req.url);
+    const proto = c.req.header("x-forwarded-proto")?.split(",")[0]?.trim();
+    const base = `${proto === "https" || proto === "http" ? proto : url.protocol.replace(":", "")}://${url.host}`;
     return c.json({
       name: "Pactwright demo seller",
       about: "Buy a one-line fortune for 0.01 testnet USDC through a real pact. Nothing here is mainnet money.",
@@ -90,6 +93,14 @@ export function createDemoSeller(options: DemoSellerOptions = {}): Hono {
     app.all("*", (c) => c.json({ error: "not_configured", problems }, 503));
     return app;
   }
+
+  // A facilitator that refuses or fails is not the seller crashing: say what happened. Nothing was
+  // settled when this runs before the handler, so nobody was charged.
+  app.onError((err, c) => {
+    const reason = (err as { invalidReason?: string }).invalidReason;
+    console.error(JSON.stringify({ level: "error", msg: "paid request failed", reason: reason ?? String(err) }));
+    return c.json({ error: "payment_not_processed", reason: reason ?? "the facilitator could not be reached" }, 502);
+  });
 
   const route: PactRouteOptions<unknown> = {
     mode: "exact-refund",

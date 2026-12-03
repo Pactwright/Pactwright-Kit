@@ -18,6 +18,14 @@ Everything it uses is the real thing:
 - `GET /` describes the seller and the command to try it. `GET /health` answers `503` with the missing
   settings until it is configured.
 
+## The hosted one
+
+`https://pactwright-demo-seller.vercel.app` (Vercel project `pactwright-demo-seller`), paying testnet
+account `GCS4R5R7SM33WXB34MUIVTVQB2ABDPZR4E7W64MTR7MFSY4GJNV26ZVS`, which publishes
+`pactwright.challenge_url` so the verifier can challenge it. A facilitator refusal answers `502
+{"error":"payment_not_processed"}`; nothing is settled before the facilitator verifies, so nobody is
+charged.
+
 ## Running it
 
 Locally: set the variables below, then `PORT=4100 pnpm --filter @pactwright/demo-seller start`.
@@ -31,6 +39,7 @@ On Vercel, from this directory: `vercel link`, `pnpm run build:vercel`, `vercel 
 | `VERIFIER_PUBLIC_KEY`, `VERIFIER_URL` | The verifier named in the terms. |
 | `USDC_SAC_ID` | Testnet USDC's contract. |
 | `FACILITATOR_URL` | The x402 facilitator that verifies and settles. |
+| `FACILITATOR_API_KEY` | Sent to a facilitator that requires one (the hosted one does). |
 
 The delivery ledger is in memory, so a cold start forgets which pacts it served. A challenge about a
 forgotten pact answers `404`, which is no verdict, never a refund of something delivered.

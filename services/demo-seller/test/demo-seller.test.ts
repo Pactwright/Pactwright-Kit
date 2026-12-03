@@ -71,6 +71,26 @@ describe("demo seller", () => {
     expect(await challenged.json()).toEqual({ pactId, deliveryReceipt: res.headers.get(DELIVERY_HEADER) });
   });
 
+  it("answers a facilitator refusal with a stated 502, not a crash", async () => {
+    const refusing = {
+      verify: vi.fn(async () => {
+        throw Object.assign(new Error("missing_auth_header: unauthorized"), { invalidReason: "missing_auth_header" });
+      }),
+      settle: vi.fn(),
+      getSupported: vi.fn(),
+    } as unknown as FacilitatorClient;
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await createDemoSeller({ config, facilitator: refusing }).request(DEMO_PATH, { method: "POST", headers: { "PAYMENT-SIGNATURE": payment, "X-Pactwright-Nonce": "9" } });
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ error: "payment_not_processed", reason: "missing_auth_header" });
+    expect(refusing.settle).not.toHaveBeenCalled();
+  });
+
+  it("uses the forwarded https origin behind a proxy", async () => {
+    const res = await createDemoSeller({ config, facilitator: facilitator() }).request("http://demo.test/", { headers: { "x-forwarded-proto": "https" } });
+    expect(((await res.json()) as { try: string }).try).toBe("pactwright demo --seller https://demo.test/fortune");
+  });
+
   it("describes itself at /, with the command to try it", async () => {
     const res = await createDemoSeller({ config, facilitator: facilitator() }).request("https://demo.test/");
     const body = (await res.json()) as Record<string, unknown>;
