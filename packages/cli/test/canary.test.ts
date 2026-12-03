@@ -53,12 +53,12 @@ function world() {
       }),
   });
   const fetchImpl: typeof fetch = async (input, init) => {
-    const url = String(input);
-    if (url.startsWith("https://demo.test")) {
-      const res = await shop.request(url.replace("https://demo.test", ""), init as RequestInit);
-      return res;
+    const { origin, pathname, search } = new URL(String(input));
+    if (origin === "https://demo.test") {
+      return shop.request(pathname + search, init as RequestInit);
     }
-    return verifierApp.request(url.replace("https://verifier.test", ""), init as RequestInit);
+    if (origin !== "https://verifier.test") throw new Error(`unexpected host ${origin}`);
+    return verifierApp.request(pathname + search, init as RequestInit);
   };
   const payment = {
     pay: async () => ({
