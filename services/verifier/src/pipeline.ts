@@ -10,6 +10,7 @@ import { deliveryMessage, toStroops, type PactTerms } from "@pactwright/core";
 import { Keypair, StrKey } from "@stellar/stellar-base";
 import type { EvidenceItem, VerdictEnvelope } from "./types.ts";
 import { getRuleSet } from "./rules/index.ts";
+import { getModelFreeRuleSet } from "./rules/model-free.ts";
 import { llmAdapter } from "./models/llm.ts";
 import type { ModelAdapter } from "./models/types.ts";
 import { signVerdict } from "./sign.ts";
@@ -338,6 +339,28 @@ export async function runPipeline(
 
   // 3. Select rule set by condition.kind
   const kind = String(terms.condition["kind"] ?? "document.translation");
+
+  // 3a. Conditions decided without a model (V-16): the delivered body, bound by the receipt, decides.
+  const modelFree = getModelFreeRuleSet(kind);
+  if (modelFree) {
+    const deliveredIndex = evidence.findIndex((e) => e.sha256.toLowerCase() === parsedReceipt.bodySha256);
+    // Bytes count only when they were loaded and checked against their hash above; the placeholder
+    // payload used without a loader is not the delivery.
+    const bytes = options?.evidenceLoader && deliveredIndex >= 0 ? (evidencePayloads[deliveredIndex]?.data ?? null) : null;
+    const decided = modelFree.decide({ bodySha256: parsedReceipt.bodySha256, bytes }, terms.condition, capStroops);
+    if ("needs" in decided) return "no-verdict";
+    const signed = await signVerdict({
+      terms,
+      decision: decided,
+      evidence,
+      verifierKey,
+      milestone,
+      ledgerSeq: options?.ledgerSeq,
+      envelopeBaseUrl: options?.envelopeBaseUrl,
+    });
+    return { envelope: signed.envelope, envelopeRef: signed.envelopeRef, attestation: signed.attestation, amount: decided.amount };
+  }
+
   const ruleSet = getRuleSet(kind);
   if (!ruleSet) {
     const denyDecision: RuleDecision = {

@@ -4,6 +4,7 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- Verifier: three conditions decided without a model, `file.sha256`, `json.schema` and `http.ok` (V-16).
 - `pnpm pack:release` packs every package as an installable tarball, and `create-pactwright-seller` depends on the release tarballs by URL, so a scaffolded project installs without npm or a Kit checkout (K-22).
 - `create-pactwright-seller`: scaffolds an Express seller with one pact-protected route (K-21). `@accensa/sdk`'s vendored wrapper now builds JavaScript, so a seller starts under plain Node.
 - `pactwright envelope <reference | url | file>`: loads a verdict envelope and reports every check on its own line, with `--expect-verifier` and `--expect-pact` (K-20, kit#158).

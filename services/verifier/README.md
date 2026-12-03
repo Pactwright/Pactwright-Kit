@@ -78,6 +78,26 @@ Envelopes are stored in Postgres (`verifier_envelopes`, one row per pact and mil
 restart or redeploy keeps them and their links keep resolving. Without a database (local runs
 only) they're kept in memory.
 
+### Conditions that need no model
+
+Three condition kinds are decided from the delivered body alone, with no model call, so they cost
+nothing to judge and give the same answer every time (ROADMAP V-16, `src/rules/model-free.ts`):
+
+| Kind | Condition | ALLOW when |
+|---|---|---|
+| `file.sha256` | `{ "kind": "file.sha256", "sha256": "<64 hex>" }` | The delivered body hashes to `sha256`. Judged from the signed receipt alone. |
+| `json.schema` | `{ "kind": "json.schema", "schema": { … }, "maxBytes"?: n }` | The body is UTF-8 JSON matching `schema`. |
+| `http.ok` | `{ "kind": "http.ok", "minBytes"?: n, "maxBytes"?: n }` | The seller answered with success, and the body is within the size bounds (at least 1 byte by default). |
+
+They claim no more than the delivery receipt proves. The receipt signs the sha256 of the exact body, and
+the seller middleware signs one only for a 2xx answer, so `http.ok` means "answered with success", never a
+particular status code. `json.schema` supports `type`, `enum`, `const`, `properties`, `required`,
+`additionalProperties` (boolean), `items`, `minItems`, `maxItems`, `minLength`, `maxLength`, `minimum`
+and `maximum`; a schema using any other keyword is refused when the pact is judged, so a seller never
+believes a constraint is enforced when it is not. `pattern` is left out on purpose: a seller-chosen
+regular expression could hang the verifier. When a kind needs the body's bytes and the verifier could not
+load them, there is no verdict, and the pact's silence policy applies.
+
 ### Container Build & Run
 
 ```bash
