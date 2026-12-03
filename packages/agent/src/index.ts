@@ -2,6 +2,8 @@ export { createPactwright, type Pactwright, type PactwrightConfig } from "./clie
 export { buy, NONCE_HEADER, type BuyOptions, type Pact, type PaymentProvider, type PaymentRequest } from "./buy.ts";
 export { x402Payment, PactClientScheme, walletSigner } from "./x402.ts";
 export { awaitPact, type AwaitOptions } from "./await.ts";
+export { readPact, rpcPactReader, releaseNow, type PactChainReader, type PactStatus, type RawPact, type OnChainState } from "./pact-read.ts";
+export { dispute, type DisputeInput, type DisputeResult } from "./dispute.ts";
 export {
   createAgentAccount,
   topUp,
