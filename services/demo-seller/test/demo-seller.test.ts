@@ -82,7 +82,8 @@ describe("demo seller", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const res = await createDemoSeller({ config, facilitator: refusing }).request(DEMO_PATH, { method: "POST", headers: { "PAYMENT-SIGNATURE": payment, "X-Pactwright-Nonce": "9" } });
     expect(res.status).toBe(502);
-    expect(await res.json()).toEqual({ error: "payment_not_processed", reason: "missing_auth_header" });
+    // The shared paywall answers this itself (K-25), before the demo seller's own error handler.
+    expect(await res.json()).toMatchObject({ error: "payment_not_processed", reason: "missing_auth_header", charged: false });
     expect(refusing.settle).not.toHaveBeenCalled();
   });
 

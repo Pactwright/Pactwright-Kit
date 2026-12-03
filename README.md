@@ -287,6 +287,12 @@ x402 route into a pact-protected route. Runnable examples:
 `get_certificate`; `@pactwright/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
 `agent-topup`, `demo`.
 
+**Testing your integration.** `@pactwright/testing` runs a whole network in memory: balances, a
+facilitator that checks every payment, a model of the escrow contract with a ledger clock, and the real
+verifier. `createTestNetwork()`, then `net.seller()`, `net.agent()`, `net.mount()`, `net.offer()` and
+`net.verdict()` take a test from 402 to signed verdict with no keys and no testnet. See
+[`packages/testing`](packages/testing).
+
 **Watching one pact happen.** `pactwright demo` buys once from the hosted
 [demo seller](services/demo-seller) on testnet: it shows the seller's terms, refuses anything above
 `--max` (0.05 USDC by default) or off testnet, pays through the facilitator, and only reports success
@@ -318,7 +324,7 @@ pnpm install && pnpm build
 node packages/create-pactwright-seller/dist/index.js ../my-shop --kit .
 ```
 
-`pnpm pack:release` builds those tarballs into `release/`: the eight packages plus the two vendored ones
+`pnpm pack:release` builds those tarballs into `release/`: the ten packages (including the verifier and the testing kit) plus the two vendored ones
 they depend on (`@witness/core`, `@accensa/sdk`), each with its own licence, with every `workspace:*`
 dependency rewritten to the URL of its sibling tarball.
 
