@@ -72,9 +72,10 @@ export function releaseNow(p: RawPact, ledger: number): { now: boolean; why: str
   const state = STATES[p.state];
   if (state === "settled" || state === "released") return { now: false, why: `the pact is ${state}; nothing is left to release` };
   if (state === "denied") return { now: true, why: "the verifier denied it; release returns the cap to the buyer" };
-  if (ledger > p.settleDeadline) return { now: true, why: `past the settle deadline (ledger ${p.settleDeadline}); release returns what is unpaid to the buyer` };
+  // Released pacts always return the whole cap to the buyer (lifecycle.rs `release`), allowed or not.
+  if (ledger > p.settleDeadline) return { now: true, why: `past the settle deadline (ledger ${p.settleDeadline}); release returns the cap to the buyer` };
   if (state === "funded" && !p.metered && p.silence === 1 && ledger > p.verdictDeadline) {
-    return { now: true, why: `no verdict by the verdict deadline (ledger ${p.verdictDeadline}) and the silence policy is refund` };
+    return { now: true, why: `no verdict by the verdict deadline (ledger ${p.verdictDeadline}) and the silence policy is refund; release returns the cap to the buyer` };
   }
   if (state === "funded" && !p.metered && p.silence === 1) {
     return { now: false, why: `waiting for a verdict; if none is recorded, release opens after ledger ${p.verdictDeadline}` };
