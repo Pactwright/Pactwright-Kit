@@ -49,6 +49,11 @@ export const buyTool: ToolDefinition<typeof input> = {
       condition: args.condition,
       idempotencyKey: args.idempotencyKey,
     });
+    context.pacts?.set(pact.terms.pactId.toLowerCase(), {
+      terms: pact.terms,
+      ...(pact.deliveryReceipt ? { deliveryReceipt: pact.deliveryReceipt } : {}),
+      ...(pact.paymentTx ? { paymentTx: pact.paymentTx } : {}),
+    });
     return {
       pactId: pact.terms.pactId,
       terms: pact.terms,

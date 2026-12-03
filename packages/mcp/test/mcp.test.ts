@@ -37,6 +37,8 @@ describe("Pactwright MCP Server", () => {
       paymentTx: "tx_mock_123",
     })),
     await: vi.fn(async () => "settled" as const),
+    pact: vi.fn(async (pactId: string) => ({ found: false as const, pactId, reason: "the pact contract has no pact with this id" })),
+    dispute: vi.fn(async () => ({ verdict: "DENY" as const, amount: "0", envelopeRef: "verdict-v1 sha256=" + "dd".repeat(32), milestone: "dispute-1" as const })),
     certificate: vi.fn(async () => ({
       pactId: "01".repeat(32),
       transition: "settled" as const,
@@ -90,8 +92,8 @@ describe("Pactwright MCP Server", () => {
   const expectedHints = {
     pactwright_find_sellers: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     pactwright_buy: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
-    pactwright_get_pact: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    pactwright_dispute: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    pactwright_get_pact: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    pactwright_dispute: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     pactwright_get_certificate: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   };
 
@@ -160,37 +162,41 @@ describe("Pactwright MCP Server", () => {
     expect(parsed.body).toBe("Translation completed");
   });
 
-  // Both tools used to answer with invented data — `state: "settled"`, `disputeStatus: "submitted"` —
-  // and these tests pinned that. An agent reading them would have believed a refund had happened, or
-  // that a dispute it never filed was filed. They refuse instead; that is what is asserted now.
-  it("pactwright_get_pact refuses instead of inventing a pact state", async () => {
+  it("pactwright_get_pact says what this server saw for an exact-refund pact, which has no contract state", async () => {
     const { client } = await createConnectedClient(mockAgent);
-    const res = await client.callTool({
-      name: "pactwright_get_pact",
-      arguments: { pactId: "01".repeat(32) },
-    });
-
-    expect(res.isError).toBe(true);
+    await client.callTool({ name: "pactwright_buy", arguments: { resourceUrl: "https://seller.test/translate", condition: {}, idempotencyKey: "k" } });
+    const res = await client.callTool({ name: "pactwright_get_pact", arguments: { pactId: "01".repeat(32) } });
+    expect(res.isError).toBeFalsy();
     const parsed = JSON.parse(getTextContent(res).text);
-    expect(parsed.error).toContain("no pact-state read is wired");
-    // The fabricated answer this replaced: a state and a timeline, none of it read from anywhere.
+    expect(parsed).toMatchObject({ found: false, mode: "exact-refund", paymentTx: "tx_mock_123", delivered: true });
+    // Never a made-up on-chain state.
     expect(parsed.state).toBeUndefined();
-    expect(parsed.timeline).toBeUndefined();
   });
 
-  it("pactwright_dispute refuses instead of reporting a dispute that was never filed", async () => {
+  it("pactwright_dispute uses the terms and receipt this server saw when it bought the pact", async () => {
+    const { client } = await createConnectedClient(mockAgent);
+    await client.callTool({ name: "pactwright_buy", arguments: { resourceUrl: "https://seller.test/translate", condition: {}, idempotencyKey: "k2" } });
+    const evidence = [{ uri: "https://bucket.test/out", sha256: "ab".repeat(32), mimeType: "text/plain" }];
+    const res = await client.callTool({ name: "pactwright_dispute", arguments: { pactId: "01".repeat(32), evidence } });
+    expect(res.isError).toBeFalsy();
+    expect(JSON.parse(getTextContent(res).text)).toMatchObject({ filed: true, milestone: "dispute-1", verdict: "DENY" });
+    expect(mockAgent.dispute).toHaveBeenCalledWith(expect.objectContaining({ evidence, deliveryReceipt: "sha256=abcdef; sig=123456" }));
+  });
+
+  it("pactwright_dispute files nothing for a pact it does not know and was given no terms for", async () => {
     const { client } = await createConnectedClient(mockAgent);
     const res = await client.callTool({
       name: "pactwright_dispute",
-      arguments: { pactId: "01".repeat(32), reason: "Output was unreadable" },
+      arguments: { pactId: "0f".repeat(32), evidence: [{ uri: "https://bucket.test/x", sha256: "ab".repeat(32), mimeType: "text/plain" }] },
     });
-
     expect(res.isError).toBe(true);
-    const parsed = JSON.parse(getTextContent(res).text);
-    expect(parsed.error).toContain("did not file anything");
-    // No disputeStatus, no submittedAt: the tool must not report a filing that did not happen.
-    expect(parsed.disputeStatus).toBeUndefined();
-    expect(parsed.submittedAt).toBeUndefined();
+    expect(JSON.parse(getTextContent(res).text).error).toContain("nothing was filed");
+  });
+
+  it("pactwright_dispute refuses without evidence", async () => {
+    const { client } = await createConnectedClient(mockAgent);
+    const res = await client.callTool({ name: "pactwright_dispute", arguments: { pactId: "01".repeat(32), evidence: [] } });
+    expect(res.isError).toBe(true);
   });
 
   it("calls pactwright_get_certificate tool", async () => {
