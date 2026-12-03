@@ -90,12 +90,12 @@ function paymentRequired(pr: PaymentRequired, error?: string): PaywallOutcome {
  * payment; Studio recomputes the id from these fields and checks the transfer before showing the pact.
  * Escrow pacts are on-chain already and are sent unchanged.
  */
-export function settleRequirement(requirement: PaymentRequirements, pactId: string, nonce: bigint): PaymentRequirements {
+export function settleRequirement(requirement: PaymentRequirements, pactId: string, nonce: bigint, resourceUrl?: string): PaymentRequirements {
   if (requirement.scheme !== "exact") return requirement;
   const terms = requirement.extra.pactwright as Record<string, unknown> & { condition: Record<string, unknown> };
   return {
     ...requirement,
-    extra: { ...requirement.extra, pactwright: { ...terms, pactId, nonce: nonce.toString(), conditionHash: conditionHash(terms.condition) } },
+    extra: { ...requirement.extra, pactwright: { ...terms, pactId, nonce: nonce.toString(), conditionHash: conditionHash(terms.condition), ...(resourceUrl ? { resourceUrl } : {}) } },
   };
 }
 
@@ -149,7 +149,7 @@ export async function processPayment<Req>(
 
   let settlement: SettleResponse;
   try {
-    settlement = await facilitator.settle(payload, settleRequirement(requirement, expectedId, nonce));
+    settlement = await facilitator.settle(payload, settleRequirement(requirement, expectedId, nonce, pr.resource?.url));
   } catch (err) {
     const failure = classifyFacilitatorError(err);
     // A facilitator that judged the settlement and refused it moved nothing.
