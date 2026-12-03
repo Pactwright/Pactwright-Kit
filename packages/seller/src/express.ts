@@ -2,6 +2,7 @@
 import type { RequestHandler, Request, Response, NextFunction } from "express";
 import type { FacilitatorClient } from "@x402/core/server";
 import { DELIVERY_HEADER, signDelivery } from "./delivery.ts";
+import { recordDelivery, type DeliveryLedger } from "./challenge.ts";
 import { type PactRouteOptions, type SellerConfig, resolveSellerConfig } from "./pact.ts";
 import { facilitatorFor, processPayment } from "./paywall.ts";
 
@@ -37,7 +38,7 @@ export function pact(
           return;
         }
         res.set(outcome.headers);
-        signResponse(res, outcome.pactId, cfg.deliverySecret);
+        signResponse(res, outcome.pactId, cfg.deliverySecret, cfg.deliveryLedger);
         next();
       })
       .catch(next);
@@ -45,7 +46,7 @@ export function pact(
 }
 
 /** Signs `X-Pactwright-Delivery` over the exact body of a 2xx response, then marks the pact served. */
-function signResponse(res: Response, pactId: string, deliverySecret: Uint8Array | string): void {
+function signResponse(res: Response, pactId: string, deliverySecret: Uint8Array | string, ledger: DeliveryLedger): void {
   const originalWrite = res.write.bind(res);
   const originalEnd = res.end.bind(res);
   const chunks: Buffer[] = [];
@@ -60,8 +61,13 @@ function signResponse(res: Response, pactId: string, deliverySecret: Uint8Array 
   res.end = function (chunk?: any, ...args: any[]): Response {
     if (chunk) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
     if (res.statusCode >= 200 && res.statusCode < 300 && !res.headersSent) {
-      res.setHeader(DELIVERY_HEADER, signDelivery(pactId, Buffer.concat(chunks), deliverySecret));
+      const receipt = signDelivery(pactId, Buffer.concat(chunks), deliverySecret);
+      res.setHeader(DELIVERY_HEADER, receipt);
       markPactTerminal(pactId);
+      void recordDelivery(ledger, pactId, res.statusCode, receipt);
+    } else if (!(res.statusCode >= 200 && res.statusCode < 300)) {
+      // Paid, and answered with a failure: the one fact that lets the seller admit non-delivery (ADR-025).
+      void recordDelivery(ledger, pactId, res.statusCode, null);
     }
     return originalEnd(chunk, ...args);
   };

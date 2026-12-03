@@ -1,12 +1,37 @@
 /**
  * Non-delivery challenge to the pact's own seller. ROADMAP V-07, ADR-020.
  *
- * Only an answer from the seller can justify a non-delivery DENY: a `2xx` without a receipt is
- * "deny". No endpoint, no answer, a non-`2xx` or an unreadable body is "unanswered", which means
- * no verdict; a caller-caused failure must never look like a seller admitting it didn't deliver.
- * The endpoint comes from the caller's code, never from the environment for all sellers or from
- * the verdict request.
+ * Only an answer from the seller can justify a non-delivery DENY: a `2xx` saying
+ * `{"delivered": false}` for this pact is "deny" (ADR-025). No endpoint, no answer, a non-`2xx`, an
+ * unreadable body, or a `2xx` that says neither (an `{}` from a misrouted URL) is "unanswered", which
+ * means no verdict; a caller-caused failure must never look like a seller admitting it didn't deliver.
+ * The endpoint comes from the seller's own account data entry (`pactwright.challenge_url`), never
+ * from the environment for all sellers or from the verdict request.
  */
+
+/** The Stellar account data entry where a seller publishes its challenge endpoint (ADR-025). */
+export const CHALLENGE_URL_DATA_NAME = "pactwright.challenge_url";
+
+/**
+ * A data entry value as a challenge URL: https, no credentials, a host name rather than a bare
+ * address or `localhost`. Anything else is no endpoint, so the verifier never probes its own network
+ * on a seller's say-so. Data entries hold at most 64 bytes, which bounds the URL.
+ */
+export function challengeUrlFromDataValue(value: Uint8Array): string | null {
+  const text = Buffer.from(value).toString("utf8").trim();
+  let url: URL;
+  try {
+    url = new URL(text);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" || url.username || url.password) return null;
+  const host = url.hostname.toLowerCase();
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return null;
+  if (/^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  if (!host.includes(".")) return null;
+  return url.toString();
+}
 
 export interface NonDeliveryChallengeOptions {
   /** The pact's own seller's challenge endpoint, from a source the requester can't edit. */
@@ -46,6 +71,8 @@ export async function challengeNonDelivery(
         timestamp: new Date().toISOString(),
       }),
       signal: controller.signal,
+      // A redirect is not an answer, and following one would let a seller aim the verifier elsewhere.
+      redirect: "manual",
     });
 
     clearTimeout(timer);
@@ -55,7 +82,9 @@ export async function challengeNonDelivery(
     }
 
     interface ChallengeResponse {
+      pactId?: unknown;
       deliveryReceipt?: string;
+      delivered?: unknown;
     }
 
     let data: ChallengeResponse;
@@ -64,14 +93,24 @@ export async function challengeNonDelivery(
     } catch {
       return { status: "unanswered", reason: "seller_answer_unreadable" };
     }
-    if (data.deliveryReceipt && data.deliveryReceipt.includes("sha256=") && data.deliveryReceipt.includes("sig=")) {
+    if (typeof data !== "object" || data === null) {
+      return { status: "unanswered", reason: "seller_answer_unreadable" };
+    }
+    // An answer about another pact is no answer about this one.
+    if (data.pactId !== undefined && String(data.pactId).toLowerCase() !== pactId.toLowerCase()) {
+      return { status: "unanswered", reason: "seller_answered_for_another_pact" };
+    }
+    if (typeof data.deliveryReceipt === "string" && data.deliveryReceipt.includes("sha256=") && data.deliveryReceipt.includes("sig=")) {
       return {
         status: "delivered",
         deliveryReceipt: data.deliveryReceipt,
       };
     }
 
-    return { status: "deny", reason: "seller_answered_without_a_delivery_receipt" };
+    if (data.delivered === false) {
+      return { status: "deny", reason: "seller_says_it_did_not_deliver" };
+    }
+    return { status: "unanswered", reason: "seller_answer_says_neither" };
   } catch (err) {
     clearTimeout(timer);
     return { status: "unanswered", reason: `challenge_timeout_or_error: ${String(err)}` };

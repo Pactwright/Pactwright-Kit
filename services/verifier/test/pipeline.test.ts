@@ -485,7 +485,13 @@ describe("Verifier Engine Pipeline", () => {
       for (const fetchImpl of [
         vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ error: "No delivery available" }), { status: 404 })),
         vi.fn<typeof fetch>(async () => new Response("bad gateway", { status: 502 })),
+        vi.fn<typeof fetch>(async () => new Response(null, { status: 302, headers: { location: "http://169.254.169.254/" } })),
         vi.fn<typeof fetch>(async () => new Response("not json", { status: 200 })),
+        // ADR-025: a 2xx that says neither, such as `{}` from a misrouted URL, is not an admission.
+        vi.fn<typeof fetch>(async () => new Response(JSON.stringify({}), { status: 200 })),
+        vi.fn<typeof fetch>(async () => new Response("null", { status: 200 })),
+        // An answer about another pact says nothing about this one.
+        vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ pactId: "02".repeat(32), delivered: false }), { status: 200 })),
         vi.fn<typeof fetch>(async () => {
           throw new Error("ECONNREFUSED");
         }),
@@ -522,7 +528,7 @@ describe("Verifier Engine Pipeline", () => {
     });
 
     it("signs a non-delivery DENY when the seller's own endpoint admits it has no receipt", async () => {
-      const fetchImpl = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({}), { status: 200 }));
+      const fetchImpl = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ delivered: false }), { status: 200 }));
       const escrow: PactTerms = { ...mockTerms, mode: "escrow", pactId: "0d".repeat(32) };
       const res = await runPipeline(
         { terms: escrow, evidence: [], milestone: "delivery" },
