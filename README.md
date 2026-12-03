@@ -287,6 +287,10 @@ x402 route into a pact-protected route. Runnable examples:
 `get_certificate`; `@pactwright/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
 `agent-topup`, `demo`.
 
+**Agent frameworks.** `@pactwright/ai-tools` gives the same five tools to the Vercel AI SDK
+(`/vercel-ai`), LangChain.js (`/langchain`) and the OpenAI Agents SDK (`/openai-agents`), with an
+`approveSpend` hook before every purchase. See [`packages/ai-tools`](packages/ai-tools).
+
 **Testing your integration.** `@pactwright/testing` runs a whole network in memory: balances, a
 facilitator that checks every payment, a model of the escrow contract with a ledger clock, and the real
 verifier. `createTestNetwork()`, then `net.seller()`, `net.agent()`, `net.mount()`, `net.offer()` and
@@ -324,7 +328,7 @@ pnpm install && pnpm build
 node packages/create-pactwright-seller/dist/index.js ../my-shop --kit .
 ```
 
-`pnpm pack:release` builds those tarballs into `release/`: the ten packages (including the verifier and the testing kit) plus the two vendored ones
+`pnpm pack:release` builds those tarballs into `release/`: the eleven packages (including the verifier, the testing kit and the agent-framework tools) plus the two vendored ones
 they depend on (`@witness/core`, `@accensa/sdk`), each with its own licence, with every `workspace:*`
 dependency rewritten to the URL of its sibling tarball.
 

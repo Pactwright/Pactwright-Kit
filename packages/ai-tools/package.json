@@ -9,6 +9,21 @@
       "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./vercel-ai": {
+      "source": "./src/vercel-ai.ts",
+      "types": "./dist/vercel-ai.d.ts",
+      "default": "./dist/vercel-ai.js"
+    },
+    "./langchain": {
+      "source": "./src/langchain.ts",
+      "types": "./dist/langchain.d.ts",
+      "default": "./dist/langchain.js"
+    },
+    "./openai-agents": {
+      "source": "./src/openai-agents.ts",
+      "types": "./dist/openai-agents.d.ts",
+      "default": "./dist/openai-agents.js"
     }
   },
   "scripts": {
@@ -30,5 +45,21 @@
     "@pactwright/testing": "workspace:*",
     "ai": "7.0.188",
     "hono": "^4.13.14"
+  },
+  "peerDependencies": {
+    "ai": ">=5",
+    "@langchain/core": ">=0.3",
+    "@openai/agents": ">=0.1"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "@langchain/core": {
+      "optional": true
+    },
+    "@openai/agents": {
+      "optional": true
+    }
   }
 }
