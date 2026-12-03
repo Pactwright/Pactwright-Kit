@@ -92,7 +92,11 @@ export async function buy(config: PactwrightConfig, listing: RankedListing, opti
   if (!requirement) throw new Error(`seller does not accept the ${scheme} scheme`);
   if (requirement.payTo !== seller) throw new Error("402 names a different payee than the listing");
   if (BigInt(requirement.amount) > toStroops(listing.price)) throw new Error("402 asks for more than the listing price");
-  const sellerCondition = (requirement.extra.pactwright as { condition?: Record<string, unknown> } | undefined)?.condition;
+  const sellerTerms = requirement.extra.pactwright as { condition?: Record<string, unknown>; deliveryKey?: string } | undefined;
+  const sellerCondition = sellerTerms?.condition;
+  // The key the seller signs delivery receipts with. The verifier needs it in the terms to check the
+  // receipt (and checks it against the seller's account); without it every verdict is a DENY.
+  const deliveryKey = sellerTerms?.deliveryKey && /^[0-9a-f]{64}$/i.test(sellerTerms.deliveryKey) ? sellerTerms.deliveryKey.toLowerCase() : undefined;
   if (!sellerCondition || conditionHash(sellerCondition) !== condHash) {
     throw new Error("402 names a different condition than the buyer froze");
   }
@@ -141,6 +145,7 @@ export async function buy(config: PactwrightConfig, listing: RankedListing, opti
     conditionHash: condHash,
     condition: options.condition,
     verifier: listing.verifier,
+    ...(deliveryKey ? { deliveryKey } : {}),
     metered: false,
     silence: listing.silence,
     refundWindowLedgers: listing.refundWindowLedgers,

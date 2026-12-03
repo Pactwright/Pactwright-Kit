@@ -1,35 +1,60 @@
 import { z } from "zod";
+import { PactTermsSchema } from "@pactwright/core";
 import type { ToolDefinition } from "../tool.ts";
 
+const evidence = z.object({
+  uri: z.string().min(1),
+  sha256: z.string().regex(/^[0-9a-fA-F]{64}$/),
+  mimeType: z.string().min(1),
+});
+
 const input = z.object({
-  pactId: z.string(),
-  reason: z.string(),
+  pactId: z.string().regex(/^[0-9a-fA-F]{64}$/, "a pact id is 64 hexadecimal characters"),
+  evidence: z.array(evidence).min(1, "a dispute needs at least one evidence item"),
+  /** For a pact bought in another session; otherwise the terms this server saw at purchase are used. */
+  terms: PactTermsSchema.optional(),
+  deliveryReceipt: z.string().optional(),
 });
 
 export const disputeTool: ToolDefinition<typeof input> = {
   name: "pactwright_dispute",
   description:
-    "Request re-verification within the refund window. Not yet wired: the verifier accepts a `dispute-<n>` milestone, the Kit verdict adapter does not send one.",
-  // Not `readOnlyHint: true` even though the handler only throws: a host that auto-invokes this today
-  // gets an error, and once the milestone path is wired it will file an attestation on a pact. The
-  // hint is the warning that should already be in place when that lands.
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    "Ask the verifier for a fresh verdict on a pact inside its refund window, as the next free dispute milestone. " +
+    "The verifier judges evidence, not argument: pass evidence items it can load from its evidence bucket. " +
+    "Returns the signed verdict; the seller's refund hook acts on a DENY.",
+  // Files a new, signed verdict each call (dispute-1, dispute-2, ...): not read-only, not idempotent.
+  // It cannot move money by itself, so not destructive; it calls the verifier, so open-world.
+  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   input,
   inputSchema: {
     type: "object",
     properties: {
-      pactId: { type: "string", description: "Pact ID hex" },
-      reason: { type: "string", description: "Reason for the dispute" },
+      pactId: { type: "string", description: "Pact ID, 64 hex characters" },
+      evidence: {
+        type: "array",
+        description: "Evidence the verifier can load: items under its evidence bucket",
+        items: {
+          type: "object",
+          properties: { uri: { type: "string" }, sha256: { type: "string" }, mimeType: { type: "string" } },
+          required: ["uri", "sha256", "mimeType"],
+        },
+      },
+      terms: { type: "object", description: "The pact's terms, for a pact not bought through this server" },
+      deliveryReceipt: { type: "string", description: "The seller's X-Pactwright-Delivery header, if not bought through this server" },
     },
-    required: ["pactId", "reason"],
+    required: ["pactId", "evidence"],
   },
-  handler: async (args) => {
-    // Saying `disputeStatus: "submitted"` when nothing was sent tells a buyer their dispute is filed
-    // and it is not. The missing piece is small and named: `VerdictInput` has no `milestone`, so
-    // `dispute-1` cannot reach POST /v1/verdicts through the adapter.
-    throw new Error(
-      `pactwright_dispute did not file anything for pact ${args.pactId}: the verdict adapter sends ` +
-        "`milestone: \"delivery\"` only, and the refund-window dispute path is not wired. Nothing was submitted.",
-    );
+  handler: async (args, context) => {
+    if (!context?.agent) throw new Error("Pactwright agent runtime is not initialized");
+    const id = args.pactId.toLowerCase();
+    const known = context.pacts?.get(id);
+    const terms = args.terms ?? known?.terms;
+    if (!terms) {
+      throw new Error(`nothing was filed: this server did not buy pact ${id}, so pass its terms (the verifier checks them against the chain)`);
+    }
+    if (terms.pactId.toLowerCase() !== id) throw new Error("nothing was filed: the terms are for a different pact");
+    const receipt = args.deliveryReceipt ?? known?.deliveryReceipt;
+    const result = await context.agent.dispute({ terms, evidence: args.evidence, ...(receipt ? { deliveryReceipt: receipt } : {}) });
+    return { filed: true, pactId: id, ...result };
   },
 };

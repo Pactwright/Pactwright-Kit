@@ -170,6 +170,9 @@ importers:
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
+      '@stellar/stellar-sdk':
+        specifier: ^16.4.1
+        version: 16.4.1
       '@witness/core':
         specifier: workspace:*
         version: link:../../vendor/witness-core

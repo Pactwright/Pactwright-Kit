@@ -87,6 +87,9 @@ export interface DemoOffer {
   price: string;
   condition: Record<string, unknown>;
   deliveryKey: string;
+  /** The verifier the seller named: it goes into the pact terms, and the verifier refuses any other. */
+  verifier: string;
+  refundWindowLedgers: number;
 }
 
 export async function readOffer(url: string, fetchImpl: typeof fetch): Promise<DemoOffer> {
@@ -109,14 +112,19 @@ export async function readOffer(url: string, fetchImpl: typeof fetch): Promise<D
   }
   const requirement = paymentRequired.accepts.find((r) => r.scheme === "exact") ?? paymentRequired.accepts.find((r) => r.scheme === "pact");
   if (!requirement) throw new Error("the seller offers neither the exact nor the pact scheme");
-  const extra = requirement.extra?.pactwright as { mode?: string; condition?: Record<string, unknown>; deliveryKey?: string } | undefined;
+  const extra = requirement.extra?.pactwright as
+    | { mode?: string; condition?: Record<string, unknown>; deliveryKey?: string; verifier?: string; refundWindowLedgers?: number }
+    | undefined;
   if (!extra?.condition || !extra.deliveryKey) throw new Error("the seller's 402 has no Pactwright terms (extra.pactwright)");
+  if (!extra.verifier || !/^[0-9a-f]{64}$/i.test(extra.verifier)) throw new Error("the seller's 402 names no verifier key");
   return {
     requirement,
     mode: requirement.scheme === "pact" ? "escrow" : "exact-refund",
     price: fromStroops(BigInt(requirement.amount)),
     condition: extra.condition,
     deliveryKey: extra.deliveryKey,
+    verifier: extra.verifier.toLowerCase(),
+    refundWindowLedgers: extra.refundWindowLedgers ?? 0,
   };
 }
 
@@ -202,8 +210,8 @@ export async function demo(args: string[], options: DemoCommandOptions = {}): Pr
     seller: offer.requirement.payTo,
     mode: offer.mode,
     price: offer.price,
-    verifier: "",
-    refundWindowLedgers: 0,
+    verifier: offer.verifier,
+    refundWindowLedgers: offer.refundWindowLedgers,
     score: 1,
   };
   const pactwright = createPactwright({

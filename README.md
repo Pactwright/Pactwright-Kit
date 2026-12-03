@@ -293,12 +293,19 @@ x402 route into a pact-protected route. Runnable examples:
 once the delivery receipt verifies against the seller's key. `--dry-run` shows the terms and needs no
 key; `--seller <url>` points it at any other pact-protected route.
 
+**The canary.** `pactwright canary` does the same purchase and then the rest of a pact's life: it
+publishes the delivered bytes to the evidence store, asks the hosted verifier for a verdict on them
+(the only healthy answer is a signed ALLOW), sweeps the 0.01 USDC back to the buyer, and posts the
+run to Studio's `/api/ops/canary`, which keeps it for `/status`. A workflow in
+[`pactwright-evidence`](https://github.com/Pactwright/pactwright-evidence) runs it every six hours.
+
 Every MCP tool states the four behaviour hints a host warns users from (`readOnlyHint`,
 `destructiveHint`, `idempotentHint`, `openWorldHint`), and they are required on `ToolDefinition`, so a
-fifth tool cannot be added without saying what it does. `pactwright_get_pact` and `pactwright_dispute`
-are not wired to a pact read or a dispute submission and refuse instead of answering
-([`packages/mcp/src/tools/get-pact.ts`](packages/mcp/src/tools/get-pact.ts),
-[`dispute.ts`](packages/mcp/src/tools/dispute.ts)).
+fifth tool cannot be added without saying what it does. `pactwright_get_pact` reads the pact from the
+contract (state, amounts, deadlines, and whether `release` would return money now); an exact-refund
+pact has no contract state, so it says so and returns what the server saw at purchase.
+`pactwright_dispute` files the next free `dispute-<n>` milestone with evidence the verifier can load,
+and returns the signed verdict. Both are `agent.pact()` and `agent.dispute()` underneath.
 
 **Starting a seller.** `create-pactwright-seller <directory>` writes a small Express server with one
 pact-protected route, an `.env.example` and a README: `--mode exact-refund|escrow`, `--price`, `--route`.

@@ -1,6 +1,6 @@
 /** Evidence → verdict → terminal state. ROADMAP K-08. */
 import type { PactState } from "@pactwright/core";
-import { Client } from "@pactwright/contracts-client";
+import { readPact, rpcPactReader } from "./pact-read.ts";
 import type { Pact } from "./buy.ts";
 import type { PactwrightConfig } from "./client.ts";
 
@@ -36,30 +36,12 @@ export async function awaitPact(
     options?.pactReader ??
     config.pactReader ??
     (async (id: string) => {
-      if (!config.network.pactContract) {
-        throw new Error("pactContract is required to poll pact state");
-      }
-      const client = new Client({
-        contractId: config.network.pactContract,
-        networkPassphrase: config.network.passphrase,
-        rpcUrl: config.network.rpcUrl,
-      });
-      const res = await client.get_pact({ pact_id: Buffer.from(id, "hex") });
-      const rawResult = (res as { result?: { unwrap?: () => { state?: unknown } } | { state?: unknown } })?.result;
-      const pactData =
-        typeof (rawResult as { unwrap?: () => unknown })?.unwrap === "function"
-          ? (rawResult as { unwrap: () => { state?: unknown } }).unwrap()
-          : (rawResult as { state?: unknown } | undefined);
-      if (!pactData) return "funded";
-      const s = pactData.state;
-      if (s === 1 || s === "Funded") return "funded";
-      if (s === 2 || s === "Allowed") return "allowed";
-      if (s === 3 || s === "Denied") return "denied";
-      if (s === 4 || s === "Settled") return "settled";
-      if (s === 5 || s === "Released") {
-        return pact.terms.mode === "exact-refund" ? "refunded" : "released";
-      }
-      return "funded";
+      // A pact the contract does not have is an error, never "funded": inventing a state here would
+      // tell an agent its money is still held when nothing was ever opened.
+      const status = await readPact(config.chainReader ?? rpcPactReader(config), id);
+      if (!status.found) throw new Error(status.reason);
+      if (status.state === "released") return pact.terms.mode === "exact-refund" ? "refunded" : "released";
+      return status.state;
     });
 
   const deadline = Date.now() + timeoutMs;
