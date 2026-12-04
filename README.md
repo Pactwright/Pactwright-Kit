@@ -36,8 +36,8 @@
 > **Testnet only, not published yet.** Every MVP scenario runs as real Stellar testnet transactions
 > through the Kit's own code, including full x402 purchases through Accensa's hosted facilitator, and
 > a verdict from the hosted verifier has been accepted on-chain ([evidence](#testnet-evidence)).
-> Nothing is on npm: [`.github/workflows/release.yml`](.github/workflows/release.yml) still has its
-> publish line commented out (ROADMAP K-17). Start with
+> Nothing is on npm yet (ROADMAP K-17). Every package installs from the [`v0.2.0` release](https://github.com/Pactwright/Pactwright-Kit/releases/tag/v0.2.0)
+> instead: `npm i <tarball url>`, with `SHA256SUMS` alongside. Start with
 > [Testnet evidence](#testnet-evidence), then
 > [What "Supported" means here](docs/OVERVIEW.md#what-supported-means-here) for what CI proves.
 
@@ -324,6 +324,10 @@ tarballs on GitHub instead, by URL, so `npm install` works without a checkout of
 against a checkout you have built, pass `--kit <path>`:
 
 ```bash
+# from the release, no checkout needed
+npx https://github.com/Pactwright/Pactwright-Kit/releases/download/v0.2.0/create-pactwright-seller-0.2.0.tgz my-shop
+
+# against a checkout you have built
 pnpm install && pnpm build
 node packages/create-pactwright-seller/dist/index.js ../my-shop --kit .
 ```

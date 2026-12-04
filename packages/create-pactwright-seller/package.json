@@ -1,6 +1,6 @@
 {
   "name": "create-pactwright-seller",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Scaffold a seller endpoint protected by a Pactwright pact",
   "type": "module",
   "license": "Apache-2.0",

@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-04
+Installable from the GitHub release tarballs (K-22); not on npm (K-17). Thirteen packages: the eleven `@pactwright/*` (now including `ai-tools`, `testing` and the verifier library) and the two vendored ones.
+
+- Every Kit package, the CLI's `--version`, the MCP server's reported version and `create-pactwright-seller`'s tarball URLs move to 0.2.0 together; a test fails if one is left behind.
 - Agent: `certificate()` read from `facilitatorUrl`, or from `https://studio.pactwright.dev` (which does not resolve) when it was unset, so it never reached Studio. It now reads from the new `studioUrl` option, then `STUDIO_URL`, then the hosted testnet Studio (K-08, kit#140).
 - CLI: `pactwright pact` defaults to the hosted testnet Studio and documents `STUDIO_URL` in `--help` (K-12, kit#140, by @Purv-Kabaria).
 - Seller: an exact-refund settlement names its pact (`pactId`, `nonce`, `conditionHash` in `extra.pactwright` sent to `settle`), so the facilitator can record it and Studio can show it (ADR-026, K-30).
