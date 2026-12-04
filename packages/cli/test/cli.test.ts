@@ -256,7 +256,7 @@ describe("Pactwright CLI Commands", () => {
 
     it("prints version with --version", () => {
       const out = execFileSync(process.execPath, [cliBin, "--version"], { encoding: "utf8" });
-      expect(out.trim()).toBe("0.1.0");
+      expect(out.trim()).toBe("0.2.0");
     });
 
     it("prints usage error and exits 2 on unknown command", () => {

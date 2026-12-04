@@ -51,8 +51,8 @@ describe("scaffold", () => {
     const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
     expect(pkg.name).toBe("my-shop");
     // Not on npm: the default is the release tarball, by URL.
-    expect(pkg.dependencies["@pactwright/seller"]).toBe(`${RELEASE_BASE}/pactwright-seller-0.1.0.tgz`);
-    expect(pkg.dependencies["@pactwright/core"]).toBe(`${RELEASE_BASE}/pactwright-core-0.1.0.tgz`);
+    expect(pkg.dependencies["@pactwright/seller"]).toBe(`${RELEASE_BASE}/pactwright-seller-0.2.0.tgz`);
+    expect(pkg.dependencies["@pactwright/core"]).toBe(`${RELEASE_BASE}/pactwright-core-0.2.0.tgz`);
     expect(readFileSync(join(o.directory, ".gitignore"), "utf8")).toContain(".env");
   });
 
@@ -85,7 +85,7 @@ describe("scaffold", () => {
     const o = opts({ packages: "file:///tmp/mirror/" });
     expect(scaffold(o).ok).toBe(true);
     const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
-    expect(pkg.dependencies["@pactwright/seller"]).toBe("file:///tmp/mirror/pactwright-seller-0.1.0.tgz");
+    expect(pkg.dependencies["@pactwright/seller"]).toBe("file:///tmp/mirror/pactwright-seller-0.2.0.tgz");
 
     expect(problemWith(opts({ packages: "../somewhere" }))).toContain("--packages must be");
     expect(problemWith(opts({ packages: "http://insecure.example" }))).toContain("--packages must be");

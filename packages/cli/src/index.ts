@@ -18,7 +18,7 @@ export { agentTopup, type AgentTopupCommandOptions } from "./commands/agent-topu
 export { canary, runCanary, canaryEnv, reportToStudio, CANARY_STAGES, type CanaryResult, type CanaryDeps, type CanaryStage } from "./commands/canary.ts";
 export { demo, readOffer, checkReceipt, DEFAULT_DEMO_SELLER, type DemoCommandOptions, type DemoOffer } from "./commands/demo.ts";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 const commands: Record<string, (args: string[]) => Promise<void>> = {
   verify,

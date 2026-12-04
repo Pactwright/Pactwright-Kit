@@ -10,7 +10,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync,
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 /**
  * Where the `@pactwright/*` tarballs for this version are served. The packages are not on npm (K-17), so a
