@@ -4,10 +4,22 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    # Minor and patch updates arrive as one PR a week; a major comes alone, since it needs its own review.
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # The types follow the runtime, Node 24 (`engines`, `.nvmrc`); move them when the runtime moves.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    # One PR for every action. Bumped apart, codeql-action's init and analyze ran different versions.
+    groups:
+      actions:
+        patterns: ["*"]
   # The verifier image's base is pinned by digest (Scorecard Pinned-Dependencies); this keeps the
   # digest moving instead of freezing it.
   - package-ecosystem: docker
