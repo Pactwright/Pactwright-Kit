@@ -387,6 +387,52 @@ describe("Pactwright Agent Runtime", () => {
         ),
       ).rejects.toThrow("Certificate Merkle proof verification failed");
     });
+
+    describe("where it fetches from", () => {
+      const pending = (pactId: string) => ({
+        pactId,
+        transition: "settled",
+        toSeller: "1.00",
+        toBuyer: "0",
+        leaf: "0a".repeat(32),
+        status: "pending",
+        receiptAnchor: "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGTV3",
+        txs: [],
+      });
+      const fetchFrom = async (config: Partial<PactwrightConfig>, env?: string) => {
+        const saved = process.env.STUDIO_URL;
+        if (env === undefined) delete process.env.STUDIO_URL;
+        else process.env.STUDIO_URL = env;
+        const asked: string[] = [];
+        try {
+          await getCertificate(config as PactwrightConfig, "01".repeat(32), {
+            fetchImpl: async (url) => {
+              asked.push(String(url));
+              return new Response(JSON.stringify(pending("01".repeat(32))), { status: 200 });
+            },
+          });
+        } finally {
+          if (saved === undefined) delete process.env.STUDIO_URL;
+          else process.env.STUDIO_URL = saved;
+        }
+        return asked;
+      };
+
+      it("reads the hosted testnet Studio by default, never the facilitator", async () => {
+        expect(await fetchFrom({ facilitatorUrl: "https://facilitator.test" })).toEqual([
+          "https://pactwright-studio.vercel.app/api/certificates/" + "01".repeat(32),
+        ]);
+      });
+
+      it("prefers studioUrl, then STUDIO_URL", async () => {
+        expect(await fetchFrom({ studioUrl: "https://studio.test/" }, "https://env.test")).toEqual([
+          "https://studio.test/api/certificates/" + "01".repeat(32),
+        ]);
+        expect(await fetchFrom({}, "https://env.test")).toEqual([
+          "https://env.test/api/certificates/" + "01".repeat(32),
+        ]);
+      });
+    });
   });
 
   describe("createAgentAccount() & topUp()", () => {

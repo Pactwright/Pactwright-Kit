@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- Agent: `certificate()` read from `facilitatorUrl`, or from `https://studio.pactwright.dev` (which does not resolve) when it was unset, so it never reached Studio. It now reads from the new `studioUrl` option, then `STUDIO_URL`, then the hosted testnet Studio (K-08, kit#140).
+- CLI: `pactwright pact` defaults to the hosted testnet Studio and documents `STUDIO_URL` in `--help` (K-12, kit#140, by @Purv-Kabaria).
 - Seller: an exact-refund settlement names its pact (`pactId`, `nonce`, `conditionHash` in `extra.pactwright` sent to `settle`), so the facilitator can record it and Studio can show it (ADR-026, K-30).
 - `@pactwright/ai-tools`: the buyer tools for the Vercel AI SDK, LangChain.js and the OpenAI Agents SDK, with an `approveSpend` hook (K-29).
 - `@pactwright/testing`: an in-memory network (balances, a checking facilitator, a model of the escrow contract, the real verifier) for testing sellers and agents; the verifier now ships as a library (`@pactwright/verifier`) (K-28).

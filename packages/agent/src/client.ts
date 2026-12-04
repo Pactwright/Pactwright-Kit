@@ -13,6 +13,8 @@ export interface PactwrightConfig {
   wallet: Wallet;
   verifierUrl: string;
   facilitatorUrl?: string;
+  /** Studio, where `certificate()` reads from. Default: `STUDIO_URL`, then the hosted testnet Studio. */
+  studioUrl?: string;
   /** Pays for purchases. Default: `x402Payment` with `wallet` (signed auth entries, facilitator-paid fees). */
   payment?: PaymentProvider;
   fetchImpl?: typeof fetch;
