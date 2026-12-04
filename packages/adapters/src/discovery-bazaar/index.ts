@@ -37,7 +37,7 @@ export class DiscoveryBazaar implements Discovery {
         const data = (await res.json()) as { listings?: SellerListing[] } | SellerListing[];
         allListings = Array.isArray(data) ? data : (data.listings ?? []);
       } catch (err) {
-        throw new Error(`Failed to query Bazaar catalog at ${url}: ${String(err)}`);
+        throw new Error(`Failed to query Bazaar catalog at ${url}: ${String(err)}`, { cause: err });
       }
     }
 
