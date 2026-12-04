@@ -44,12 +44,12 @@
     "@pactwright/seller": "workspace:*",
     "@pactwright/testing": "workspace:*",
     "ai": "7.0.188",
-    "hono": "^4.13.14"
+    "hono": "^4.13.23"
   },
   "peerDependencies": {
-    "ai": ">=5",
     "@langchain/core": ">=0.3",
-    "@openai/agents": ">=0.1"
+    "@openai/agents": ">=0.1",
+    "ai": ">=5"
   },
   "peerDependenciesMeta": {
     "ai": {

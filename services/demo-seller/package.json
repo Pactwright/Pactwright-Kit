@@ -17,10 +17,10 @@
     "@pactwright/core": "workspace:*",
     "@pactwright/seller": "workspace:*",
     "@x402/core": "2.28.0",
-    "hono": "^4.10.0"
+    "hono": "^4.13.23"
   },
   "devDependencies": {
-    "esbuild": "0.28.2",
-    "@stellar/stellar-base": "^15.0.0"
+    "@stellar/stellar-base": "^15.0.0",
+    "esbuild": "0.28.2"
   }
 }
