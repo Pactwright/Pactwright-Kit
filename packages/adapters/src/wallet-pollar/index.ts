@@ -62,7 +62,7 @@ export class WalletPollar implements Wallet {
       return data.signed_entry;
     } catch (err) {
       // Never hand back an unsigned entry as if it were signed.
-      throw new Error(`Pollar could not sign the auth entry: ${err instanceof Error ? err.message : String(err)}`);
+      throw new Error(`Pollar could not sign the auth entry: ${err instanceof Error ? err.message : String(err)}`, { cause: err });
     }
   }
 }

@@ -129,7 +129,7 @@ export function checkEnvelope(
   );
 
   const { signature, ...body } = env;
-  let signed = false;
+  let signed: boolean;
   try {
     signed = Keypair.fromPublicKey(env.verifier).verify(signingPayload(body), Buffer.from(signature, "base64"));
   } catch {
