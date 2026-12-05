@@ -112,6 +112,8 @@ export class TestNetwork {
 
   constructor(private readonly options: TestNetworkOptions = {}) {
     const chainReader: ChainReader = {
+      pactContract: TEST_PACT_CONTRACT,
+      tokenContract: async () => TEST_USDC,
       getPact: async (id) => {
         const p = this.chain.get(id);
         return p ? { buyer: p.buyer, seller: p.seller, cap: p.cap, conditionHash: p.conditionHash, state: p.state } : null;
@@ -349,7 +351,7 @@ export class TestNetwork {
         };
         const nonce = BigInt((payload.payload as { nonce: string }).nonce);
         const condHash = conditionHash(extra.condition);
-        const pactId = derivePactId(payer, requirement.payTo, nonce, condHash);
+        const pactId = derivePactId(requirement.extra.pactContract as string, payer, requirement.payTo, nonce, condHash);
         this.chain.open({
           pactId,
           buyer: payer,

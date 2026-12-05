@@ -20,7 +20,7 @@ const bodySha = createHash("sha256").update(body).digest("hex");
 
 const condition = { kind: "file.sha256", sha256: "ab".repeat(32) };
 const terms: PactTerms = {
-  pactId: derivePactId(buyer.publicKey(), seller.publicKey(), 3n, conditionHash(condition)),
+  pactId: derivePactId("CDUXJJUNYFILEYHE3LITANJEKCDFERNAABOSG75OWATFVM776BCMFEV6", buyer.publicKey(), seller.publicKey(), 3n, conditionHash(condition)),
   mode: "escrow",
   buyer: buyer.publicKey(),
   seller: seller.publicKey(),
