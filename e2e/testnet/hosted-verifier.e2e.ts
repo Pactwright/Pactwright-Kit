@@ -119,12 +119,14 @@ it.skipIf(!process.env.GITHUB_TOKEN)(
           silence: Silence.Refund,
           verdict_deadline: now + 360,
           settle_deadline: now + 720,
+          // ADR-029: the key the hosted verifier reports; `open` refuses any other.
+          verifier: Buffer.from(health.verifierHex, "hex"),
         },
       }),
       "open",
     );
     const pactId = Buffer.from(open.value).toString("hex");
-    expect(pactId).toBe(computePactId(buyer.publicKey(), seller.publicKey(), nonce, condHash));
+    expect(pactId).toBe(computePactId(PACT_CONTRACT_ID, buyer.publicKey(), seller.publicKey(), nonce, condHash));
     log(`pact ${pactId} opened at ledger ${open.ledger} (${open.tx})`);
 
     // The buyer's source and the seller's delivery, in the public testnet evidence store.

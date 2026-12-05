@@ -4,6 +4,7 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- **Breaking (`@pactwright/agent`, `@pactwright/contracts-client`):** escrow `open` carries `OpenParams.verifier` from the 402's `extra.pactwright.verifier`, and `buy` refuses a 402 whose verifier differs from the listing (contracts ADR-029, review M-03). Bindings regenerated: `OpenParams.verifier`, `claim_refund`, `get_refund_owed`, errors 16 and 17 (ADR-028).
 - **Breaking (`@pactwright/core`):** `pactId(contract, buyer, seller, nonce, conditionHash)` commits to the contract address: the `pact` contract for escrow, the USDC SAC for exact-refund (`pactBindingContract`). Fixes audit finding H-02 (ADR-027). Agent, seller paywall, verifier and `@pactwright/testing` updated; vectors re-pinned.
 
 ## [0.2.0] - 2026-12-04

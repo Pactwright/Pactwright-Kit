@@ -36,6 +36,8 @@ export function walletSigner(wallet: Wallet): ClientStellarSigner {
 
 interface PactTermsExtra {
   condition: Record<string, unknown>;
+  /** The verifier's ed25519 public key, hex. Sent as `OpenParams.verifier` (ADR-029). */
+  verifier?: string;
   silence?: "refund" | "pay";
   deadlines?: { verdictLedgers: number; settleLedgers: number };
 }
@@ -58,6 +60,11 @@ export class PactClientScheme implements SchemeNetworkClient {
     if (typeof pactContract !== "string" || !terms?.condition) {
       throw new Error("pact requirements need extra.pactContract and extra.pactwright.condition");
     }
+    // `open` refuses unless this is the contract's configured key, so a verifier rotation can't
+    // land under the buyer's escrow (ADR-029).
+    if (typeof terms.verifier !== "string" || !/^[0-9a-f]{64}$/i.test(terms.verifier)) {
+      throw new Error("pact requirements need extra.pactwright.verifier (64 hex characters)");
+    }
     const networkPassphrase = PASSPHRASE[req.network];
     const rpcUrl = this.rpcUrl ?? DEFAULT_RPC[req.network];
     if (!networkPassphrase || !rpcUrl) throw new Error(`unsupported network ${req.network}`);
@@ -74,6 +81,7 @@ export class PactClientScheme implements SchemeNetworkClient {
       settle_deadline: xdr.ScVal.scvU32(latest + deadlines.settleLedgers),
       silence: xdr.ScVal.scvU32(terms.silence === "pay" ? 2 : 1),
       verdict_deadline: xdr.ScVal.scvU32(latest + deadlines.verdictLedgers),
+      verifier: xdr.ScVal.scvBytes(Buffer.from(terms.verifier, "hex")),
     };
     const params = xdr.ScVal.scvMap(
       Object.keys(entries)

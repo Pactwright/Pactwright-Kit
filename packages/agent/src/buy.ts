@@ -91,7 +91,11 @@ export async function buy(config: PactwrightConfig, listing: RankedListing, opti
   if (!requirement) throw new Error(`seller does not accept the ${scheme} scheme`);
   if (requirement.payTo !== seller) throw new Error("402 names a different payee than the listing");
   if (BigInt(requirement.amount) > toStroops(listing.price)) throw new Error("402 asks for more than the listing price");
-  const sellerTerms = requirement.extra.pactwright as { condition?: Record<string, unknown>; deliveryKey?: string } | undefined;
+  const sellerTerms = requirement.extra.pactwright as { condition?: Record<string, unknown>; deliveryKey?: string; verifier?: string } | undefined;
+  // The escrow's verifier key goes into `OpenParams.verifier` (ADR-029); it must be the one the buyer chose.
+  if (listing.mode === "escrow" && sellerTerms?.verifier?.toLowerCase() !== listing.verifier.toLowerCase()) {
+    throw new Error("402 names a different verifier than the listing");
+  }
   const sellerCondition = sellerTerms?.condition;
   // The key the seller signs delivery receipts with. The verifier needs it in the terms to check the
   // receipt (and checks it against the seller's account); without it every verdict is a DENY.

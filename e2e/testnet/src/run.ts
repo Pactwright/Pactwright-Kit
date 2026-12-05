@@ -332,6 +332,7 @@ async function m2Open(name: string, buyer: Keypair, seller: Keypair, verdictLedg
         silence: Silence.Refund,
         verdict_deadline: now + verdictLedgers,
         settle_deadline: now + settleLedgers,
+        verifier: verifier.rawPublicKey(),
       },
     }),
     "open (1 USDC locked in escrow)",

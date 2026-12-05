@@ -116,7 +116,7 @@ describe("Pactwright Agent Runtime", () => {
    * A seller that speaks x402: 402 with its terms until it sees a payment, then the content with
    * a delivery receipt and the settlement in PAYMENT-RESPONSE.
    */
-  function seller(opts: { scheme: "exact" | "pact"; amount: string; condition: Record<string, unknown>; payTo?: string; afterPay?: Response; pactContract?: string }) {
+  function seller(opts: { scheme: "exact" | "pact"; amount: string; condition: Record<string, unknown>; payTo?: string; afterPay?: Response; pactContract?: string; verifier?: string }) {
     const seen: Array<Record<string, string>> = [];
     const required = {
       x402Version: 2,
@@ -132,7 +132,7 @@ describe("Pactwright Agent Runtime", () => {
           extra: {
             areFeesSponsored: true,
             ...(opts.scheme === "pact" ? { pactContract: opts.pactContract ?? STUB_PACT_CONTRACT } : {}),
-            pactwright: { condition: opts.condition, deliveryKey: "AB".repeat(32) },
+            pactwright: { condition: opts.condition, deliveryKey: "AB".repeat(32), verifier: opts.verifier ?? "02".repeat(32) },
           },
         },
       ],
@@ -185,6 +185,14 @@ describe("Pactwright Agent Runtime", () => {
     expect(pact.terms.mode).toBe("escrow");
     expect(payments.at(-1)).toMatchObject({ mode: "escrow", amount: "2.50", pactId: pact.terms.pactId });
     expect(payments.at(-1)!.requirement.scheme).toBe("pact");
+  });
+
+  it("M2: refuses a 402 that names another verifier than the listing (ADR-029)", async () => {
+    const condition = { kind: "document.translation", lang: "fr" };
+    const m2Listing = (await pw.find({ query: "translate" })).find((l) => l.mode === "escrow")!;
+    const s = seller({ scheme: "pact", amount: "25000000", condition, verifier: "09".repeat(32) });
+    await expect(pw.buy(m2Listing, { condition, idempotencyKey: "idem_swap", fetchImpl: s.fetchImpl })).rejects.toThrow(/different verifier/);
+    expect(s.seen).toHaveLength(1);
   });
 
   it("M2: the pact id commits to the pact contract, so another deployment gives another id (ADR-027)", async () => {
