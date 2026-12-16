@@ -1,5 +1,7 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export { createLambdaPactwrightHandler, type LambdaHttpEvent, type LambdaHttpResult, type LambdaRouteHandler } from "./lambda.ts";
+export { PactwrightGuard, PactwrightDeliveryInterceptor, PactwrightHttpException, nestResultBytes, type PactwrightGuardOptions, type NestExecutionContextLike, type NestRequestLike, type NestResponseLike, type NestCallHandlerLike } from "./nestjs.ts";
 export {
   answerChallenge,
   challengeHandler,

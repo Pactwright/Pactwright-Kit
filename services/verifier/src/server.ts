@@ -15,6 +15,7 @@ import { VerdictMetrics } from "./metrics.ts";
 import { ProviderNeutralLLMAdapter } from "./models/llm.ts";
 import { runPipeline, type PipelineInput, type PipelineResult } from "./pipeline.ts";
 import { DuplicateVerdictError, MemoryVerdictStore, PostgresVerdictStore, type VerdictStore } from "./store.ts";
+import { listConditions } from "./rules/index.ts";
 
 export const VerdictRequestSchema = z.object({
   terms: PactTermsSchema,
@@ -53,6 +54,11 @@ export function createApp(deps: AppDeps): Hono {
       verdictFailures: metrics.verdictFailures,
     }),
   );
+
+  app.get("/v1/conditions", (c) => {
+    c.header("Cache-Control", "public, max-age=300");
+    return c.json({ conditions: listConditions() });
+  });
 
   app.get("/v1/envelopes/:sha256", async (c) => {
     const sha = c.req.param("sha256");
