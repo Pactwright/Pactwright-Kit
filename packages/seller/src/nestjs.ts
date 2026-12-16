@@ -22,8 +22,8 @@ export interface NestResponseLike {
 
 export interface NestExecutionContextLike {
   switchToHttp(): {
-    getRequest<T = NestRequestLike>(): T;
-    getResponse<T = NestResponseLike>(): T;
+    getRequest(): NestRequestLike;
+    getResponse(): NestResponseLike;
   };
 }
 
@@ -44,13 +44,13 @@ export class PactwrightHttpException extends Error {
   }
 }
 
-const PAID_KEY = Symbol.for("pactwright.nest.paid");
-
 interface PaidContext {
   pactId: string;
   cfg: ReturnType<typeof resolveSellerConfig>;
   headers: Record<string, string>;
 }
+
+const PAID = new WeakMap<object, PaidContext>();
 
 function headerValue(request: NestRequestLike, name: string): string | undefined {
   const target = name.toLowerCase();
@@ -88,7 +88,7 @@ export class PactwrightGuard<Req = NestRequestLike> {
     const cfg = resolveSellerConfig(this.config);
     const fac = this.facilitator ?? facilitatorFor(cfg);
     const http = context.switchToHttp();
-    const request = http.getRequest<NestRequestLike>();
+    const request = http.getRequest();
     const outcome = await processPayment(
       this.route,
       request as Req,
@@ -101,7 +101,7 @@ export class PactwrightGuard<Req = NestRequestLike> {
       throw new PactwrightHttpException(outcome.status, outcome.body, outcome.headers);
     }
     const paid: PaidContext = { pactId: outcome.pactId, cfg, headers: outcome.headers };
-    request[PAID_KEY] = paid;
+    PAID.set(request, paid);
     return true;
   }
 }
@@ -117,11 +117,11 @@ export function nestResultBytes(value: unknown): Buffer {
 export class PactwrightDeliveryInterceptor {
   async intercept(context: NestExecutionContextLike, next: NestCallHandlerLike): Promise<unknown> {
     const http = context.switchToHttp();
-    const request = http.getRequest<NestRequestLike>() as NestRequestLike & { [PAID_KEY]?: PaidContext };
-    const paid = request[PAID_KEY];
+    const request = http.getRequest();
+    const paid = PAID.get(request);
     const result = await next.handle();
     if (!paid) return result;
-    const response = http.getResponse<NestResponseLike>();
+    const response = http.getResponse();
     const setHeader = (name: string, value: string) => {
       if (typeof response.setHeader === "function") response.setHeader(name, value);
       else if (typeof response.header === "function") response.header(name, value);
