@@ -1,5 +1,6 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export { createKoaPactwrightMiddleware, type KoaContextLike, type KoaNext, type KoaRequestLike } from "./koa.ts";
 export {
   answerChallenge,
   challengeHandler,
