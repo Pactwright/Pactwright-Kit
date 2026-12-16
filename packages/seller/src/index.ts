@@ -1,5 +1,7 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export { createNodeHttpPactwrightHandler, type NodeHttpRouteHandler } from "./node-http.ts";
+export { createWorkerPactwrightHandler, type WorkerRouteHandler } from "./worker.ts";
 export {
   answerChallenge,
   challengeHandler,
