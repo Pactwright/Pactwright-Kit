@@ -1,5 +1,7 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export { MemoryReceiptStore, FileReceiptStore, type DeliveryReceiptStore, type StoredDeliveryReceipt, type MemoryReceiptStoreOptions, type FileReceiptStoreOptions } from "./receipt-store.ts";
+export { createChallengeWebhookHandler, type ChallengeWebhookOptions } from "./hooks/challenge-webhook.ts";
 export {
   answerChallenge,
   challengeHandler,
