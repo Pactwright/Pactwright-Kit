@@ -38,10 +38,11 @@ export interface AppDeps {
 }
 
 const SHA256 = /^[0-9a-f]{64}$/;
-
+type VerdictOutcome = { status: number; body: unknown };
 export function createApp(deps: AppDeps): Hono {
   const app = new Hono();
   const metrics = new VerdictMetrics();
+  const inFlight = new Map<string, Promise<VerdictOutcome>>();
 
   app.get("/health", (c) =>
     c.json({
@@ -61,7 +62,7 @@ export function createApp(deps: AppDeps): Hono {
     return envelope ? c.json(envelope) : c.json({ error: "not_found" }, 404);
   });
 
-  app.post("/v1/verdicts", (c) => metrics.track(() => verdict(c, deps)));
+  app.post("/v1/verdicts", (c) => metrics.track(() => verdict(c, deps, inFlight)));
 
   app.onError((err, c) => {
     console.error(JSON.stringify({ level: "error", msg: err.message }));
@@ -72,7 +73,11 @@ export function createApp(deps: AppDeps): Hono {
 }
 
 /** One verdict request: validate, refuse a second verdict for the same milestone, run the pipeline, store the envelope. */
-async function verdict(c: Context, deps: AppDeps): Promise<Response> {
+async function verdict(
+  c: Context,
+  deps: AppDeps,
+  inFlight: Map<string, Promise<VerdictOutcome>>,
+): Promise<Response> {
   const body = await c.req.json().catch(() => undefined);
   const parsed = VerdictRequestSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_request", issues: parsed.error.issues }, 400);
@@ -88,46 +93,62 @@ async function verdict(c: Context, deps: AppDeps): Promise<Response> {
   }
   if (problems.length) return c.json({ error: "terms_mismatch", problems }, 422);
 
-  const existing = await deps.store.find(request.terms.pactId, request.milestone);
-  if (existing) return c.json({ error: "verdict_exists", envelopeSha256: existing }, 409);
+  const key = `${request.terms.pactId.toLowerCase()}:${request.milestone}`;
+  const pending = inFlight.get(key);
+  if (pending) {
+    const out = await pending;
+    return c.json(out.body as object, out.status as 200);
+  }
 
-  let result: PipelineResult | "no-verdict" | "no-delivery-receipt";
+  const work = (async (): Promise<VerdictOutcome> => {
+    const existing = await deps.store.find(request.terms.pactId, request.milestone);
+    if (existing) return { status: 409, body: { error: "verdict_exists", envelopeSha256: existing } };
+
+    let result: PipelineResult | "no-verdict" | "no-delivery-receipt";
+    try {
+      result = await deps.pipeline({
+        terms: request.terms,
+        evidence: request.evidence,
+        milestone: request.milestone as PipelineInput["milestone"],
+        ...(request.deliveryReceipt ? { deliveryReceipt: request.deliveryReceipt } : {}),
+        ...(request.minAmount ? { minAmount: request.minAmount } : {}),
+      });
+    } catch (e) {
+      if (e instanceof NotImplementedError) return { status: 501, body: { error: "not_implemented", roadmapTask: e.task } };
+      throw e;
+    }
+    if (result === "no-verdict") return { status: 202, body: { verdict: null, reason: "model_refusal" } };
+    // ADR-020: no receipt and no answer from the pact's own seller; the silence policy decides.
+    if (result === "no-delivery-receipt") return { status: 202, body: { verdict: null, reason: "no_delivery_receipt" } };
+
+    if (result.receiptOnly || !result.envelope) {
+      return {
+        status: 200,
+        body: { receiptOnly: true, amount: result.amount.toString(), envelope: null, envelopeRef: null, attestation: result.attestation ?? null },
+      };
+    }
+
+    if (!result.envelopeRef) throw new Error("pipeline returned no envelope reference");
+    const ref = parseAnchorReference(result.envelopeRef);
+    if (!ref) throw new Error("pipeline returned a malformed envelope reference");
+    try {
+      await deps.store.put(result.envelope, ref.sha256);
+    } catch (e) {
+      if (e instanceof DuplicateVerdictError) return { status: 409, body: { error: "verdict_exists", envelopeSha256: e.existing } };
+      throw e;
+    }
+    return {
+      status: 201,
+      body: { envelope: result.envelope, envelopeRef: result.envelopeRef, amount: result.amount.toString(), attestation: result.attestation ?? null },
+    };
+  })();
+  inFlight.set(key, work);
   try {
-    result = await deps.pipeline({
-      terms: request.terms,
-      evidence: request.evidence,
-      milestone: request.milestone as PipelineInput["milestone"],
-      ...(request.deliveryReceipt ? { deliveryReceipt: request.deliveryReceipt } : {}),
-      ...(request.minAmount ? { minAmount: request.minAmount } : {}),
-    });
-  } catch (e) {
-    if (e instanceof NotImplementedError) return c.json({ error: "not_implemented", roadmapTask: e.task }, 501);
-    throw e;
+    const out = await work;
+    return c.json(out.body as object, out.status as 200);
+  } finally {
+    if (inFlight.get(key) === work) inFlight.delete(key);
   }
-  if (result === "no-verdict") return c.json({ verdict: null, reason: "model_refusal" }, 202);
-  // ADR-020: no receipt and no answer from the pact's own seller; the silence policy decides.
-  if (result === "no-delivery-receipt") return c.json({ verdict: null, reason: "no_delivery_receipt" }, 202);
-
-  if (result.receiptOnly || !result.envelope) {
-    return c.json(
-      { receiptOnly: true, amount: result.amount.toString(), envelope: null, envelopeRef: null, attestation: result.attestation ?? null },
-      200,
-    );
-  }
-
-  if (!result.envelopeRef) throw new Error("pipeline returned no envelope reference");
-  const ref = parseAnchorReference(result.envelopeRef);
-  if (!ref) throw new Error("pipeline returned a malformed envelope reference");
-  try {
-    await deps.store.put(result.envelope, ref.sha256);
-  } catch (e) {
-    if (e instanceof DuplicateVerdictError) return c.json({ error: "verdict_exists", envelopeSha256: e.existing }, 409);
-    throw e;
-  }
-  return c.json(
-    { envelope: result.envelope, envelopeRef: result.envelopeRef, amount: result.amount.toString(), attestation: result.attestation ?? null },
-    201,
-  );
 }
 
 /**
