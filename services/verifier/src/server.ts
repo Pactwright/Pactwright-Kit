@@ -3,6 +3,7 @@
  * `GET /health` also carries the verdict counters that feed the ops error-rate probe (XC-03).
  * Dependencies are injected so the app is testable without a network.
  */
+import { randomUUID } from "node:crypto";
 import { serve } from "@hono/node-server";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
@@ -14,6 +15,7 @@ import { createEvidenceLoader } from "./evidence.ts";
 import { VerdictMetrics } from "./metrics.ts";
 import { ProviderNeutralLLMAdapter } from "./models/llm.ts";
 import { runPipeline, type PipelineInput, type PipelineResult } from "./pipeline.ts";
+import { maxBodyBytes, readTextLimited, resolveRequestId } from "./request-id.ts";
 import { DuplicateVerdictError, MemoryVerdictStore, PostgresVerdictStore, type VerdictStore } from "./store.ts";
 
 export const VerdictRequestSchema = z.object({
@@ -40,8 +42,15 @@ export interface AppDeps {
 const SHA256 = /^[0-9a-f]{64}$/;
 
 export function createApp(deps: AppDeps): Hono {
-  const app = new Hono();
+  const app = new Hono<{ Variables: { requestId: string } }>();
   const metrics = new VerdictMetrics();
+
+  app.use("*", async (c, next) => {
+    const requestId = resolveRequestId(c.req.header("x-request-id"), randomUUID);
+    c.set("requestId", requestId);
+    await next();
+    c.header("x-request-id", requestId);
+  });
 
   app.get("/health", (c) =>
     c.json({
@@ -64,7 +73,7 @@ export function createApp(deps: AppDeps): Hono {
   app.post("/v1/verdicts", (c) => metrics.track(() => verdict(c, deps)));
 
   app.onError((err, c) => {
-    console.error(JSON.stringify({ level: "error", msg: err.message }));
+    console.error(JSON.stringify({ level: "error", msg: err.message, requestId: c.get("requestId") ?? null }));
     return c.json({ error: "internal_error" }, 500);
   });
 
@@ -72,8 +81,15 @@ export function createApp(deps: AppDeps): Hono {
 }
 
 /** One verdict request: validate, refuse a second verdict for the same milestone, run the pipeline, store the envelope. */
-async function verdict(c: Context, deps: AppDeps): Promise<Response> {
-  const body = await c.req.json().catch(() => undefined);
+async function verdict(c: Context<{ Variables: { requestId: string } }>, deps: AppDeps): Promise<Response> {
+  const limited = await readTextLimited(c.req.raw, maxBodyBytes());
+  if (!limited.ok) return c.json({ error: "payload_too_large" }, 413);
+  let body: unknown;
+  try {
+    body = JSON.parse(limited.text);
+  } catch {
+    body = undefined;
+  }
   const parsed = VerdictRequestSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_request", issues: parsed.error.issues }, 400);
   const request = parsed.data;
@@ -83,7 +99,7 @@ async function verdict(c: Context, deps: AppDeps): Promise<Response> {
   try {
     problems = await deps.checkTerms(request.terms, request.milestone);
   } catch (e) {
-    console.error(JSON.stringify({ level: "error", msg: "terms check failed", error: (e as Error).message }));
+    console.error(JSON.stringify({ level: "error", msg: "terms check failed", error: (e as Error).message, requestId: c.get("requestId") ?? null }));
     return c.json({ error: "chain_unavailable" }, 503);
   }
   if (problems.length) return c.json({ error: "terms_mismatch", problems }, 422);
@@ -97,6 +113,7 @@ async function verdict(c: Context, deps: AppDeps): Promise<Response> {
       terms: request.terms,
       evidence: request.evidence,
       milestone: request.milestone as PipelineInput["milestone"],
+      requestId: c.get("requestId"),
       ...(request.deliveryReceipt ? { deliveryReceipt: request.deliveryReceipt } : {}),
       ...(request.minAmount ? { minAmount: request.minAmount } : {}),
     });

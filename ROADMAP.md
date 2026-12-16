@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-05 |
-| Progress | **67 / 74 tasks (91%)** |
+| Last updated | 2026-12-16 |
+| Progress | **69 / 76 tasks (91%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -19,8 +19,8 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 30 | 27 | 90% |
-| Phase 4 — Verifier | 16 | 15 | 94% |
-| Phase 7 — v1 | 12 | 10 | 83% |
+| Phase 4 — Verifier | 17 | 16 | 94% |
+| Phase 7 — v1 | 13 | 11 | 85% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
 
@@ -91,6 +91,7 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-14** The verifier judges the pact on the chain, not the terms it is sent: condition hash and `pact_id` recomputed, escrow terms read with `get_pact`, delivery key bound to the seller account (ADR-019) — core · H · V-02, V-05 · ADR-019 (#176, 2026-11-08)
 - [x] **V-15** A non-delivery DENY needs an answer from the pact's own seller: no receipt and no trusted seller endpoint → no verdict, the `SELLER_WEBHOOK_URL` fallback removed (ADR-020, FR-V6) — core · H · V-07 · ADR-020 (#177, 2026-11-08)
 - [x] **V-16** Conditions decided without a model: `file.sha256`, `json.schema`, `http.ok` — core · M · V-04 · `feat/model-free-conditions` (2026-12-03) · Claim no more than the delivery receipt proves
+- [x] **V-27** `POST /v1/verdicts` body cap (`VERIFIER_MAX_BODY_BYTES`, 64 KiB default) and request IDs on responses and logs (#145, #144, 2026-12-16)
 
 ## Phase 7 — v1
 
@@ -136,6 +137,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 | 2026-12-04 | `release/v0.2.0` | K-22 (status unchanged), K-17 note | `v0.1.0`'s tarballs predate #192 (an agent built from them gets every verdict denied), #198 and the `ai-tools` and `testing` packages. Kit moves to 0.2.0: the eleven package manifests, the CLI `VERSION`, the MCP server's reported version and `create-pactwright-seller`'s `VERSION` (which names the tarball URLs it writes). `test/versions.test.ts` fails if any of them is left behind; checked by reverting one. Packed locally against `file://` URLs and installed from an empty directory: `npx <create-pactwright-seller tarball> my-shop` scaffolds; the project installs; `npm start` serves `/health` and answers an unpaid `GET /translate` with an x402 v2 `402` (`exact`, `stellar:testnet`, 0.25 USDC, `extra.pactwright`); `npm i <cli tarball>` gives `pactwright --version` 0.2.0. README and CHANGELOG point at the `v0.2.0` release, which is tagged and published after this merges. 608 tests pass. |
 | 2026-12-04 | `chore/eslint-js-10` | XC-05 (status unchanged) | `@eslint/js` 9 → 10 (Dependabot #167, which failed lint). Its recommended set adds two rules, and the fixes are what they asked for: `preserve-caught-error` (six rethrown errors now carry `{ cause }`, so the original error and stack survive: Bazaar discovery, Pollar wallet, `pactwright demo`, two seller startup checks) and `no-useless-assignment` (initial values that every path overwrote: `agent-topup`, `demo`, `envelope`, the Hono challenge handler). No behaviour change. Lint, typecheck, 606 tests pass. |
 | 2026-12-04 | `chore/dependabot-ignore-sdk17` | XC-05 (status unchanged) | `@stellar/stellar-sdk` 17 is a migration, not a bump: on 17.5 with `@x402/*` 2.32 the workspace had 30 type errors and 100 of 603 failing tests (`Uint8Array` instead of `Buffer` from `sign`/`rawPublicKey`/`hash`, which broke hex formatting in the hashing vectors; CAP-71 auth credentials by default; the XDR layer rebuilt). Postponed to core-team issue #202. `.github/dependabot.yml` now skips `@stellar/stellar-sdk` majors and `@x402/*` 2.32 and later (2.32 is the first to need SDK 17; 2.29–2.31 still take 16) until it lands; #170 and #171 closed in its favour. |
+| 2026-12-16 | `wave/travis605-oss-pactwright` | V-27 (new, `[x]`) | Added request IDs (safe incoming `x-request-id` reuse, generated fallback, response header, structured logs) and a streaming 64 KiB body cap on `POST /v1/verdicts` configured by `VERIFIER_MAX_BODY_BYTES`. Verified the already-landed MCP `pactwright_get_pact` contract read against its existing found/not-found/RPC-failure tests. |
 | 2026-12-04 | `chore/dependabot-groups` | XC-05 (status unchanged) | Dependabot opened a PR per dependency, each failing `roadmap-check`; bumped `codeql-action`'s `init` without `analyze`; and bumped `hono` in two of the five packages that use it (all fixed in #199). `.github/dependabot.yml` now groups npm minor and patch updates into one weekly PR, so a dependency moves in every package at once, and all GitHub Actions into one; majors still come alone. `@types/node` majors are ignored: the types follow the runtime, Node 24 (`engines`, `.nvmrc`). `CONTRIBUTING.md` describes the grouping and allows several Dependabot PRs to be merged through one maintainer branch with one Update log line. |
 | 2026-12-04 | `chore/deps-batch` | — | Seven Dependabot bumps in one PR, since Dependabot does not edit this file and each failed `roadmap-check`: `actions/checkout` 4.2.2 → 7.0.1 (#165), `github/codeql-action` `init` and `upload-sarif` 3.28.10 → 4.39.1 (#168, #172; `analyze` moved to the same commit, as bumping `init` alone runs two CodeQL versions), `pnpm/action-setup` 4.0.0 → 6.1.0 (#173), `actions/setup-python` 5.4.0 → 7.1.0 (#174), the verifier's `node` base image digest (#181) and `hono` 4.13.14 → 4.13.23 (#166). Dependabot bumped `hono` only in seller and the verifier, which left a second copy for testing, ai-tools and demo-seller and failed typecheck where the two met; all five now take `^4.13.23`. Left out: `@stellar/stellar-sdk` 17 (#170, fails CI), `@x402/stellar` 2.32 (#171, pulls in `@x402/core` 2.32 and `stellar-sdk` 17 beside the pinned 2.28), `@eslint/js` 10 (#167, fails lint) and `@types/node` 26 (#169; the runtime is Node 24). Typecheck, lint, 606 tests pass. |
 | 2026-12-04 | `fix/agent-certificate-studio-url` | K-08 (status unchanged) | Follow-up to #140, reported there by @Purv-Kabaria. `agent.certificate()` and `pactwright_get_certificate` fetched `<facilitatorUrl>/api/certificates/<id>`: the facilitator serves no such route, and with `facilitatorUrl` unset the default was `https://studio.pactwright.dev`, which does not resolve; `pactwright demo` passes `facilitatorUrl: ""`, so it fetched a relative URL. `PactwrightConfig` gains `studioUrl`; the certificate is read from it, then `STUDIO_URL`, then the hosted testnet Studio, the same order as `pactwright pact`. 2 new tests (fail before the fix). CHANGELOG also records #197. |
