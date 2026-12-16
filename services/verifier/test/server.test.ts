@@ -49,13 +49,36 @@ describe("verifier HTTP API", () => {
     const app = createApp({ verifierKey: key, checkTerms: termsMatch, store: new MemoryVerdictStore(), pipeline: runPipeline });
     const res = await app.request("/health");
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({
+    expect(await res.json()).toMatchObject({
       ok: true,
       verifier: G,
       verifierHex: key.rawPublicKey().toString("hex"),
       verdictRequests: 0,
       verdictFailures: 0,
     });
+  });
+
+  it("GET /health reports the deployed commit, provider and model without secrets", async () => {
+    const previous = process.env.VERCEL_GIT_COMMIT_SHA;
+    process.env.VERCEL_GIT_COMMIT_SHA = "abc123";
+    try {
+      const app = createApp({
+        verifierKey: key,
+        checkTerms: termsMatch,
+        store: new MemoryVerdictStore(),
+        provider: "openai",
+        model: "gpt-5.1-2025-11-13",
+        pipeline: runPipeline,
+      });
+      const body = (await (await app.request("/health")).json()) as Record<string, unknown>;
+      expect(body.commit).toBe("abc123");
+      expect(body.provider).toBe("openai");
+      expect(body.model).toBe("gpt-5.1-2025-11-13");
+      expect(JSON.stringify(body)).not.toContain("apiKey");
+    } finally {
+      if (previous === undefined) delete process.env.VERCEL_GIT_COMMIT_SHA;
+      else process.env.VERCEL_GIT_COMMIT_SHA = previous;
+    }
   });
 
   it("GET /health says where envelopes are kept", async () => {
