@@ -17,6 +17,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 
 | Section | Tasks | Done | % |
 |---|---|---|---|
+| 2026-12-16 | `wave/dimeji-dev399-pactwright` (#300-#303) | — | Added verifier privacy redactors (secret keys/tokens and toggleable PII with Luhn cards), an idempotent dry-runnable evidence retention sweeper, and an HMAC-signed seller webhook dispatcher with bounded retries, timeouts and an SSRF guard, with adversarial tests for each. |
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 30 | 27 | 90% |
 | Phase 4 — Verifier | 16 | 15 | 94% |
