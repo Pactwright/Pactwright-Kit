@@ -6,7 +6,7 @@
 import { serve } from "@hono/node-server";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
-import { NotImplementedError, PactTermsSchema, type PactTerms } from "@pactwright/core";
+import { DecimalAmount, NotImplementedError, PactTermsSchema, type PactTerms } from "@pactwright/core";
 import { EvidenceItemSchema, parseAnchorReference, type Keypair } from "@witness/core";
 import { checkTermsAgainstChain, rpcChainReader, type ChainReader } from "./chain-terms.ts";
 import type { VerifierConfig } from "./config.ts";
@@ -20,7 +20,7 @@ export const VerdictRequestSchema = z.object({
   terms: PactTermsSchema,
   evidence: z.array(EvidenceItemSchema).min(1),
   deliveryReceipt: z.string().min(1).optional(),
-  minAmount: z.string().optional(),
+  minAmount: DecimalAmount.optional(),
   milestone: z.union([z.literal("delivery"), z.string().regex(/^dispute-\d+$/)]).default("delivery"),
 });
 
