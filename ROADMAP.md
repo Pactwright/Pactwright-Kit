@@ -17,6 +17,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 
 | Section | Tasks | Done | % |
 |---|---|---|---|
+| 2026-12-16 | `wave/bolabeatz-pactwright` (#152) | — | Added `pnpm docs:api` using the existing TypeScript compiler API to generate `docs/api/*.md` for the five public package entry points, report exports with no doc comment, and added `docs/API.md` for the docs-site handoff. No new dependency. |
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 31 | 28 | 90% |
 | Phase 4 — Verifier | 18 | 17 | 94% |

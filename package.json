@@ -16,7 +16,8 @@
     "e2e:testnet": "vitest run --config e2e/testnet/vitest.config.ts",
     "e2e:kms": "E2E_FILE=e2e/testnet/kms.e2e.ts vitest run --config e2e/testnet/vitest.config.ts",
     "e2e:hosted-verifier": "E2E_FILE=e2e/testnet/hosted-verifier.e2e.ts vitest run --config e2e/testnet/vitest.config.ts",
-    "pack:release": "node scripts/pack-release.mjs"
+    "pack:release": "node scripts/pack-release.mjs",
+    "docs:api": "node scripts/generate-api-docs.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
