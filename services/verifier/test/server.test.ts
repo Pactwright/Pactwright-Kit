@@ -146,6 +146,53 @@ describe("verifier HTTP API", () => {
   });
 });
 
+/**
+ * Issue #146: a page verifies a verdict itself — it reads the signing key from /health and the
+ * envelope by hash — so those two reads are cross-origin and the write stays same-origin.
+ */
+describe("cross-origin reads", () => {
+  const origin = "https://buyer.example";
+  const acao = (res: Response) => res.headers.get("access-control-allow-origin");
+  const build = (store: VerdictStore) =>
+    createApp({ verifierKey: key, checkTerms: termsMatch, store, pipeline: runPipeline });
+
+  it("lets another origin read /health", async () => {
+    const res = await build(new MemoryVerdictStore()).request("/health", { headers: { origin } });
+    expect(res.status).toBe(200);
+    expect(acao(res)).toBe("*");
+  });
+
+  it("lets another origin read an envelope on every outcome", async () => {
+    const store = new MemoryVerdictStore();
+    await store.put(envelopeFor("delivery"), "b".repeat(64));
+    const app = build(store);
+    const found = await app.request(`/v1/envelopes/${"b".repeat(64)}`, { headers: { origin } });
+    const malformed = await app.request("/v1/envelopes/xyz", { headers: { origin } });
+    const unknown = await app.request(`/v1/envelopes/${"e".repeat(64)}`, { headers: { origin } });
+    expect([found.status, malformed.status, unknown.status]).toEqual([200, 400, 404]);
+    expect([acao(found), acao(malformed), acao(unknown)]).toEqual(["*", "*", "*"]);
+  });
+
+  it("answers a preflight for both reads without an OPTIONS route", async () => {
+    const app = build(new MemoryVerdictStore());
+    for (const path of ["/health", `/v1/envelopes/${"b".repeat(64)}`]) {
+      const res = await app.request(path, { method: "OPTIONS", headers: { origin, "access-control-request-method": "GET" } });
+      expect(res.status).toBe(204);
+      expect(acao(res)).toBe("*");
+      expect(res.headers.get("access-control-allow-methods")).toBe("GET,HEAD");
+    }
+  });
+
+  it("sends no CORS header from the write, whichever status it answers", async () => {
+    const app = createApp({ verifierKey: key, checkTerms: termsMatch, store: new MemoryVerdictStore(), pipeline: fakePipeline("d".repeat(64)) });
+    const served = await post(app, { terms, evidence });
+    const rejected = await post(app, { terms });
+    const preflight = await app.request("/v1/verdicts", { method: "OPTIONS", headers: { origin, "access-control-request-method": "POST" } });
+    expect([served.status, rejected.status, preflight.status]).toEqual([201, 400, 404]);
+    expect([acao(served), acao(rejected), acao(preflight)]).toEqual([null, null, null]);
+  });
+});
+
 /** The numbers behind the `verifier_error_rate` probe (ROADMAP XC-03). */
 describe("verdict counters on /health", () => {
   it("counts a served verdict and its idempotent retry as one request and no failure", async () => {

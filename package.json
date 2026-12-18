@@ -9,6 +9,7 @@
   "scripts": {
     "typecheck": "pnpm --filter @witness/core run typecheck && pnpm --filter @witness/core run build && pnpm --filter @accensa/sdk run typecheck && pnpm --filter @accensa/sdk run build && pnpm --filter @pactwright/contracts-client run build && tsc -p tsconfig.json",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "eval": "pnpm build && node services/verifier/eval/run.ts",
     "lint": "eslint .",
     "format": "prettier --check .",
@@ -23,6 +24,7 @@
     "@changesets/cli": "^3.0.3",
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "5.0.5",
     "eslint": "^10.13.0",
     "prettier": "^3.6.0",
     "typescript": "^6.0.3",
