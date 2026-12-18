@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-17 |
-| Progress | **104 / 111 tasks (94%)** |
+| Last updated | 2026-12-18 |
+| Progress | **108 / 115 tasks (94%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -20,7 +20,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | 2026-12-16 | `wave/dimeji-dev399-pactwright` (#300-#303) | — | Added verifier privacy redactors (secret keys/tokens and toggleable PII with Luhn cards), an idempotent dry-runnable evidence retention sweeper, and an HMAC-signed seller webhook dispatcher with bounded retries, timeouts and an SSRF guard, with adversarial tests for each. |
 | 2026-12-16 | `wave/essence-oss-pactwright` (#309-#312) | — | Added ADR-019 and ADR-020 adversarial HTTP/challenge suites, exact `verify.minAmount` boundary tests with negative-minAmount schema rejection, and the deterministic `MockLlmProvider` test harness (queued readings, delays, 429s, refusals, production guard). |
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 31 | 28 | 90% |
+| Phase 3 — Kit | 32 | 29 | 91% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -71,6 +71,7 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-29** `@pactwright/ai-tools`: the buyer tools for the Vercel AI SDK, LangChain.js and the OpenAI Agents SDK — core · M · K-26, K-28 · `feat/ai-tools` (2026-12-03)
 - [x] **K-30** An exact-refund settlement names its pact, so the facilitator can record it and Studio can show it — core · S · K-06 · ADR-026 (Studio) · `feat/exact-pact-record` (2026-12-03)
 - [x] **K-31** `@pactwright/cli` README command reference, exit codes and sync test (#273, 2026-12-16)
+- [x] **K-33** `discovery-bazaar` pagination, malformed-entry filtering, and timeout hardening with edge tests (#290, 2026-12-18)
 - [ ] **K-17** Publish `@pactwright/*` 0.1.0 to npm — core · T · K-16 — reopened: `@pactwright/*` is not on npm (E404); needs the npm scope (F-01) and a token. **2026-11-30:** a second blocker, found while scaffolding a seller: `@pactwright/seller` depends on `@accensa/sdk` and `@pactwright/cli` on `@witness/core`, both `workspace:*` packages vendored here and marked `private`, so a published `@pactwright/seller` would name a dependency that is not on npm. Publishing needs those two bundled into the packages that use them, or published under a Pactwright name with their licences. K-22 distributes all ten packages as release tarballs in the meantime
 
 ## Phase 4 — Verifier
@@ -97,6 +98,9 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **K-32** Structural NestJS guard and delivery interceptor without a NestJS runtime dependency (#236, 2026-12-16)
 - [x] **V-53** `GET /v1/conditions` discovery endpoint derived from the registered rule sets (#225, 2026-12-16)
 - [x] **V-54** Adversarial prompt-injection and malformed-reading test suite across all registered rules (#224, 2026-12-16)
+- [x] **V-55** Anthropic Claude Messages API provider adapter (`models/providers/anthropic.ts`) with pinned model enforcement, explicit effort, structured output, zero sampling params, and refusal mapping (#296, 2026-12-18)
+- [x] **V-56** Outbound SSRF protection guard (`security/ssrf.ts`) with scheme, raw IPv4/IPv6 literal, IPv4-mapped IPv6, DNS resolution, and redirect validation (#304, 2026-12-18)
+- [x] **V-57** Per-IP and per-`pact_id` sliding-window rate limiter middleware (`middleware/rate-limit.ts`) for `POST /v1/verdicts` with bounded memory eviction and `Retry-After` header (#305, 2026-12-18)
 - [x] **K-28** Pluggable delivery-receipt store with bounded LRU memory and file-backed adapters (#241, 2026-12-16)
 - [x] **K-29** Non-delivery challenge webhook handler with bearer/HMAC auth and stored receipt lookup (#240, 2026-12-16)
 - [x] **K-30** Runnable Hono seller example with 402, signed delivery, challenge and settle hook wiring (#238, 2026-12-16)
@@ -170,6 +174,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-18 | `fix/issues-290-296-304-305` (#290, #296, #304, #305) | K-33, V-55..V-57 (new, `[x]`) | Hardened `DiscoveryBazaar` with pagination, malformed-entry filtering and timeout aborts (`discovery-bazaar-edges.test.ts`); added `AnthropicProvider` (`models/providers/anthropic.ts`) with pinned model IDs, explicit effort, zero sampling params and refusal handling; added outbound SSRF protection guard (`security/ssrf.ts`) blocking private IPv4/IPv6, IPv4-mapped IPv6, DNS rebinding and unsafe redirects; added bounded per-IP and per-`pact_id` rate limiter middleware (`middleware/rate-limit.ts`) for `POST /v1/verdicts` that never limits `GET /health`. |
 | 2026-12-17 | `feat/seller-issues-239-242-243-245` (#239, #242, #243, #245) | K-06, K-07, P7-07, P7-08 (status unchanged) | Added `createRoutePricingTable` (`packages/seller/src/route-table.ts`), `checkKmsSigner` / `validateKmsPublicKey` (`packages/seller/src/kms-health.ts`), `IdempotencyCache` (`packages/seller/src/idempotency-cache.ts`), and `createVaultMonitor` / `checkVaultFloat` (`packages/seller/src/hooks/vault-monitor.ts`), each with unit and negative/fail-closed tests. Progress unchanged, 67/74. |
 | 2026-12-17 | `chore/kit-coverage-floors-and-facilitator-sync` | — | #147: `pnpm test:coverage` runs the suite under `@vitest/coverage-v8` 5.0.5, pinned to the installed vitest (`^5.0.5` resolves to 5.1.2 and the provider must match). 127 source files, workspace 83.27% lines / 81.25% statements / 79.11% functions / 74.12% branches; `vitest.config.ts` carries a floor per package at today's number rounded down (`packages/core` 98/97/93/93, `services/verifier` 87/85/81/86, the whole table in the job summary). CI's `node` job runs it in place of `pnpm test` and writes the per-package table to the summary; three runs agree on 16 of 17 packages, and `packages/agent/src/await.ts` moves one statement and one branch in one run of the three, so each floor is the lowest measured value and all three runs clear every floor. Teeth proven by raising `packages/core` lines to 99: `ERROR: Coverage for lines (98.35%) does not meet "packages/core/**" threshold (99%)`, exit 1. README Contributing says how to run it and that a floor goes up, not down. |
 | 2026-12-17 | `chore/kit-coverage-floors-and-facilitator-sync` | L-08 (status unchanged) | #149: `.github/workflows/facilitator-upstream-sync.yml` runs weekly and on dispatch, reads the pinned commit out of `deploy/facilitator/build.mjs` instead of a second copy of it, and asks `accensa/x402-facilitator-stellar` what `main` is. When they differ it pushes `chore/facilitator-pin-<sha>` and opens one PR listing the commits between them, and does nothing when such a PR is already open. No secret beyond `GITHUB_TOKEN`; `contents: write` and `pull-requests: write` only on that job. Rehearsed against the live repositories: pin `2aafe8d` against upstream `main` `2ab9c27`, `ahead` by 137 commits, body rendered with the 50 newest; the open-PR filter is non-vacuous (it counts 2 for `dependabot/`, 0 for its own prefix). |
