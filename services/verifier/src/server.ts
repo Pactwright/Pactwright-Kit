@@ -5,8 +5,9 @@
  */
 import { serve } from "@hono/node-server";
 import { Hono, type Context } from "hono";
+import { cors } from "hono/cors";
 import { z } from "zod";
-import { NotImplementedError, PactTermsSchema, type PactTerms } from "@pactwright/core";
+import { DecimalAmount, NotImplementedError, PactTermsSchema, type PactTerms } from "@pactwright/core";
 import { EvidenceItemSchema, parseAnchorReference, type Keypair } from "@witness/core";
 import { checkTermsAgainstChain, rpcChainReader, type ChainReader } from "./chain-terms.ts";
 import type { VerifierConfig } from "./config.ts";
@@ -20,7 +21,7 @@ export const VerdictRequestSchema = z.object({
   terms: PactTermsSchema,
   evidence: z.array(EvidenceItemSchema).min(1),
   deliveryReceipt: z.string().min(1).optional(),
-  minAmount: z.string().optional(),
+  minAmount: DecimalAmount.optional(),
   milestone: z.union([z.literal("delivery"), z.string().regex(/^dispute-\d+$/)]).default("delivery"),
 });
 
@@ -42,6 +43,14 @@ const SHA256 = /^[0-9a-f]{64}$/;
 export function createApp(deps: AppDeps): Hono {
   const app = new Hono();
   const metrics = new VerdictMetrics();
+
+  // A browser reads a verdict without trusting us: it fetches /health for the signing key and the
+  // envelope by hash, and checks the signature itself. POST /v1/verdicts gets no CORS headers
+  // because it is called by servers (CLI, agent, seller), and an open write endpoint would let any
+  // page spend the verifier's model budget.
+  const readOnlyCors = cors({ allowMethods: ["GET", "HEAD"] });
+  app.use("/health", readOnlyCors);
+  app.use("/v1/envelopes/*", readOnlyCors);
 
   app.get("/health", (c) =>
     c.json({
