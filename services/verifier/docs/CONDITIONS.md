@@ -63,3 +63,5 @@ readings, and stay at or above 90% accuracy.
 - `document.translation` — translated documents with page-based partial payment.
 - `code.review` — code review readings with coverage-based partial payment.
 - `json-schema-delivery` — deterministic JSON schema conformance, with pro-rata payment for a declared record array below `minItems`.
+- `data-extraction` — structured field extraction with proportional partial payment.
+- `web-scrape-completeness` — URL coverage, text length and block-page detection with pro-rata payment.
