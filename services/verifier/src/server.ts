@@ -42,8 +42,11 @@ export interface AppDeps {
 
 const SHA256 = /^[0-9a-f]{64}$/;
 
-export function createApp(deps: AppDeps): Hono {
-  const app = new Hono<{ Variables: { requestId: string } }>();
+/** Hono env for the verifier: every request carries the id it was logged and answered under. */
+export type VerifierEnv = { Variables: { requestId: string } };
+
+export function createApp(deps: AppDeps): Hono<VerifierEnv> {
+  const app = new Hono<VerifierEnv>();
   const metrics = new VerdictMetrics();
 
   app.use("*", async (c, next) => {
@@ -89,7 +92,7 @@ export function createApp(deps: AppDeps): Hono {
 }
 
 /** One verdict request: validate, refuse a second verdict for the same milestone, run the pipeline, store the envelope. */
-async function verdict(c: Context<{ Variables: { requestId: string } }>, deps: AppDeps): Promise<Response> {
+async function verdict(c: Context<VerifierEnv>, deps: AppDeps): Promise<Response> {
   const limited = await readTextLimited(c.req.raw, maxBodyBytes());
   if (!limited.ok) return c.json({ error: "payload_too_large" }, 413);
   let body: unknown;
@@ -169,7 +172,7 @@ export async function startServer(config: VerifierConfig): Promise<ReturnType<ty
  * evidence bucket, and envelopes in Postgres (memory only when no database is configured).
  * Throws if the bucket can't be read over http(s) or the database can't be reached.
  */
-export async function buildVerifierApp(config: VerifierConfig): Promise<Hono> {
+export async function buildVerifierApp(config: VerifierConfig): Promise<Hono<VerifierEnv>> {
   const modelAdapter = new ProviderNeutralLLMAdapter({
     provider: config.provider,
     modelId: config.model,
