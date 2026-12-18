@@ -1,17 +1,17 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import {
-  CallToolRequestSchema,
-  ListToolsRequestSchema,
-} from "@modelcontextprotocol/sdk/types.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import type { Pactwright } from "@pactwright/agent";
 import { tools } from "./index.ts";
+import { registerPrompts } from "./prompts/index.ts";
 import type { ToolContext } from "./tool.ts";
 
 export interface ServerOptions {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   transport?: any;
   agent?: Pactwright;
+  fetchImpl?: typeof fetch;
+  allowPrivateHosts?: boolean;
 }
 
 export function createServer(options?: ServerOptions): Server {
@@ -23,6 +23,7 @@ export function createServer(options?: ServerOptions): Server {
     {
       capabilities: {
         tools: {},
+        prompts: {},
       },
     },
   );
@@ -30,7 +31,11 @@ export function createServer(options?: ServerOptions): Server {
   const context: ToolContext = {
     agent: options?.agent,
     pacts: new Map(),
+    fetchImpl: options?.fetchImpl,
+    allowPrivateHosts: options?.allowPrivateHosts,
   };
+
+  registerPrompts(server);
 
   server.setRequestHandler(ListToolsRequestSchema, async () => {
     return {
