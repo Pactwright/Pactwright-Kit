@@ -65,3 +65,41 @@ export {
   type StoredMeterVoucher,
   type CloseMeterResult,
 } from "./hooks/meter.ts";
+export {
+  createRoutePricingTable,
+  RouteTableError,
+  ROUTE_HTTP_METHODS,
+  type RouteHttpMethod,
+  type RoutePricingEntry,
+  type ResolvedRoutePricing,
+  type RoutePricingMatch,
+  type RoutePricingTable,
+} from "./route-table.ts";
+export {
+  checkKmsSigner,
+  assertKmsSignerHealthy,
+  validateKmsPublicKey,
+  DEFAULT_KMS_HEALTH_TIMEOUT_MS,
+  type KmsHealthFailureCode,
+  type KmsKeyValidationResult,
+  type KmsHealthCheckOptions,
+  type KmsHealthResult,
+} from "./kms-health.ts";
+export {
+  IdempotencyCache,
+  IdempotencyCacheError,
+  createIdempotencyCache,
+  type TerminalPactState,
+  type CachedPaidResponse,
+  type IdempotencyCacheOptions,
+  type IdempotencyExecutionResult,
+} from "./idempotency-cache.ts";
+export {
+  checkVaultFloat,
+  createVaultMonitor,
+  VaultMonitorError,
+  type LowFloatAlert,
+  type VaultMonitorCheckResult,
+  type VaultMonitorOptions,
+  type VaultMonitor,
+} from "./hooks/vault-monitor.ts";
