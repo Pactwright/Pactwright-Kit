@@ -171,10 +171,16 @@ function isNotFound(err: unknown): boolean {
   return record.name === "NotFoundError" || record.status === 404 || record.response?.status === 404;
 }
 
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47 /* "/" */) end -= 1;
+  return value.slice(0, end);
+}
+
 function defaultHorizonClient(horizonUrl: string, fetchImpl: typeof fetch): BudgetCheckHorizonClient {
   return {
     async loadAccount(address) {
-      const url = `${horizonUrl.replace(/\/+$/, "")}/accounts/${encodeURIComponent(address)}`;
+      const url = `${trimTrailingSlashes(horizonUrl)}/accounts/${encodeURIComponent(address)}`;
       const response = await fetchImpl(url, { headers: { accept: "application/json" } });
       if (response.status === 404) return null;
       if (!response.ok) {
