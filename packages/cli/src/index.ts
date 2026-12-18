@@ -40,6 +40,17 @@ export {
   type DemoOffer,
 } from "./commands/demo.ts";
 
+export { amounts, type AmountsCommandOptions } from "./commands/amounts.ts";
+export { dispute, isDisputeMilestone, type DisputeCommandOptions } from "./commands/dispute.ts";
+export { pactWatch, type PactWatchCommandOptions } from "./commands/pact-watch.ts";
+export {
+  configCheck,
+  checkConfig,
+  parseEnv,
+  type ConfigCheckCommandOptions,
+  type ConfigProfile,
+} from "./commands/config-check.ts";
+
 export const VERSION = "0.2.0";
 
 const commands: Record<string, (args: string[]) => Promise<void>> = {
@@ -62,6 +73,10 @@ Commands:
   agent-create  Create and fund an agent keypair with testnet USDC
   agent-topup   Top up an existing agent keypair from a sponsor account
   demo          Buy once from a pact-protected seller on testnet and check the receipt
+  amounts       Convert USDC decimals to stroops and back, exactly
+  dispute       Submit a dispute-<n> milestone to the verifier
+  pact-watch    Poll a pact and log state changes until Settled or Released
+  config-check  Validate a seller, verifier or agent .env file offline
   canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
 
 Options:

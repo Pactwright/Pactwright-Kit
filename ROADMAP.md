@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-18 |
-| Progress | **105 / 111 tasks (95%)** |
+| Progress | **109 / 115 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -20,7 +20,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | 2026-12-16 | `wave/dimeji-dev399-pactwright` (#300-#303) | — | Added verifier privacy redactors (secret keys/tokens and toggleable PII with Luhn cards), an idempotent dry-runnable evidence retention sweeper, and an HMAC-signed seller webhook dispatcher with bounded retries, timeouts and an SSRF guard, with adversarial tests for each. |
 | 2026-12-16 | `wave/essence-oss-pactwright` (#309-#312) | — | Added ADR-019 and ADR-020 adversarial HTTP/challenge suites, exact `verify.minAmount` boundary tests with negative-minAmount schema rejection, and the deterministic `MockLlmProvider` test harness (queued readings, delays, 429s, refusals, production guard). |
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 31 | 29 | 94% |
+| Phase 3 — Kit | 35 | 33 | 94% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -72,6 +72,10 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-30** An exact-refund settlement names its pact, so the facilitator can record it and Studio can show it — core · S · K-06 · ADR-026 (Studio) · `feat/exact-pact-record` (2026-12-03)
 - [x] **K-17** Publish the Kit packages to npm under `@pactwright-kit` with provenance — core · T · K-16 — the scope `@pactwright` belongs to another npm account, so all publishable packages (including the two vendored dependencies, published as `@pactwright-kit/witness-core` and `@pactwright-kit/accensa-sdk`) use the fresh `@pactwright-kit` scope with `publishConfig` public+provenance; `release.yml` publishes via changesets using the `NPM_TOKEN` secret; the scaffolder installs from npm by default and READMEs install from npm.
 - [x] **K-31** `@pactwright/cli` README command reference, exit codes and sync test (#273, 2026-12-16)
+- [x] **K-33** `pactwright amounts to-stroops|from-stroops`: exact USDC decimal <-> stroops conversion through `core/amounts.ts` — wave · T · K-04 (#264, 2026-12-18)
+- [x] **K-34** `pactwright config-check <file> --profile seller|verifier|agent`: offline `.env` validation (required keys, StrKeys, URLs, network consistency), values never printed — wave · M · K-04 (#261, 2026-12-18)
+- [x] **K-35** `pactwright pact-watch <id>`: bounded polling with a state-change log, NDJSON `--json`, fail-closed error budget — wave · M · K-12 (#265, 2026-12-18)
+- [x] **K-36** `pactwright dispute`: submit a `dispute-<n>` milestone to `POST /v1/verdicts`, invalid milestones and 4xx/5xx fail closed — wave · M · P7-05 (#266, 2026-12-18)
 
 ## Phase 4 — Verifier
 
@@ -170,6 +174,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-18 | `feat/cli-dispute-watch-amounts-config` (#261, #264, #265, #266) | K-33..K-36 (new, `[x]`) | Four new CLI commands, each with negative/fail-closed tests and a README entry: `amounts` (exact conversion via `core/amounts.ts`, rejects >7 decimals and `1e-7`), `config-check` (offline `.env` validator; testnet RPC with `STELLAR_NETWORK=pubnet` is a hard error; secrets redacted), `pact-watch` (bounded polling, NDJSON, stops on `Settled`/`Released`, never fabricates state on 503) and `dispute` (`dispute-<n>`, n >= 1, to `POST /v1/verdicts`). Progress 105/111 → 109/115. |
 | 2026-12-18 | `chore/release-npm-publish` | K-17 (status unchanged) | The npm publish step from #334, split out because the PR guard blocks fork PRs that edit workflows. `release.yml` now runs `pnpm changeset publish` with provenance and fails until the `NPM_TOKEN` repository secret is set. |
 | 2026-12-17 | `king_daveed/pactwright-81-128` | K-17 → `[x]`; #128 facilitator scheme fixes | Moved all publishable packages to the fresh `@pactwright-kit` scope with public provenance publishing, made the release workflow publish through changesets, defaulted the seller scaffolder and READMEs to npm installs, and tightened the `pact` reference validator (transfer destination and cap amount, mandatory condition hash, removed unused daily fee ceiling). Progress 68/74. |
 | 2026-12-17 | `feat/seller-issues-239-242-243-245` (#239, #242, #243, #245) | K-06, K-07, P7-07, P7-08 (status unchanged) | Added `createRoutePricingTable` (`packages/seller/src/route-table.ts`), `checkKmsSigner` / `validateKmsPublicKey` (`packages/seller/src/kms-health.ts`), `IdempotencyCache` (`packages/seller/src/idempotency-cache.ts`), and `createVaultMonitor` / `checkVaultFloat` (`packages/seller/src/hooks/vault-monitor.ts`), each with unit and negative/fail-closed tests. Progress unchanged, 67/74. |
