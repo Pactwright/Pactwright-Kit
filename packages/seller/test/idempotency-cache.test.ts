@@ -69,6 +69,8 @@ describe("IdempotencyCache (#243)", () => {
     const p1 = cache.execute(PACT_A, handler);
     const p2 = cache.execute(PACT_A, handler);
 
+    // execute() checks terminal state asynchronously before it starts the handler.
+    await vi.waitFor(() => expect(handler).toHaveBeenCalled());
     resolveWork(makeDeliveredResponse("coalesced-payload"));
     const [r1, r2] = await Promise.all([p1, p2]);
 
