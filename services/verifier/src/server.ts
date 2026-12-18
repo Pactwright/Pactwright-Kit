@@ -3,10 +3,12 @@
  * `GET /health` also carries the verdict counters that feed the ops error-rate probe (XC-03).
  * Dependencies are injected so the app is testable without a network.
  */
+import { randomUUID } from "node:crypto";
 import { serve } from "@hono/node-server";
 import { Hono, type Context } from "hono";
+import { cors } from "hono/cors";
 import { z } from "zod";
-import { NotImplementedError, PactTermsSchema, type PactTerms } from "@pactwright/core";
+import { DecimalAmount, NotImplementedError, PactTermsSchema, type PactTerms } from "@pactwright/core";
 import { EvidenceItemSchema, parseAnchorReference, type Keypair } from "@witness/core";
 import { checkTermsAgainstChain, rpcChainReader, type ChainReader } from "./chain-terms.ts";
 import type { VerifierConfig } from "./config.ts";
@@ -14,13 +16,14 @@ import { createEvidenceLoader } from "./evidence.ts";
 import { VerdictMetrics } from "./metrics.ts";
 import { ProviderNeutralLLMAdapter } from "./models/llm.ts";
 import { runPipeline, type PipelineInput, type PipelineResult } from "./pipeline.ts";
+import { maxBodyBytes, readTextLimited, resolveRequestId } from "./request-id.ts";
 import { DuplicateVerdictError, MemoryVerdictStore, PostgresVerdictStore, type VerdictStore } from "./store.ts";
 
 export const VerdictRequestSchema = z.object({
   terms: PactTermsSchema,
   evidence: z.array(EvidenceItemSchema).min(1),
   deliveryReceipt: z.string().min(1).optional(),
-  minAmount: z.string().optional(),
+  minAmount: DecimalAmount.optional(),
   milestone: z.union([z.literal("delivery"), z.string().regex(/^dispute-\d+$/)]).default("delivery"),
 });
 
@@ -38,11 +41,29 @@ export interface AppDeps {
 }
 
 const SHA256 = /^[0-9a-f]{64}$/;
+
+/** Hono env for the verifier: every request carries the id it was logged and answered under. */
+export type VerifierEnv = { Variables: { requestId: string } };
+
 type VerdictOutcome = { status: number; body: unknown };
-export function createApp(deps: AppDeps): Hono {
-  const app = new Hono();
+export function createApp(deps: AppDeps): Hono<VerifierEnv> {
+  const app = new Hono<VerifierEnv>();
   const metrics = new VerdictMetrics();
   const inFlight = new Map<string, Promise<VerdictOutcome>>();
+
+  app.use("*", async (c, next) => {
+    const requestId = resolveRequestId(c.req.header("x-request-id"), randomUUID);
+    c.set("requestId", requestId);
+    await next();
+    c.header("x-request-id", requestId);
+  });
+  // A browser reads a verdict without trusting us: it fetches /health for the signing key and the
+  // envelope by hash, and checks the signature itself. POST /v1/verdicts gets no CORS headers
+  // because it is called by servers (CLI, agent, seller), and an open write endpoint would let any
+  // page spend the verifier's model budget.
+  const readOnlyCors = cors({ allowMethods: ["GET", "HEAD"] });
+  app.use("/health", readOnlyCors);
+  app.use("/v1/envelopes/*", readOnlyCors);
 
   app.get("/health", (c) =>
     c.json({
@@ -65,7 +86,7 @@ export function createApp(deps: AppDeps): Hono {
   app.post("/v1/verdicts", (c) => metrics.track(() => verdict(c, deps, inFlight)));
 
   app.onError((err, c) => {
-    console.error(JSON.stringify({ level: "error", msg: err.message }));
+    console.error(JSON.stringify({ level: "error", msg: err.message, requestId: c.get("requestId") ?? null }));
     return c.json({ error: "internal_error" }, 500);
   });
 
@@ -74,11 +95,18 @@ export function createApp(deps: AppDeps): Hono {
 
 /** One verdict request: validate, refuse a second verdict for the same milestone, run the pipeline, store the envelope. */
 async function verdict(
-  c: Context,
+  c: Context<VerifierEnv>,
   deps: AppDeps,
   inFlight: Map<string, Promise<VerdictOutcome>>,
 ): Promise<Response> {
-  const body = await c.req.json().catch(() => undefined);
+  const limited = await readTextLimited(c.req.raw, maxBodyBytes());
+  if (!limited.ok) return c.json({ error: "payload_too_large" }, 413);
+  let body: unknown;
+  try {
+    body = JSON.parse(limited.text);
+  } catch {
+    body = undefined;
+  }
   const parsed = VerdictRequestSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_request", issues: parsed.error.issues }, 400);
   const request = parsed.data;
@@ -88,7 +116,7 @@ async function verdict(
   try {
     problems = await deps.checkTerms(request.terms, request.milestone);
   } catch (e) {
-    console.error(JSON.stringify({ level: "error", msg: "terms check failed", error: (e as Error).message }));
+    console.error(JSON.stringify({ level: "error", msg: "terms check failed", error: (e as Error).message, requestId: c.get("requestId") ?? null }));
     return c.json({ error: "chain_unavailable" }, 503);
   }
   if (problems.length) return c.json({ error: "terms_mismatch", problems }, 422);
@@ -110,6 +138,7 @@ async function verdict(
         terms: request.terms,
         evidence: request.evidence,
         milestone: request.milestone as PipelineInput["milestone"],
+        requestId: c.get("requestId"),
         ...(request.deliveryReceipt ? { deliveryReceipt: request.deliveryReceipt } : {}),
         ...(request.minAmount ? { minAmount: request.minAmount } : {}),
       });
@@ -165,7 +194,7 @@ export async function startServer(config: VerifierConfig): Promise<ReturnType<ty
  * evidence bucket, and envelopes in Postgres (memory only when no database is configured).
  * Throws if the bucket can't be read over http(s) or the database can't be reached.
  */
-export async function buildVerifierApp(config: VerifierConfig): Promise<Hono> {
+export async function buildVerifierApp(config: VerifierConfig): Promise<Hono<VerifierEnv>> {
   const modelAdapter = new ProviderNeutralLLMAdapter({
     provider: config.provider,
     modelId: config.model,

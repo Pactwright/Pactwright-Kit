@@ -23,6 +23,8 @@ export interface PipelineInput {
   deliveryReceipt?: string;
   milestone: "delivery" | `dispute-${number}`;
   minAmount?: string;
+  /** Correlates every log line written while handling one HTTP request. */
+  requestId?: string;
 }
 
 export interface PipelineResult {
@@ -66,6 +68,7 @@ export async function runPipeline(
   options?: PipelineOptions,
 ): Promise<PipelineResult | "no-verdict" | "no-delivery-receipt"> {
   const { terms, evidence, milestone } = input;
+  console.info(JSON.stringify({ level: "info", msg: "verdict pipeline start", requestId: input.requestId ?? null, pactId: terms.pactId }));
   let deliveryReceipt = input.deliveryReceipt;
 
   // Resolve verifier signing key
