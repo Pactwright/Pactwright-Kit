@@ -42,6 +42,41 @@ Top up an existing agent keypair from a sponsor account.
 
 Buy once from a pact-protected seller on testnet and check the receipt.
 
+### `pactwright receipt-verify <file | ->`
+
+Verify a certificate JSON file (or `-` for stdin) offline against `CertificateSchema`, recompute the receipt leaf hash, and verify the sorted-pair Merkle proof when `status` is `anchored`. Enforces a 256 KiB input cap.
+
+Flags:
+
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
+Exit codes: `0` valid, `1` bad input, `2` invalid leaf or Merkle proof.
+
+### `pactwright simulate-402 <url>`
+
+Send a read-only unpaid HTTP request to `<url>`, verify HTTP `402`, validate `accepts[].extra.pactwright` against the v2 schema, and report mode (M0/M2/Metered), cap, deadlines, silence policy, verifier URL, and schema errors. Never signs or sends payments.
+
+Flags:
+
+- `--method`, `-X <METHOD>` — HTTP method (default: `GET`).
+- `--header`, `-H <Name: Value>` — request header (repeatable).
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
+### `pactwright hash <nonce|pact-id|condition|delivery>`
+
+Compute canonical Pactwright digests using `@pactwright-kit/core`.
+
+Flags:
+
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
+### `pactwright completions <bash|zsh|fish>`
+
+Print a shell tab-completion script for `bash`, `zsh`, or `fish`, derived dynamically from the registered CLI commands.
+
 ### `pactwright canary`
 
 Buy, publish evidence, get a verdict and report it to Studio.

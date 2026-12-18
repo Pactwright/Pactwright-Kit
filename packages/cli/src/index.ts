@@ -8,6 +8,10 @@ import { envelope } from "./commands/envelope.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { demo } from "./commands/demo.ts";
+import { receiptVerify } from "./commands/receipt-verify.ts";
+import { simulate402 } from "./commands/simulate-402.ts";
+import { hash } from "./commands/hash.ts";
+import { completions } from "./commands/completions.ts";
 import { canary } from "./commands/canary.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
@@ -39,6 +43,24 @@ export {
   type DemoCommandOptions,
   type DemoOffer,
 } from "./commands/demo.ts";
+export {
+  receiptVerify,
+  MAX_CERTIFICATE_BYTES,
+  type ReceiptVerifyCommandOptions,
+} from "./commands/receipt-verify.ts";
+export {
+  simulate402,
+  type Simulate402CommandOptions,
+  type Simulate402OfferReport,
+} from "./commands/simulate-402.ts";
+export { hash, type HashCommandOptions } from "./commands/hash.ts";
+export {
+  completions,
+  generateCompletions,
+  SUPPORTED_SHELLS,
+  type CompletionsCommandOptions,
+  type SupportedShell,
+} from "./commands/completions.ts";
 
 export const VERSION = "0.2.0";
 
@@ -49,23 +71,35 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
   demo,
+  "receipt-verify": receiptVerify,
+  "simulate-402": simulate402,
+  hash,
+  completions,
   canary,
 };
+
+export function registeredCommands(): string[] {
+  return Object.keys(commands);
+}
 
 export function showHelp(): void {
   console.log(`Usage: pactwright <command> [options]
 
 Commands:
-  verify        Verify a signed verdict offline
-  envelope      Load a verdict envelope and show the result of every check
-  pact          Display terms, receipt, or certificate for a pact
-  agent-create  Create and fund an agent keypair with testnet USDC
-  agent-topup   Top up an existing agent keypair from a sponsor account
-  demo          Buy once from a pact-protected seller on testnet and check the receipt
-  canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
+  verify          Verify a signed verdict offline
+  envelope        Load a verdict envelope and show the result of every check
+  pact            Display terms, receipt, or certificate for a pact
+  agent-create    Create and fund an agent keypair with testnet USDC
+  agent-topup     Top up an existing agent keypair from a sponsor account
+  demo            Buy once from a pact-protected seller on testnet and check the receipt
+  receipt-verify  Verify a certificate JSON and Merkle proof offline
+  simulate-402    Inspect and validate a seller HTTP 402 offer (read-only)
+  hash            Compute canonical hashes (nonce, pact-id, condition, delivery)
+  completions     Generate shell tab-completion scripts (bash, zsh, fish)
+  canary          Buy, publish evidence, get a verdict and report it to Studio (scheduled)
 
 Options:
-  --json         Print a single JSON object to stdout (pact, verify)
+  --json         Print a single JSON object to stdout (pact, verify, receipt-verify, simulate-402, hash)
   --help, -h     Show help
   --version, -v  Show version number`);
 }
