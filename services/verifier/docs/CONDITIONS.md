@@ -65,4 +65,4 @@ readings, and stay at or above 90% accuracy.
 - `json-schema-delivery` — deterministic JSON schema conformance, with pro-rata payment for a declared record array below `minItems`.
 - `data-extraction` — structured field extraction with proportional partial payment.
 - `web-scrape-completeness` — URL coverage, text length and block-page detection with pro-rata payment.
-- `sql-analytics-result` — SQL analytics results checked against the expected columns and rows, with partial payment.
+- `sql-analytics-result` — SQL analytics results checked for required columns, row bounds, null ratios and freshness.
