@@ -48,7 +48,7 @@ describe("createWorkerPactwrightHandler", () => {
     const handler = createWorkerPactwrightHandler(options, route, config, facilitator());
     const res = await handler(new Request("https://shop.example/api/data"));
     expect(res.status).toBe(402);
-    expect((await res.json()).accepts[0].scheme).toBe("exact");
+    expect(((await res.json()) as { accepts: { scheme: string }[] }).accepts[0]!.scheme).toBe("exact");
   });
 
   it("signs paid delivery over the exact body bytes", async () => {

@@ -65,7 +65,7 @@ describe("createNodeHttpPactwrightHandler", () => {
     try {
       const res = await fetch(s.url);
       expect(res.status).toBe(402);
-      expect((await res.json()).accepts[0].extra.pactwright).toBeTruthy();
+      expect(((await res.json()) as { accepts: { extra: { pactwright: unknown } }[] }).accepts[0]!.extra.pactwright).toBeTruthy();
     } finally { await s.close(); }
   });
 
