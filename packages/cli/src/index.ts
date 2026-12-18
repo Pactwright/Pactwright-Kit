@@ -9,6 +9,36 @@ import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { demo } from "./commands/demo.ts";
 import { canary } from "./commands/canary.ts";
+import {
+  CliRuntimeError,
+  EXIT_CODES,
+  formatOutput,
+  parseGlobalFlags,
+} from "./runtime.ts";
+
+export {
+  CliRuntimeError,
+  DEFAULT_TIMEOUT_MS,
+  EXIT_CODES,
+  MAX_TIMEOUT_MS,
+  createFetchWithTimeout,
+  createLogger,
+  createTimeoutSignal,
+  formatOutput,
+  isColorDisabled,
+  isNoColorEnv,
+  parseGlobalFlags,
+  parseTimeoutMs,
+  stripAnsi,
+  withTimeout,
+  type CliLogger,
+  type ColorDetectionOptions,
+  type CreateLoggerOptions,
+  type ExitCode,
+  type GlobalFlags,
+  type ParsedGlobalFlags,
+  type TimeoutHandle,
+} from "./runtime.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
@@ -65,9 +95,12 @@ Commands:
   canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
 
 Options:
-  --json         Print a single JSON object to stdout (pact, verify)
-  --help, -h     Show help
-  --version, -v  Show version number`);
+  --json               Print a single JSON object to stdout (pact, verify)
+  --no-color           Disable ANSI color output (also respects NO_COLOR)
+  --quiet, -q          Suppress non-error informational output
+  --timeout-ms <ms>    Bound HTTP requests to a positive timeout in milliseconds
+  --help, -h           Show help
+  --version, -v        Show version number`);
 }
 
 export function showVersion(): void {
@@ -91,34 +124,49 @@ function isDirectExecution(): boolean {
 }
 
 if (isDirectExecution()) {
-  const args = process.argv.slice(2);
-  const [name, ...cmdArgs] = args;
+  let parsed;
+  try {
+    parsed = parseGlobalFlags(process.argv.slice(2));
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    const code = err instanceof CliRuntimeError ? err.exitCode : EXIT_CODES.ERROR;
+    console.error(formatOutput(msg, { noColor: true }));
+    process.exit(code);
+  }
+
+  const { flags, rest } = parsed;
+  const [name, ...cmdArgs] = rest;
 
   if (!name || name === "--help" || name === "-h" || name === "help") {
     showHelp();
-    process.exit(0);
+    process.exit(EXIT_CODES.OK);
   }
 
   if (name === "--version" || name === "-v" || name === "version") {
     showVersion();
-    process.exit(0);
+    process.exit(EXIT_CODES.OK);
   }
 
   const command = commands[name];
   if (!command) {
-    console.error(`usage: pactwright <${Object.keys(commands).join("|")}> [...args]`);
-    process.exit(2);
+    console.error(
+      formatOutput(`usage: pactwright <${Object.keys(commands).join("|")}> [...args]`, {
+        noColor: flags.noColor,
+      }),
+    );
+    process.exit(EXIT_CODES.USAGE);
   }
 
   try {
     await command(cmdArgs);
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
+    const code = err instanceof CliRuntimeError ? err.exitCode : EXIT_CODES.ERROR;
     if (cmdArgs.includes("--json")) {
-      console.log(JSON.stringify({ error: msg }));
+      console.log(JSON.stringify({ error: formatOutput(msg, { noColor: true }) }));
     } else {
-      console.error(msg);
+      console.error(formatOutput(msg, { noColor: flags.noColor }));
     }
-    process.exit(1);
+    process.exit(code);
   }
 }
