@@ -387,6 +387,13 @@ Setup is `nvm use && pnpm install && pnpm typecheck && pnpm test`;
 [CHANGELOG.md](CHANGELOG.md) and the changesets in [`.changeset/`](.changeset) are how a release is
 assembled once K-17 lands.
 
+`pnpm test:coverage` runs the same suite with `@vitest/coverage-v8` and prints the numbers per
+package. Each package has a floor in [`vitest.config.ts`](vitest.config.ts)
+(`test.coverage.thresholds`), and the run fails when a package drops below it. CI runs that command
+in place of `pnpm test` and writes the same table into the job summary, so coverage lost on a pull
+request is visible on that pull request. Raise a package's floor when you add tests; lowering one
+needs a reason stated in the pull request.
+
 ### Contributors
 
 <a href="https://github.com/Pactwright/Pactwright-Kit/graphs/contributors">

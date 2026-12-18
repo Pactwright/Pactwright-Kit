@@ -35,6 +35,8 @@ To deploy your own on Vercel:
    unless `VERIFIER_PUBLIC_URL` is set. Until the configuration is complete, every request
    answers `503` with the names of the missing settings.
 3. Check that `GET <url>/health` returns the expected `verifierHex` and `"store":"postgres"`.
+   It also reports `commit` (from `VERCEL_GIT_COMMIT_SHA` or `GIT_COMMIT`, otherwise `null`),
+   `provider` and `model` from the configuration. No secret or API key is exposed.
 
 The [`Dockerfile`](Dockerfile) runs the same app as a long-lived server for any container host;
 it reads the same variables, plus `VERIFIER_PORT` or the host's `PORT`.
