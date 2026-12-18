@@ -8,6 +8,9 @@ import { envelope } from "./commands/envelope.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { demo } from "./commands/demo.ts";
+import { keygen } from "./commands/keygen.ts";
+import { conditionValidate } from "./commands/condition-validate.ts";
+import { verifierHealth } from "./commands/verifier-health.ts";
 import { canary } from "./commands/canary.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
@@ -39,6 +42,24 @@ export {
   type DemoCommandOptions,
   type DemoOffer,
 } from "./commands/demo.ts";
+export {
+  keygen,
+  MAX_KEYGEN_COUNT,
+  type KeygenFormat,
+  type GeneratedKeypair,
+  type KeygenCommandOptions,
+} from "./commands/keygen.ts";
+export {
+  conditionValidate,
+  type ConditionValidateCommandOptions,
+  type FormattedValidationIssue,
+} from "./commands/condition-validate.ts";
+export {
+  verifierHealth,
+  DEFAULT_MAX_ERROR_RATE,
+  type VerifierHealthCommandOptions,
+  type VerifierHealthReport,
+} from "./commands/verifier-health.ts";
 
 export const VERSION = "0.2.0";
 
@@ -49,6 +70,9 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
   demo,
+  keygen,
+  "condition-validate": conditionValidate,
+  "verifier-health": verifierHealth,
   canary,
 };
 
@@ -56,13 +80,16 @@ export function showHelp(): void {
   console.log(`Usage: pactwright <command> [options]
 
 Commands:
-  verify        Verify a signed verdict offline
-  envelope      Load a verdict envelope and show the result of every check
-  pact          Display terms, receipt, or certificate for a pact
-  agent-create  Create and fund an agent keypair with testnet USDC
-  agent-topup   Top up an existing agent keypair from a sponsor account
-  demo          Buy once from a pact-protected seller on testnet and check the receipt
-  canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
+  verify              Verify a signed verdict offline
+  envelope            Load a verdict envelope and show the result of every check
+  pact                Display terms, receipt, or certificate for a pact
+  agent-create        Create and fund an agent keypair with testnet USDC
+  agent-topup         Top up an existing agent keypair from a sponsor account
+  demo                Buy once from a pact-protected seller on testnet and check the receipt
+  keygen              Generate Stellar Ed25519 keypairs in StrKey and hex formats
+  condition-validate  Validate a condition JSON file and print its canonical condition_hash
+  verifier-health     Probe a verifier /health endpoint and check its verdict error rate
+  canary              Buy, publish evidence, get a verdict and report it to Studio (scheduled)
 
 Options:
   --json         Print a single JSON object to stdout (pact, verify)
