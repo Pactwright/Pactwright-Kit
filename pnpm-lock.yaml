@@ -125,10 +125,10 @@ importers:
 
   examples/seller-hono:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -140,10 +140,10 @@ importers:
 
   examples/seller-nextjs:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -155,12 +155,12 @@ importers:
       '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
-      '@stellar/stellar-base':
-        specifier: ^15.0.0
-        version: 15.0.0
       '@pactwright-kit/witness-core':
         specifier: workspace:*
         version: link:../../vendor/witness-core
+      '@stellar/stellar-base':
+        specifier: ^15.0.0
+        version: 15.0.0
 
   packages/agent:
     dependencies:
@@ -228,15 +228,15 @@ importers:
       '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
+      '@pactwright-kit/witness-core':
+        specifier: workspace:*
+        version: link:../../vendor/witness-core
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
       '@stellar/stellar-sdk':
         specifier: ^16.4.1
         version: 16.4.1
-      '@pactwright-kit/witness-core':
-        specifier: workspace:*
-        version: link:../../vendor/witness-core
       '@x402/core':
         specifier: 2.28.0
         version: 2.28.0
@@ -400,12 +400,12 @@ importers:
       '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@stellar/stellar-base':
-        specifier: ^15.0.0
-        version: 15.0.0
       '@pactwright-kit/witness-core':
         specifier: workspace:*
         version: link:../../vendor/witness-core
+      '@stellar/stellar-base':
+        specifier: ^15.0.0
+        version: 15.0.0
       hono:
         specifier: ^4.13.23
         version: 4.13.23
