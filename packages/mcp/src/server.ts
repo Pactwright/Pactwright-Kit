@@ -6,12 +6,14 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import type { Pactwright } from "@pactwright-kit/agent";
 import { tools } from "./index.ts";
-import type { ToolContext } from "./tool.ts";
+import type { BudgetReader, ToolContext } from "./tool.ts";
 
 export interface ServerOptions {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   transport?: any;
   agent?: Pactwright;
+  /** Where `pactwright_check_budget` reads the agent's USDC balance and spending guardrail. */
+  budget?: BudgetReader;
 }
 
 export function createServer(options?: ServerOptions): Server {
@@ -29,6 +31,7 @@ export function createServer(options?: ServerOptions): Server {
 
   const context: ToolContext = {
     agent: options?.agent,
+    budget: options?.budget,
     pacts: new Map(),
   };
 

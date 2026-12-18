@@ -73,17 +73,18 @@ describe("Pactwright MCP Server", () => {
     return r.content[0]!;
   }
 
-  it("lists all five pactwright buyer tools", async () => {
+  it("lists all six pactwright buyer tools", async () => {
     const { client } = await createConnectedClient(mockAgent);
     const result = await client.listTools();
 
-    expect(result.tools).toHaveLength(5);
+    expect(result.tools).toHaveLength(6);
     const names = result.tools.map((t) => t.name);
     expect(names).toContain("pactwright_find_sellers");
     expect(names).toContain("pactwright_buy");
     expect(names).toContain("pactwright_get_pact");
     expect(names).toContain("pactwright_dispute");
     expect(names).toContain("pactwright_get_certificate");
+    expect(names).toContain("pactwright_check_budget");
   });
 
   // Hosts warn users from these four hints before invoking, and the OpenAI and Anthropic directories
@@ -95,6 +96,7 @@ describe("Pactwright MCP Server", () => {
     pactwright_get_pact: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     pactwright_dispute: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     pactwright_get_certificate: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    pactwright_check_budget: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   };
 
   it("publishes all four behaviour hints for every tool", async () => {
