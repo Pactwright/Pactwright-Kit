@@ -140,7 +140,7 @@ describe("paying", () => {
     expect(fac.calls.settle[0]!.amount).toBe("2500000");
     expect(decodePaymentResponseHeader(res.headers.get("payment-response")!).transaction).toBe("ab".repeat(32));
 
-    const expectedId = pactId(buyer, seller, 7n, conditionHash(CONDITION));
+    const expectedId = pactId(USDC, buyer, seller, 7n, conditionHash(CONDITION));
     expect(res.headers.get("x-pactwright-pact")).toBe(expectedId);
     const receipt = parseDeliveryHeader(res.headers.get(DELIVERY_HEADER.toLowerCase())!);
     const body = Buffer.from(await res.arrayBuffer());
@@ -188,7 +188,7 @@ describe("paying", () => {
 
   it("escrow: serves when the contract's pact id matches", async () => {
     route = escrowRoute;
-    fac = stubFacilitator({ pactId: pactId(buyer, seller, 9n, conditionHash(CONDITION)) });
+    fac = stubFacilitator({ pactId: pactId(PACT, buyer, seller, 9n, conditionHash(CONDITION)) });
     expect((await pay("9", "pact")).status).toBe(200);
   });
 });

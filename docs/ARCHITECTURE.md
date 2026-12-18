@@ -175,7 +175,7 @@ pub struct Config {
 | Value | Definition |
 |---|---|
 | `nonce` | `u64_be(sha256(idempotency_key)[0..8])`; the agent derives `idempotency_key` from its request, so retries reuse the same pact |
-| `pact_id` | `sha256(xdr(buyer) ‖ xdr(seller) ‖ nonce ‖ condition_hash)`; same formula for M0 (off-chain) and M2 (computed in `open`) |
+| `pact_id` | `sha256(xdr(contract) ‖ xdr(buyer) ‖ xdr(seller) ‖ nonce ‖ condition_hash)`; same formula for M0 (off-chain, `contract` = the USDC SAC the payment moves through) and M2 (computed in `open`, `contract` = the `pact` contract itself). The contract address is derived from the network ID, so an id, and every signature over it, is valid on one deployment of one network only (ADR-027, audit finding H-02) |
 | `condition_hash` | Witness `conditionHash()`: sha256 of canonical JSON |
 | `envelope_hash` | sha256 of the canonical verdict-v1 envelope (`verdict-v1 sha256=<hex> uri=<uri>`) |
 | Verdict message | `sha256("pactwright-verdict-v1:" ‖ xdr(VerdictAttestation))`, ed25519 |

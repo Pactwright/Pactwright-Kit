@@ -21,7 +21,7 @@ function terms(expectedSha: string): PactTerms {
   const condition = { kind: "file.sha256", sha256: expectedSha };
   const condHash = conditionHash(condition);
   return {
-    pactId: derivePactId(buyer, seller.publicKey(), 7n, condHash),
+    pactId: derivePactId("CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA", buyer, seller.publicKey(), 7n, condHash),
     mode: "exact-refund",
     buyer,
     seller: seller.publicKey(),

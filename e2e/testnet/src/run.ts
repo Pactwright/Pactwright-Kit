@@ -200,7 +200,7 @@ const READINGS: Record<string, Reading> = {
 
 function terms(mode: "exact-refund" | "escrow", buyer: Keypair, seller: Keypair, nonce: bigint, cap: string): PactTerms {
   return {
-    pactId: computePactId(buyer.publicKey(), seller.publicKey(), nonce, COND_HASH),
+    pactId: computePactId(mode === "escrow" ? PACT_CONTRACT_ID : USDC_SAC_ID, buyer.publicKey(), seller.publicKey(), nonce, COND_HASH),
     mode,
     buyer: buyer.publicKey(),
     seller: seller.publicKey(),

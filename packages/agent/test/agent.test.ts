@@ -33,6 +33,8 @@ const mockNetwork: NetworkConfig = {
   facilitatorUrl: "https://facilitator.pactwright.dev",
 };
 
+const STUB_PACT_CONTRACT = "CDUXJJUNYFILEYHE3LITANJEKCDFERNAABOSG75OWATFVM776BCMFEV6";
+
 describe("Pactwright Agent Runtime", () => {
   const buyerWallet = new WalletKeypair();
   const discovery = new DiscoveryBazaar({
@@ -114,7 +116,7 @@ describe("Pactwright Agent Runtime", () => {
    * A seller that speaks x402: 402 with its terms until it sees a payment, then the content with
    * a delivery receipt and the settlement in PAYMENT-RESPONSE.
    */
-  function seller(opts: { scheme: "exact" | "pact"; amount: string; condition: Record<string, unknown>; payTo?: string; afterPay?: Response }) {
+  function seller(opts: { scheme: "exact" | "pact"; amount: string; condition: Record<string, unknown>; payTo?: string; afterPay?: Response; pactContract?: string }) {
     const seen: Array<Record<string, string>> = [];
     const required = {
       x402Version: 2,
@@ -127,7 +129,11 @@ describe("Pactwright Agent Runtime", () => {
           amount: opts.amount,
           payTo: opts.payTo ?? VALID_ADDRESS_2,
           maxTimeoutSeconds: 60,
-          extra: { areFeesSponsored: true, pactwright: { condition: opts.condition, deliveryKey: "AB".repeat(32) } },
+          extra: {
+            areFeesSponsored: true,
+            ...(opts.scheme === "pact" ? { pactContract: opts.pactContract ?? STUB_PACT_CONTRACT } : {}),
+            pactwright: { condition: opts.condition, deliveryKey: "AB".repeat(32) },
+          },
         },
       ],
     };
@@ -179,6 +185,16 @@ describe("Pactwright Agent Runtime", () => {
     expect(pact.terms.mode).toBe("escrow");
     expect(payments.at(-1)).toMatchObject({ mode: "escrow", amount: "2.50", pactId: pact.terms.pactId });
     expect(payments.at(-1)!.requirement.scheme).toBe("pact");
+  });
+
+  it("M2: the pact id commits to the pact contract, so another deployment gives another id (ADR-027)", async () => {
+    const condition = { kind: "document.translation", lang: "fr" };
+    const m2Listing = (await pw.find({ query: "translate" })).find((l) => l.mode === "escrow")!;
+    const here = await pw.buy(m2Listing, { condition, idempotencyKey: "idem_bind", fetchImpl: seller({ scheme: "pact", amount: "25000000", condition }).fetchImpl });
+    const other = "CACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQLC2U";
+    const there = await pw.buy(m2Listing, { condition, idempotencyKey: "idem_bind", fetchImpl: seller({ scheme: "pact", amount: "25000000", condition, pactContract: other }).fetchImpl });
+    expect(here.terms.nonce).toBe(there.terms.nonce);
+    expect(here.terms.pactId).not.toBe(there.terms.pactId);
   });
 
   it("the same idempotency key gives the same pact id and nonce", async () => {

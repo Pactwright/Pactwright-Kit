@@ -4,6 +4,7 @@ All notable changes to this project are documented here. Versioning follows SemV
 pre-1.0 minor versions may contain breaking changes.
 
 ## [Unreleased]
+- **Breaking (`@pactwright/core`):** `pactId(contract, buyer, seller, nonce, conditionHash)` commits to the contract address: the `pact` contract for escrow, the USDC SAC for exact-refund (`pactBindingContract`). Fixes audit finding H-02 (ADR-027). Agent, seller paywall, verifier and `@pactwright/testing` updated; vectors re-pinned.
 
 ## [0.2.0] - 2026-12-04
 Installable from the GitHub release tarballs (K-22); not on npm (K-17). Thirteen packages: the eleven `@pactwright/*` (now including `ai-tools`, `testing` and the verifier library) and the two vendored ones.
