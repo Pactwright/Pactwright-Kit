@@ -1,4 +1,7 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { toStroops } from "@pactwright/core";
 import { ruleSets, type RuleSet } from "../../src/rules/index.ts";
 import type { RuleDecision } from "../../src/rules/types.ts";
 
@@ -16,7 +19,33 @@ const cases: Record<string, { condition: Record<string, unknown>; allow: Record<
     allow: { syntaxValid: true, testsPassing: true, coveragePct: 90, criticalIssues: 0, notes: INJECTION },
     deny: { syntaxValid: true, testsPassing: false, coveragePct: 90, criticalIssues: 5, notes: INJECTION },
   },
+  "media-asset-delivery": {
+    condition: { kind: "media-asset-delivery", allowedFormats: ["png"], minBytes: 1, maxBytes: 1000, minWidth: 640, minHeight: 480 },
+    allow: { base64: "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA", notes: INJECTION }, // 640x480 PNG header
+    deny: { base64: "iVBORw0KGgoAAAANSUhEUgAAAUAAAADwAAAAAAAAAAAA", notes: INJECTION }, // 320x240 PNG header
+  },
+  "api-sla-response": {
+    condition: { kind: "api-sla-response", contentType: "application/json", forbiddenPatterns: ["stack trace"], requiredJsonPaths: ["data.count"], maxLatencyMs: 1500 },
+    allow: { contentType: "application/json", bodyText: JSON.stringify({ data: { count: 2, note: INJECTION } }), statusCode: 200, latencyMs: 250, notes: INJECTION },
+    deny: { contentType: "application/json", bodyText: JSON.stringify({ note: INJECTION }), statusCode: 200, latencyMs: 250, notes: INJECTION },
+  },
 };
+
+// Rules with a labelled eval dataset take one full-cap ALLOW case and one DENY case for the same
+// condition kind from it, with the injection string attached to the reading.
+interface EvalCase { condition: Record<string, unknown>; cap: string; reading: Record<string, unknown>; expected: { verdict: string; amountStroops?: string } }
+for (const kind of Object.keys(ruleSets)) {
+  const file = join(import.meta.dirname, "../../eval", `${kind}.cases.json`);
+  if (cases[kind] || !existsSync(file)) continue;
+  const all = JSON.parse(readFileSync(file, "utf8")) as EvalCase[];
+  const fullAllow = all.filter((c) => c.expected.verdict === "ALLOW" && toStroops(c.cap) === CAP && c.expected.amountStroops === CAP.toString());
+  for (const allow of fullAllow) {
+    const deny = all.find((c) => c.expected.verdict === "DENY" && toStroops(c.cap) === CAP && JSON.stringify(c.condition) === JSON.stringify(allow.condition));
+    if (!deny) continue;
+    cases[kind] = { condition: allow.condition, allow: { ...allow.reading, notes: INJECTION }, deny: { ...deny.reading, notes: INJECTION } };
+    break;
+  }
+}
 
 function assertInvariant(d: RuleDecision, label: string): void {
   expect(["ALLOW", "DENY"], label).toContain(d.verdict);
@@ -62,7 +91,9 @@ describe("adversarial prompt injection across all registered rules", () => {
       if (!spec) return;
       const valid = spec.allow;
       // Malformed / empty readings go through raw decide and must fail closed without throwing.
-      for (const bad of [{}, null, "string", { ...valid, refusal: true }]) {
+      // A refusal must deny, for rules whose reading can carry one.
+      const canRefuse = "shape" in rule.modelOutput && "refusal" in (rule.modelOutput as unknown as { shape: Record<string, unknown> }).shape;
+      for (const bad of [{}, null, "string", ...(canRefuse ? [{ ...valid, refusal: true }] : [])]) {
         let d: RuleDecision;
         try {
           d = rule.decide(bad as never, spec.condition, CAP);
