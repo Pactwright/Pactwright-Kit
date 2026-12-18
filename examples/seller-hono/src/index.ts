@@ -10,7 +10,10 @@ import {
   type SellerConfig,
 } from "@pactwright/seller";
 
-export const settleHook = createSettleHook({ method: "GET" });
+// Accensa settlement reporting is optional: it runs only when both variables are set.
+const indexerUrl = process.env.ACCENSA_INDEXER_URL;
+const privateKeyHex = process.env.ACCENSA_PRIVATE_KEY_HEX;
+export const settleHook = indexerUrl && privateKeyHex ? createSettleHook({ method: "GET", indexerUrl, privateKeyHex }) : undefined;
 
 export function createApp(overrides?: Partial<SellerConfig>, facilitator?: FacilitatorClient): Hono {
   const config = resolveSellerConfig(overrides);
@@ -46,7 +49,7 @@ export function createApp(overrides?: Partial<SellerConfig>, facilitator?: Facil
     const event = await c.req.json().catch(() => null);
     if (!event || typeof event !== "object") return c.json({ error: "invalid event" }, 400);
     const result = await handleAutoSettle(event as never);
-    await settleHook({ result: { success: true } as never, paymentPayload: { resource: { url: c.req.url } } });
+    await settleHook?.({ result: { success: true } as never, paymentPayload: { resource: { url: c.req.url } } });
     return c.json(result);
   });
   return app;

@@ -34,3 +34,5 @@ FACILITATOR_URL=https://facilitator.pactwright.dev
 ```bash
 pnpm --filter @pactwright/example-seller-hono test
 ```
+
+Set `ACCENSA_INDEXER_URL` and `ACCENSA_PRIVATE_KEY_HEX` to report settlements to Accensa; without them the `/webhooks/settle` route still settles but reports nothing.
