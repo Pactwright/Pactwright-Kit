@@ -37,7 +37,7 @@ const payment = encodePaymentSignatureHeader({
   accepted: { scheme: "exact", network: "stellar:testnet", asset: USDC, amount: "2500000", payTo: seller, maxTimeoutSeconds: 60, extra: {} },
   payload: { transaction: "AAAA" },
 } as PaymentPayload);
-function ctx(headers: Record<string, string> = {}, url = "/api/data"): KoaContextLike {
+function ctx(headers: Record<string, string> = {}, url = "/api/data"): KoaContextLike & { headers: Record<string, string> } {
   return {
     request: { url, headers },
     status: 404,
