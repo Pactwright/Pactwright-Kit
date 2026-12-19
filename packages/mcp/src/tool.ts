@@ -1,6 +1,6 @@
 import type { z } from "zod";
-import type { Pactwright } from "@pactwright/agent";
-import type { PactTerms } from "@pactwright/core";
+import type { Pactwright } from "@pactwright-kit/agent";
+import type { PactTerms } from "@pactwright-kit/core";
 
 /** What this server learned when it bought a pact: enough to read and dispute it later by id. */
 export interface KnownPact {
@@ -13,6 +13,10 @@ export interface ToolContext {
   agent?: Pactwright;
   /** Pacts bought through this server, by lower-case id. Lives as long as the server process. */
   pacts?: Map<string, KnownPact>;
+  /** Custom fetch implementation for read-only HTTP inspection tools and tests. */
+  fetchImpl?: typeof fetch;
+  /** Opt-in override permitting localhost/private-IP targets in `pactwright_preview_offer`. */
+  allowPrivateHosts?: boolean;
 }
 
 /**
