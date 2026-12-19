@@ -57,7 +57,9 @@ Environment:
   try {
     body = JSON.parse(await read(evidenceFile)) as typeof body;
   } catch (err) {
-    throw new Error(`could not read evidence file ${evidenceFile}: ${err instanceof Error ? err.message : String(err)}`);
+    throw new Error(`could not read evidence file ${evidenceFile}: ${err instanceof Error ? err.message : String(err)}`, {
+      cause: err,
+    });
   }
   if (!body || typeof body !== "object" || !body.terms || typeof body.terms !== "object") {
     throw new Error(`evidence file ${evidenceFile} has no "terms" object`);

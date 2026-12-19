@@ -71,6 +71,7 @@ Environment:
       if (errors >= maxErrors) {
         throw new Error(
           `could not read pact ${pactId} from ${url} (${errors} consecutive failures): ${err instanceof Error ? err.message : String(err)}`,
+          { cause: err },
         );
       }
     }
