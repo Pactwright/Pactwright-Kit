@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { conditionHash, type PactwrightExtra } from "@pactwright/core";
-import type { RankedListing, Wallet } from "@pactwright/adapters";
+import { conditionHash, type PactwrightExtra } from "@pactwright-kit/core";
+import type { RankedListing, Wallet } from "@pactwright-kit/adapters";
 import type { PactwrightConfig } from "../src/client.ts";
 import { BudgetGuard } from "../src/budget-guard.ts";
 import { buyDryRun } from "../src/dry-run.ts";

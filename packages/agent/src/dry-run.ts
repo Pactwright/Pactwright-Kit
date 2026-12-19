@@ -12,8 +12,8 @@ import {
   nonceFromIdempotencyKey,
   toStroops,
   type Mode,
-} from "@pactwright/core";
-import type { RankedListing } from "@pactwright/adapters";
+} from "@pactwright-kit/core";
+import type { RankedListing } from "@pactwright-kit/adapters";
 import { x402Client, x402HTTPClient } from "@x402/core/client";
 import type { PactwrightConfig } from "./client.ts";
 import { NONCE_HEADER } from "./buy.ts";

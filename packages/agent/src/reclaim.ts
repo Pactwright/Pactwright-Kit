@@ -15,7 +15,7 @@ import {
   submitPactCall,
   type PactSubmitOptions,
   type PactSubmitResult,
-} from "@pactwright/contracts-client/submit";
+} from "@pactwright-kit/contracts-client/submit";
 import type { PactwrightConfig } from "./client.ts";
 import {
   rpcPactReader,

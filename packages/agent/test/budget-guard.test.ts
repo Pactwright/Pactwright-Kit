@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Mode } from "@pactwright/core";
+import type { Mode } from "@pactwright-kit/core";
 import { BudgetExceededError, BudgetGuard } from "../src/budget-guard.ts";
 
 const SELLER_A = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";

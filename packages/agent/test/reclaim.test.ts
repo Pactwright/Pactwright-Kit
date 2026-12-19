@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { PactSubmitOptions, PactSubmitResult } from "@pactwright/contracts-client/submit";
+import type { PactSubmitOptions, PactSubmitResult } from "@pactwright-kit/contracts-client/submit";
 import type { PactwrightConfig } from "../src/client.ts";
 import type { PactChainReader, RawPact } from "../src/pact-read.ts";
 import { checkReleaseEligibility, reclaimExpiredPact } from "../src/reclaim.ts";

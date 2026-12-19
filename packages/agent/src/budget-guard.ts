@@ -3,10 +3,10 @@
  * rolling-window, seller allow/blocklist, and mode caps before signing any x402
  * payment (Issue #276).
  *
- * All monetary arithmetic uses exact `BigInt` stroops via `@pactwright/core`'s
+ * All monetary arithmetic uses exact `BigInt` stroops via `@pactwright-kit/core`'s
  * `toStroops` / `fromStroops` (ARCHITECTURE §7). Invalid inputs fail closed.
  */
-import { fromStroops, ModeSchema, toStroops, type Mode } from "@pactwright/core";
+import { fromStroops, ModeSchema, toStroops, type Mode } from "@pactwright-kit/core";
 
 export const DEFAULT_WINDOW_MS = 3_600_000; // 1 hour
 
