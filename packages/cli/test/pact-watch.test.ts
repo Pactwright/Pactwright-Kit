@@ -30,7 +30,7 @@ describe("pactwright pact-watch (kit#265)", () => {
     await r.promise;
     expect(r.out).toEqual(["p1: Funded (+0ms)", "p1: Allowed (+4000ms)", "p1: Settled (+6000ms)"]);
     expect(r.sleepImpl).toHaveBeenCalledWith(2000);
-    expect(f.mock.calls[0]![0]).toBe("https://studio.example/api/pacts/p1");
+    expect((f.mock.calls[0] as unknown[])[0]).toBe("https://studio.example/api/pacts/p1");
   });
 
   it("prints NDJSON with --json and stops on Released", async () => {
