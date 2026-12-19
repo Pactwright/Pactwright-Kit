@@ -2,15 +2,15 @@ import { describe, expect, it, vi } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
-import { createPactwright, type PactChainReader, type RawPact } from "@pactwright/agent";
+import { createPactwright, type PactChainReader, type RawPact } from "@pactwright-kit/agent";
 import {
   DiscoveryBazaar,
   GateManual,
   ReputationIdentity,
   VerifierWitness,
   WalletKeypair,
-} from "@pactwright/adapters";
-import { Keypair } from "@pactwright/core";
+} from "@pactwright-kit/adapters";
+import { Keypair } from "@pactwright-kit/core";
 import { createServer } from "../src/index.ts";
 import {
   PACT_RESOURCE_TEMPLATE,

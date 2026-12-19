@@ -2,7 +2,7 @@
  * Typed lifecycle event hooks for agent purchases and safe error-isolated dispatching.
  * Observer failures are caught and forwarded to `onHookError` so callbacks never abort settlement.
  */
-import type { PactState } from "@pactwright/core";
+import type { PactState } from "@pactwright-kit/core";
 
 export type AgentHookName = "onOffer" | "onFunded" | "onDelivered" | "onVerdict" | "onSettled";
 

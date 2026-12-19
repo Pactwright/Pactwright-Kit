@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { Keypair } from "@stellar/stellar-base";
-import { toStroops, usageMessage } from "@pactwright/core";
+import { toStroops, usageMessage } from "@pactwright-kit/core";
 import { startMeterLoop, type SignedUsageVoucher } from "../src/meter-loop.ts";
 
 describe("startMeterLoop edge cases (issue #280)", () => {
