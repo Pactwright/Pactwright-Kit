@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import type { Pactwright } from "@pactwright/agent";
-import { createServer } from "@pactwright/mcp";
+import type { Pactwright } from "@pactwright-kit/agent";
+import { createServer } from "@pactwright-kit/mcp";
 import { runMcpClientFlow, safeDisputePact, safeGetPact, parseToolResponse } from "../src/index.ts";
 
 function createMockAgent(overrides: Partial<Pactwright> = {}): Pactwright {

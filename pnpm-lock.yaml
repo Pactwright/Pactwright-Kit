@@ -72,13 +72,13 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(@cfworker/json-schema@4.1.7)(zod@4.6.7)
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/mcp':
+      '@pactwright-kit/mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
 

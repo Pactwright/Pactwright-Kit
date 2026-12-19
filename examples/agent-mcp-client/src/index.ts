@@ -4,8 +4,8 @@
  */
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import type { Pactwright } from "@pactwright/agent";
-import { createServer } from "@pactwright/mcp";
+import type { Pactwright } from "@pactwright-kit/agent";
+import { createServer } from "@pactwright-kit/mcp";
 
 export interface McpSellerSummary {
   resourceUrl: string;
@@ -285,6 +285,6 @@ const isMain =
   process.argv[1] && (process.argv[1].endsWith("index.ts") || process.argv[1].endsWith("index.js"));
 if (process.env.NODE_ENV !== "test" && isMain) {
   console.log(
-    "Run the offline MCP client example test suite with:\n  pnpm --filter @pactwright/example-agent-mcp-client test",
+    "Run the offline MCP client example test suite with:\n  pnpm --filter @pactwright-kit/example-agent-mcp-client test",
   );
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/example-agent-mcp-client",
+  "name": "@pactwright-kit/example-agent-mcp-client",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@pactwright/agent": "workspace:*",
-    "@pactwright/core": "workspace:*",
-    "@pactwright/mcp": "workspace:*"
+    "@pactwright-kit/agent": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/mcp": "workspace:*"
   }
 }
