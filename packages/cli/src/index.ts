@@ -7,8 +7,10 @@ import { pact } from "./commands/pact.ts";
 import { envelope } from "./commands/envelope.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
+import { budgetCheck } from "./commands/budget-check.ts";
 import { demo } from "./commands/demo.ts";
 import { canary } from "./commands/canary.ts";
+import { deadlines } from "./commands/deadlines.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
@@ -21,6 +23,16 @@ export {
 } from "./commands/envelope.ts";
 export { agentCreate, type AgentCreateCommandOptions } from "./commands/agent-create.ts";
 export { agentTopup, type AgentTopupCommandOptions } from "./commands/agent-topup.ts";
+export {
+  budgetCheck,
+  summarizeBalances,
+  type BudgetCheckOptions,
+  type BudgetCheckResult,
+  type BudgetCheckHorizonClient,
+  type HorizonAccount,
+  type HorizonBalance,
+  type BudgetNetwork,
+} from "./commands/budget-check.ts";
 export {
   canary,
   runCanary,
@@ -40,20 +52,39 @@ export {
   type DemoOffer,
 } from "./commands/demo.ts";
 
+export {
+  deadlines,
+  computeDeadlines,
+  parseWindow,
+  secondsToLedgers,
+  SECONDS_PER_LEDGER,
+  type DeadlinesCommandOptions,
+  type DeadlinesInput,
+  type DeadlinesResult,
+} from "./commands/deadlines.ts";
+
 export const VERSION = "0.2.0";
 
-const commands: Record<string, (args: string[]) => Promise<void>> = {
+export interface CliIo {
+  log?: (msg: string) => void;
+  error?: (msg: string) => void;
+  warn?: (msg: string) => void;
+}
+
+const commands: Record<string, (args: string[], options?: CliIo) => Promise<void>> = {
   verify,
   envelope,
   pact,
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
+  "budget-check": budgetCheck,
   demo,
   canary,
+  deadlines,
 };
 
-export function showHelp(): void {
-  console.log(`Usage: pactwright <command> [options]
+export function showHelp(log: (msg: string) => void = console.log): void {
+  log(`Usage: pactwright <command> [options]
 
 Commands:
   verify        Verify a signed verdict offline
@@ -61,17 +92,19 @@ Commands:
   pact          Display terms, receipt, or certificate for a pact
   agent-create  Create and fund an agent keypair with testnet USDC
   agent-topup   Top up an existing agent keypair from a sponsor account
+  budget-check  Show an agent account's XLM fee reserve and USDC balance
   demo          Buy once from a pact-protected seller on testnet and check the receipt
   canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
+  deadlines     Convert durations to Stellar ledger deadlines
 
 Options:
-  --json         Print a single JSON object to stdout (pact, verify)
+  --json         Print a single JSON object to stdout (pact, verify, deadlines)
   --help, -h     Show help
   --version, -v  Show version number`);
 }
 
-export function showVersion(): void {
-  console.log(VERSION);
+export function showVersion(log: (msg: string) => void = console.log): void {
+  log(VERSION);
 }
 
 function isDirectExecution(): boolean {
@@ -90,35 +123,43 @@ function isDirectExecution(): boolean {
   }
 }
 
-if (isDirectExecution()) {
-  const args = process.argv.slice(2);
+/** Runs one CLI invocation and returns its exit code. Direct execution exits with this code. */
+export async function runCli(args: string[], io: CliIo = {}): Promise<number> {
+  const log = io.log ?? console.log;
+  const errorLog = io.error ?? console.error;
   const [name, ...cmdArgs] = args;
 
-  if (!name || name === "--help" || name === "-h" || name === "help") {
-    showHelp();
-    process.exit(0);
+  if (name === undefined || name === "--help" || name === "-h" || name === "help") {
+    showHelp(log);
+    return 0;
   }
 
   if (name === "--version" || name === "-v" || name === "version") {
-    showVersion();
-    process.exit(0);
+    showVersion(log);
+    return 0;
   }
 
   const command = commands[name];
   if (!command) {
-    console.error(`usage: pactwright <${Object.keys(commands).join("|")}> [...args]`);
-    process.exit(2);
+    errorLog(`usage: pactwright <${Object.keys(commands).join("|")}> [...args]`);
+    return 2;
   }
 
   try {
-    await command(cmdArgs);
+    await command(cmdArgs, io);
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     if (cmdArgs.includes("--json")) {
-      console.log(JSON.stringify({ error: msg }));
+      log(JSON.stringify({ error: msg }));
     } else {
-      console.error(msg);
+      errorLog(msg);
     }
-    process.exit(1);
+    return 1;
   }
+  return typeof process.exitCode === "number" ? process.exitCode : 0;
+}
+
+if (isDirectExecution()) {
+  const code = await runCli(process.argv.slice(2));
+  process.exit(code);
 }
