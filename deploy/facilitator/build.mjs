@@ -11,7 +11,7 @@ import { build } from "esbuild";
 
 const REPO = "https://github.com/accensa/x402-facilitator-stellar.git";
 // main after the `pact` scheme (#651) and #652.
-const REF = process.env.FACILITATOR_REF ?? "2aafe8d5db5e480844d935233121ec14cd8b3c48";
+const REF = process.env.FACILITATOR_REF ?? "0cac1ef38a30c7c81258ffd44300fd754213fcac";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const upstream = join(root, "upstream");
