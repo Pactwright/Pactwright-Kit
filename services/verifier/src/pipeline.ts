@@ -6,16 +6,18 @@
  * silence policy rather than guessing.
  */
 import { createHash } from "node:crypto";
+import type { z } from "zod";
 import { deliveryMessage, toStroops, type PactTerms } from "@pactwright-kit/core";
 import { Keypair, StrKey } from "@stellar/stellar-base";
 import type { EvidenceItem, VerdictEnvelope } from "./types.ts";
 import { getRuleSet } from "./rules/index.ts";
 import { getModelFreeRuleSet } from "./rules/model-free.ts";
 import { llmAdapter } from "./models/llm.ts";
-import type { ModelAdapter } from "./models/types.ts";
+import type { ModelAdapter, ModelReading } from "./models/types.ts";
 import { signVerdict } from "./sign.ts";
 import type { RuleDecision } from "./rules/types.ts";
 import { challengeNonDelivery } from "./non-delivery.ts";
+import { awaitWithDeadline, createDeadlineGuard, type DeadlineGuard } from "./deadline-guard.ts";
 
 export interface PipelineInput {
   terms: PactTerms;
@@ -45,6 +47,8 @@ export interface PipelineOptions {
   fetchImpl?: typeof fetch;
   evidenceLoader?: (item: EvidenceItem) => Promise<Uint8Array>;
   ledgerSeq?: number;
+  /** The pact's `verdict_deadline` read from the chain; wins over the one in the request's terms. */
+  verdictDeadline?: number;
   settledLedger?: number;
   /** Public base URL serving `/v1/envelopes/<sha256>`, used in envelope references. */
   envelopeBaseUrl?: string;
@@ -68,6 +72,18 @@ export async function runPipeline(
   options?: PipelineOptions,
 ): Promise<PipelineResult | "no-verdict" | "no-delivery-receipt"> {
   const { terms, evidence, milestone } = input;
+  // Fail closed before any chain/network work, signing or LLM call when the pact can no longer
+  // record a verdict on-chain. A deadline requires the current ledger to check it. Only the delivery
+  // verdict is recorded on-chain; disputes are judged after the deadline, inside the refund window.
+  let deadlineGuard: DeadlineGuard | undefined;
+  const verdictDeadline = options?.verdictDeadline ?? terms.verdictDeadline;
+  if (milestone === "delivery" && verdictDeadline !== undefined) {
+    if (options?.ledgerSeq === undefined) {
+      throw new TypeError("ledgerSeq is required to check verdictDeadline");
+    }
+    deadlineGuard = createDeadlineGuard(verdictDeadline, options.ledgerSeq);
+    deadlineGuard.assertActive();
+  }
   console.info(JSON.stringify({ level: "info", msg: "verdict pipeline start", requestId: input.requestId ?? null, pactId: terms.pactId }));
   let deliveryReceipt = input.deliveryReceipt;
 
@@ -401,9 +417,15 @@ export async function runPipeline(
     };
   }
 
-  // 4. Model reads evidence into structured output
+  // 4. Model reads evidence into structured output, bounded by the pact's remaining deadline headroom.
   const instructions = `${ruleSet.instructions ? `${ruleSet.instructions}\n\n` : ""}Evaluate delivered evidence for condition ${JSON.stringify(terms.condition)}`;
-  const reading = await model.read(ruleSet.modelOutput, instructions, evidencePayloads);
+  const reading = await readModelWithDeadline(
+    model,
+    ruleSet.modelOutput,
+    instructions,
+    evidencePayloads,
+    deadlineGuard,
+  );
 
   if (reading === "refusal") {
     // A model refusal yields no verdict (silence policy applies)
@@ -430,6 +452,28 @@ export async function runPipeline(
     attestation: signRes.attestation,
     amount: decision.amount,
   };
+}
+
+/** Runs one model read with its AbortSignal timeout capped to the remaining verdict headroom. */
+async function readModelWithDeadline<S extends z.ZodType>(
+  model: ModelAdapter,
+  schema: S,
+  instructions: string,
+  evidence: { mimeType: string; data: Uint8Array }[],
+  guard?: DeadlineGuard,
+): Promise<ModelReading<z.infer<S>> | "refusal"> {
+  if (!guard) return await model.read(schema, instructions, evidence);
+  guard.assertActive();
+  const deadline = guard.createSignal();
+  try {
+    const pending = model.read(schema, instructions, evidence, {
+      signal: deadline.signal,
+      timeoutMs: deadline.timeoutMs,
+    });
+    return await awaitWithDeadline(pending, deadline.signal);
+  } finally {
+    deadline.dispose();
+  }
 }
 
 /** Returns why a parsed delivery receipt is unacceptable, or null when it is valid. */

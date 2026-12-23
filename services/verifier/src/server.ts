@@ -12,6 +12,7 @@ import { DecimalAmount, NotImplementedError, PactTermsSchema, type PactTerms } f
 import { EvidenceItemSchema, parseAnchorReference, type Keypair } from "@pactwright-kit/witness-core";
 import { checkTermsAgainstChain, rpcChainReader, type ChainReader } from "./chain-terms.ts";
 import type { VerifierConfig } from "./config.ts";
+import { DeadlineExpiredError } from "./deadline-guard.ts";
 import { createEvidenceLoader } from "./evidence.ts";
 import { VerdictMetrics } from "./metrics.ts";
 import { ProviderNeutralLLMAdapter } from "./models/llm.ts";
@@ -157,6 +158,17 @@ async function verdict(
         ...(request.minAmount ? { minAmount: request.minAmount } : {}),
       });
     } catch (e) {
+      if (e instanceof DeadlineExpiredError) {
+        return {
+          status: 410,
+          body: {
+            error: "verdict_deadline_passed",
+            verdictDeadline: e.verdictDeadline,
+            currentLedger: e.currentLedger,
+            remainingSeconds: e.remainingSeconds,
+          },
+        };
+      }
       if (e instanceof NotImplementedError) return { status: 501, body: { error: "not_implemented", roadmapTask: e.task } };
       throw e;
     }
@@ -241,9 +253,20 @@ export async function buildVerifierApp(config: VerifierConfig): Promise<Hono<Ver
         // NON_DELIVERY_TIMEOUT_SEC is seconds; the client's abort deadline is milliseconds.
         nonDeliveryTimeoutMs: config.nonDeliveryTimeoutSec * 1000,
         ledgerSeq: await currentLedger(config.rpcUrl),
+        ...(await verdictDeadlineFor(chain, input)),
         envelopeBaseUrl: config.publicUrl,
       }),
   });
+}
+
+/** The deadline the contract will enforce on this delivery verdict; only escrow pacts have one on-chain. */
+export async function verdictDeadlineFor(
+  chain: Pick<ChainReader, "getPact">,
+  input: Pick<PipelineInput, "terms" | "milestone">,
+): Promise<{ verdictDeadline?: number }> {
+  if (input.terms.mode !== "escrow" || input.milestone !== "delivery") return {};
+  const verdictDeadline = (await chain.getPact(input.terms.pactId))?.verdictDeadline;
+  return verdictDeadline === undefined ? {} : { verdictDeadline };
 }
 
 /** The seller's challenge endpoint, if it publishes one. A failed read is no endpoint, so no DENY. */

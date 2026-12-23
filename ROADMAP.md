@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-23 |
-| Progress | **140 / 147 tasks (95%)** |
+| Progress | **147 / 154 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,8 +18,8 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 57 | 54 | 95% |
-| Phase 4 — Verifier | 62 | 61 | 98% |
+| Phase 3 — Kit | 61 | 58 | 95% |
+| Phase 4 — Verifier | 65 | 64 | 98% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -97,6 +97,10 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-36** `agent`: bounded retry with exponential backoff, jitter, `Retry-After`, `AbortSignal`/deadline and non-retryable 4xx guard (#351, 2026-12-18)
 - [x] **K-37** `pactwright budget-check` command reading XLM and USDC balances via injectable Horizon client with `--warn-usdc` (#351, 2026-12-18)
 - [x] **K-38** End-to-end CLI entrypoint argument parsing and fail-closed error test suite (#351, 2026-12-18)
+- [x] **K-92** `pactwright doctor` CLI command checking network config, Soroban RPC `getHealth`, Verifier `/health`, and optional account USDC trustline readiness with `--json` output and fail-closed tests (#253, 2026-12-18)
+- [x] **K-93** Seller incoming verifier verdict webhook HMAC-SHA256 signature and 300s replay-window verification middleware with constant-time comparison (#252, 2026-12-18)
+- [x] **K-94** Seller `deliveryKey` Stellar `ManageData` (`pactwright.delivery_key`) publisher helper and offline XDR tests (#250, 2026-12-18)
+- [x] **K-95** `examples/seller-multi-mode` Express reference server showcasing M0 (seller-cooperative, receipt-only below `verify.minAmount`), M2 (escrowed), and Metered (escrowed) routes in one app (#249, 2026-12-18)
 
 ## Phase 4 — Verifier
 
@@ -164,6 +168,9 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-55** Partial-delivery amount precision matrix across all registered rules with 1-stroop, fractional and large caps (issue #226, 2026-12-18)
 - [x] **V-56** `security-audit-report` rule unit tests for required sections, commit binding, critical issues and fail-closed inputs (issue #219, 2026-12-18)
 - [x] **V-60** SQLite-backed `SqliteVerdictStore` (`store-sqlite.ts`) on built-in `node:sqlite` with unique `(pact_id, milestone)`, envelope lookup by `sha256`, fail-closed inputs and temp-file durability tests (issue #308, 2026-12-19)
+- [x] **V-72** Structured NDJSON verifier logger (`services/verifier/src/logging/logger.ts`) with recursive secret scrubbing, circular-safe handling and fail-closed tests (issue #306, 2026-12-20)
+- [x] **V-73** Local Ollama / OpenAI-compatible provider adapter (`services/verifier/src/models/providers/local.ts`) that refuses production and non-loopback URLs unless `allowRemote` is set, with fail-closed JSON parsing and tests (issue #299, 2026-12-20)
+- [x] **V-74** Deadline-aware LLM budget guard (`deadline-guard.ts`) computing `(verdictDeadline - currentLedger) * 5` seconds, rejecting expired pacts before any model call and capping the adapter `AbortSignal` timeout to the remaining headroom (issue #307, 2026-12-19)
 
 ## Phase 7 — v1
 
@@ -205,6 +212,10 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-19 | `feat/verifier-deadline-guard` | V-74 (new, `[x]`) | Added `services/verifier/src/deadline-guard.ts` with validated ledger headroom arithmetic, fail-closed expired-deadline rejection before any model call, and deadline-bounded `AbortSignal` timeout capping wired through the pipeline and model adapters; added `deadline-guard.test.ts` covering expired boundaries, invalid inputs, abort/dispose behavior, adapter signals, server 410 mapping and on-chain deadline matching, and regenerated the OpenAPI contract |
+| 2026-12-20 | `feat/verifier-local-provider` (issue #299) | V-73 (new, `[x]`) | Added `services/verifier/src/models/providers/local.ts`, a `ModelAdapter` for a local Ollama or OpenAI-compatible server on `127.0.0.1:11434`. It is disabled when `NODE_ENV` is `production`, refuses non-loopback, credentialed and non-http(s) URLs unless `allowRemote` is set, sends no sampling parameters, and fails closed on non-JSON or schema-invalid output (no verdict). `services/verifier/test/models/local.test.ts` covers these failure modes |
+| 2026-12-20 | `feat/verifier-structured-logger` (issue #306) | V-72 (new, `[x]`) | Added `services/verifier/src/logging/logger.ts`, a dependency-free NDJSON logger emitting `{ ts, level, msg, requestId, pactId, ... }` that redacts `authorization`, `apiKey`, `secret` and `password` at any depth and handles circular objects, plus `services/verifier/test/logging/logger.test.ts` with fail-closed tests (invalid level, BigInt, throwing getter, Proxy, null input) |
+| 2026-12-18 | `feat/assigned-issues-249-253` (#249, #250, #252, #253) | K-92..K-95 (new, `[x]`); K-12, K-15, V-14 | Added `pactwright doctor` CLI diagnostic command (`packages/cli/src/commands/doctor.ts`) with `--json` output and distinct HTTP 503 vs DNS reporting (#253); added constant-time HMAC-SHA256 + 300s replay-window verdict webhook verification middleware (`packages/seller/src/hooks/verify-webhook.ts`, #252); added Stellar `ManageData` (`pactwright.delivery_key`) publisher helper (`packages/seller/src/publish-delivery-key.ts`, #250); added `examples/seller-multi-mode` demonstrating M0, M2, and Metered routes side by side (#249). |
 | 2026-12-23 | `docs/discord-link` | — (docs) | Replaced the old Discord invite with `https://discord.com/invite/CpgrrhPeC` everywhere it appears. Progress unchanged. |
 | 2026-12-23 | `fix/roadmap-sync` | K-17 → `[~]`; K-23..K-31 (second use) → K-60..K-68 | Nine IDs were used twice. The tasks of 2026-12-03 (and the CLI README, K-31) keep theirs, because the master, the code and the changelog refer to them. The seller adapters and helpers of 2026-12-16 move: Koa K-60, Next.js example K-61, Node `http` K-62, Cloudflare Workers K-63, `withPactwright` K-64, receipt store K-65, challenge webhook K-66, Hono example K-67, AWS Lambda K-68; their log rows are corrected. K-17 is reopened: no package is on npm. Progress 140/147. |
 | 2026-12-23 | `chore/repo-audit-fixes` | K-16, K-19, K-27 (status unchanged) | The nightly e2e config aliased the old `@pactwright/` scope, so no workspace package resolved on a clean checkout; it now aliases `@pactwright-kit/`. `pnpm build` builds `vendor/*` first, so it works without `typecheck` before it (the evidence canary builds that way). The e2e job summary reports only a file its own run wrote, not a committed older one. Docs: MCP and ai-tools lists include `preview_offer`; `docs/` links to `ROADMAP.md` and `AGENTS.md` resolve. Progress unchanged. |
