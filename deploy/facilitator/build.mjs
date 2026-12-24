@@ -10,8 +10,8 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const REPO = "https://github.com/accensa/x402-facilitator-stellar.git";
-// main after the `pact` scheme (#651) and #652.
-const REF = process.env.FACILITATOR_REF ?? "2aafe8d5db5e480844d935233121ec14cd8b3c48";
+// main on 2026-12-24. Must include #852 (`GET /pactwright/exact-pacts`), which Studio's sync reads.
+const REF = process.env.FACILITATOR_REF ?? "199569671121751a97d5289063e50c5a4d13918e";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const upstream = join(root, "upstream");

@@ -80,13 +80,21 @@ try {
   assert(text.includes('"exact"') && text.includes('"pact"'), `supported does not list exact and pact: ${text}`);
   assert(text.includes("CDUXJJUNYFILEYHE3LITANJEKCDFERNAABOSG75OWATFVM776BCMFEV6") || text.includes("pactContract"), `supported has no pactContract: ${text}`);
 
+  // Studio indexes exact-refund pacts from this route on every sync; a pin without it turns that job red.
+  const pacts = await fetch(`${base}/pactwright/exact-pacts?after=0&limit=1`);
+  const pactsBody = await pacts.json();
+  assert(
+    pacts.status === 200 && Array.isArray(pactsBody.items) && pactsBody.next === null,
+    `GET /pactwright/exact-pacts failed: ${pacts.status} ${JSON.stringify(pactsBody)}`,
+  );
+
   const verify = await fetch(`${base}/verify`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: "{}",
   });
   assert(verify.status === 401, `POST /verify without API key returned ${verify.status}, expected 401`);
-  console.log(`facilitator bundle served /healthz, /supported (${kinds.size} schemes) and refused /verify without a key`);
+  console.log(`facilitator bundle served /healthz, /supported (${kinds.size} schemes), /pactwright/exact-pacts and refused /verify without a key`);
 } finally {
   server.close();
 }

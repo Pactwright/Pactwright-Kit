@@ -29,4 +29,6 @@ Without `DATABASE_URL` or `REDIS_URL`, rate limits, idempotency and the settleme
 function instance. That is enough for testnet; set them for anything that needs durable state.
 
 Check it with `GET /healthz` (`{"ok":true}`) and `GET /supported` (`exact` and `pact` on
-`stellar:testnet`, with `pactContract` set).
+`stellar:testnet`, with `pactContract` set). Studio also reads `GET /pactwright/exact-pacts` after every
+sync; without `DATABASE_URL` that record is per instance too, so a pact settled on an instance that has
+since been recycled is not listed.
