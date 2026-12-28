@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-24 |
+| Last updated | 2026-12-28 |
 | Progress | **147 / 154 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
@@ -212,6 +212,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-28 | `fix/e2e-non-delivery-answer` | K-16, V-15 (status unchanged) | The nightly testnet e2e last passed on 2026-11-08. Its "M0 non-delivery" step expected a DENY from a seller that never answers, which V-15 (ADR-020) stopped the verifier from giving. The seller now runs the Kit's `challengeHandler` and answers `delivered: false`, and the test also requires that a silent seller gets no verdict. Progress unchanged. |
 | 2026-12-24 | `fix/facilitator-pin` | L-08, K-30 (status unchanged) | The facilitator pin moves from `2aafe8d` to `1995696`. The old pin predates Accensa #852, so the hosted facilitator has no `GET /pactwright/exact-pacts` and Studio's `exact-pacts` sync has failed since 2026-12-03. `check-bundle.mjs` now requires that route. Live after the next deploy of `deploy/facilitator`. Progress unchanged. |
 | 2026-12-19 | `feat/verifier-deadline-guard` | V-74 (new, `[x]`) | Added `services/verifier/src/deadline-guard.ts` with validated ledger headroom arithmetic, fail-closed expired-deadline rejection before any model call, and deadline-bounded `AbortSignal` timeout capping wired through the pipeline and model adapters; added `deadline-guard.test.ts` covering expired boundaries, invalid inputs, abort/dispose behavior, adapter signals, server 410 mapping and on-chain deadline matching, and regenerated the OpenAPI contract |
 | 2026-12-20 | `feat/verifier-local-provider` (issue #299) | V-73 (new, `[x]`) | Added `services/verifier/src/models/providers/local.ts`, a `ModelAdapter` for a local Ollama or OpenAI-compatible server on `127.0.0.1:11434`. It is disabled when `NODE_ENV` is `production`, refuses non-loopback, credentialed and non-http(s) URLs unless `allowRemote` is set, sends no sampling parameters, and fails closed on non-JSON or schema-invalid output (no verdict). `services/verifier/test/models/local.test.ts` covers these failure modes |
