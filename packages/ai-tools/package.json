@@ -44,7 +44,7 @@
     "@pactwright-kit/seller": "workspace:*",
     "@pactwright-kit/testing": "workspace:*",
     "ai": "7.1.7",
-    "hono": "^4.13.23"
+    "hono": "^5.0.3"
   },
   "peerDependencies": {
     "@langchain/core": ">=0.3",

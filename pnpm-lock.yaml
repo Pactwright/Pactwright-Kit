@@ -150,8 +150,8 @@ importers:
         specifier: 2.31.0
         version: 2.31.0
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.3
+        version: 5.0.3
 
   examples/seller-multi-mode:
     dependencies:
@@ -248,8 +248,8 @@ importers:
         specifier: 7.1.7
         version: 7.1.7(zod@4.6.7)
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.3
+        version: 5.0.3
 
   packages/cli:
     dependencies:
@@ -364,8 +364,8 @@ importers:
         specifier: ^5.1.0
         version: 5.3.0
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.3
+        version: 5.0.3
 
   packages/testing:
     dependencies:
@@ -395,14 +395,14 @@ importers:
         specifier: ^5.1.0
         version: 5.3.0
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.3
+        version: 5.0.3
 
   services/demo-seller:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.13
-        version: 2.1.13(hono@4.13.23)
+        version: 2.1.13(hono@5.0.3)
       '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -413,8 +413,8 @@ importers:
         specifier: 2.31.0
         version: 2.31.0
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.3
+        version: 5.0.3
     devDependencies:
       '@stellar/stellar-base':
         specifier: ^15.0.0
@@ -427,7 +427,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.13
-        version: 2.1.13(hono@4.13.23)
+        version: 2.1.13(hono@5.0.3)
       '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../../packages/contracts-client
@@ -441,8 +441,8 @@ importers:
         specifier: ^15.0.0
         version: 15.0.0
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.3
+        version: 5.0.3
       pg:
         specifier: ^8.23.1
         version: 8.23.1
@@ -1635,6 +1635,10 @@ packages:
     resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+    engines: {node: '>=22.12.0'}
+
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
 
@@ -2726,9 +2730,9 @@ snapshots:
     dependencies:
       hono: 4.13.23
 
-  '@hono/node-server@2.1.13(hono@4.13.23)':
+  '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
-      hono: 4.13.23
+      hono: 5.0.3
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -3709,6 +3713,8 @@ snapshots:
       function-bind: 1.1.2
 
   hono@4.13.23: {}
+
+  hono@5.0.3: {}
 
   hookified@1.15.1: {}
 

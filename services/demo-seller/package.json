@@ -17,7 +17,7 @@
     "@pactwright-kit/core": "workspace:*",
     "@pactwright-kit/seller": "workspace:*",
     "@x402/core": "2.31.0",
-    "hono": "^4.13.23"
+    "hono": "^5.0.3"
   },
   "devDependencies": {
     "@stellar/stellar-base": "^15.0.0",
