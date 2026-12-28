@@ -41,12 +41,14 @@ import {
 } from "@pactwright-kit/core";
 import { Client as PactClient, Silence, Verdict } from "@pactwright-kit/contracts-client";
 import {
+  challengeHandler,
   createRefundSigner,
   handleAutoSettle,
   pact,
   handleDisputeRefund,
   handleM0Refund,
   invokeContract,
+  MemoryDeliveryLedger,
   scv,
   type ChainOptions,
 } from "@pactwright-kit/seller";
@@ -262,6 +264,29 @@ async function pay(buyer: Keypair, seller: Keypair, amount: string, label: strin
   return { label, tx: step.txHash, ledger: step.ledger };
 }
 
+/**
+ * What the verifier gets from a seller that never answers, and from one running the Kit's challenge
+ * endpoint (ADR-025) whose ledger says it took this payment and answered with a 500.
+ */
+async function challengeSeller(pactId: string) {
+  const ledger = new MemoryDeliveryLedger();
+  ledger.record(pactId, { kind: "not-delivered", status: 500, at: new Date().toISOString() });
+  const app = express();
+  app.post("/silent", () => {});
+  app.post("/pactwright/challenge", express.json(), challengeHandler(ledger));
+  const endpoint = app.listen(0);
+  await new Promise((r) => endpoint.once("listening", r));
+  const base = `http://127.0.0.1:${(endpoint.address() as AddressInfo).port}`;
+  try {
+    return {
+      silent: await challengeNonDelivery(pactId, { sellerWebhookUrl: `${base}/silent`, timeoutMs: 2000 }),
+      admitted: await challengeNonDelivery(pactId, { sellerWebhookUrl: `${base}/pactwright/challenge` }),
+    };
+  } finally {
+    endpoint.close();
+  }
+}
+
 async function m0(name: string, buyer: Keypair, seller: Keypair, vault: string, price: string, reading: Reading | "no-delivery") {
   const t = terms("exact-refund", buyer, seller, nonceFor(name), price);
   const paid = await pay(buyer, seller, price, "x402 exact payment to seller");
@@ -271,9 +296,12 @@ async function m0(name: string, buyer: Keypair, seller: Keypair, vault: string, 
   let allowed: string | undefined;
   let envelopeHash: string | null = null;
   if (reading === "no-delivery") {
-    // The seller never delivers: the challenge webhook doesn't answer in time, so DENY.
-    const challenge = await challengeNonDelivery(t.pactId, { sellerWebhookUrl: "http://127.0.0.1:9/never-answers", timeoutMs: 2000 });
-    if (challenge.status !== "deny") throw new Error(`${name}: expected a non-delivery DENY`);
+    // ADR-020: silence is not proof, so it must never become a DENY. Only the seller's own answer is.
+    const { silent, admitted } = await challengeSeller(t.pactId);
+    if (silent.status !== "unanswered") throw new Error(`${name}: a silent seller got "${silent.status}", expected no verdict`);
+    if (admitted.status !== "deny") {
+      throw new Error(`${name}: expected a non-delivery DENY, got "${admitted.status}" (${admitted.reason})`);
+    }
     verdict = "deny";
   } else {
     const { decision, signed } = await verdictFor(t, reading, "delivery", paid.ledger);
