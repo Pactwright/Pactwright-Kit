@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-28 |
-| Progress | **147 / 154 tasks (95%)** |
+| Last updated | 2026-12-29 |
+| Progress | **147 / 155 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -19,7 +19,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 61 | 58 | 95% |
-| Phase 4 — Verifier | 65 | 64 | 98% |
+| Phase 4 — Verifier | 66 | 64 | 97% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -171,6 +171,7 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-72** Structured NDJSON verifier logger (`services/verifier/src/logging/logger.ts`) with recursive secret scrubbing, circular-safe handling and fail-closed tests (issue #306, 2026-12-20)
 - [x] **V-73** Local Ollama / OpenAI-compatible provider adapter (`services/verifier/src/models/providers/local.ts`) that refuses production and non-loopback URLs unless `allowRemote` is set, with fail-closed JSON parsing and tests (issue #299, 2026-12-20)
 - [x] **V-74** Deadline-aware LLM budget guard (`deadline-guard.ts`) computing `(verdictDeadline - currentLedger) * 5` seconds, rejecting expired pacts before any model call and capping the adapter `AbortSignal` timeout to the remaining headroom (issue #307, 2026-12-19)
+- [~] **V-79** Agreement with people: run finished translation jobs that a person accepted or refused through the real pipeline, and report good work refused, bad work accepted and differing amounts with 95% upper bounds — core · M · V-12 · Done when: a real-model run is recorded in `eval/real/human/README.md`.
 
 ## Phase 7 — v1
 
@@ -212,6 +213,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-29 | `eval/human-decisions` | V-79 (new, `[~]`) | The 29 real-model cases are labelled by how we built them. `eval/real/human/` adds 78 public translation jobs labelled by the person who accepted (63) or refused (15) them, pinned by commit and sha256 and fetched at run time. Conditions and the stop rule (more than 3 wrong decisions) are fixed before the first run. No model run yet. |
 | 2026-12-28 | `fix/e2e-non-delivery-answer` | K-16, V-15 (status unchanged) | The nightly testnet e2e last passed on 2026-11-08. Its "M0 non-delivery" step expected a DENY from a seller that never answers, which V-15 (ADR-020) stopped the verifier from giving. The seller now runs the Kit's `challengeHandler` and answers `delivered: false`, and the test also requires that a silent seller gets no verdict. With that step passing, the run now stops at "M2 ALLOW": the testnet `pact` instance (2026-10-28) still computes the pre-ADR-027 `pact_id`, so it does not match the Kit until the testnet redeploy that ADR-027 and P8-03 call for. Progress unchanged. |
 | 2026-12-24 | `fix/facilitator-pin` | L-08, K-30 (status unchanged) | The facilitator pin moves from `2aafe8d` to `1995696`. The old pin predates Accensa #852, so the hosted facilitator has no `GET /pactwright/exact-pacts` and Studio's `exact-pacts` sync has failed since 2026-12-03. `check-bundle.mjs` now requires that route. Live after the next deploy of `deploy/facilitator`. Progress unchanged. |
 | 2026-12-19 | `feat/verifier-deadline-guard` | V-74 (new, `[x]`) | Added `services/verifier/src/deadline-guard.ts` with validated ledger headroom arithmetic, fail-closed expired-deadline rejection before any model call, and deadline-bounded `AbortSignal` timeout capping wired through the pipeline and model adapters; added `deadline-guard.test.ts` covering expired boundaries, invalid inputs, abort/dispose behavior, adapter signals, server 410 mapping and on-chain deadline matching, and regenerated the OpenAPI contract |

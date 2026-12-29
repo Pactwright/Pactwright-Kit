@@ -33,3 +33,8 @@ per PR. It uses the `verifier-eval` environment: variables `VERIFIER_PROVIDER`, 
 | Date | Provider | Model | Effort | Cases | Accuracy |
 |---|---|---|---|---|---|
 | — | — | — | — | 29 | not run yet: needs the pinned model and its API key |
+
+## Jobs decided by people (ROADMAP V-79)
+
+[`real/human/`](real/human) holds 78 finished translation jobs that a person accepted or refused, to
+measure how often the verifier disagrees. Not run yet.

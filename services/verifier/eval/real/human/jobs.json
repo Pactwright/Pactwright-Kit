@@ -1,0 +1,2108 @@
+[
+  {
+    "id": "accepted_docs_10395_pt",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/10395",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2025-01-09T18:16:13Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "eb5ce222c59dd9bb1690888a1c7c877d9e6ad452",
+      "path": "src/content/docs/en/tutorial/6-islands/4.mdx",
+      "sha256": "0e72fc59bab7f0dc6015c38042755997ade8f429dd787876950577ddecacd5e2"
+    },
+    "delivered": {
+      "commit": "d6e5956390a42c97ccb2f38bf19154e7e8986253",
+      "path": "src/content/docs/pt-br/tutorial/6-islands/4.mdx",
+      "sha256": "86bad307d1f211e9d9dd7427742d8e78fde4127deba8c63c85168f601f1eeeec"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 9,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 9,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_10444_pt",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/10444",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2025-01-09T17:37:20Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "17ecacb938e13452d93c569bcfc09ed0c0d202c5",
+      "path": "src/content/docs/en/guides/backend/appwriteio.mdx",
+      "sha256": "6ae75326c637273f826cfb5766953d03b88c760aeeda9df5e0c5601b18d3cbf6"
+    },
+    "delivered": {
+      "commit": "0dd190866e366257f1cac9443559c5c11ad768b2",
+      "path": "src/content/docs/pt-br/guides/backend/appwriteio.mdx",
+      "sha256": "ca7569bb0f254410b545f099e39ec3f1f2475790f4a2c6e72861697ed073ad0f"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_10445_pt",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/10445",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2025-01-09T17:28:25Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "81f661d1102b07cd149137c9fe4bd8d9f713af60",
+      "path": "src/content/docs/en/guides/backend/neon.mdx",
+      "sha256": "1184791d070f12aa3538faa8e8a0febde1a52453a4fbf7ac4efc6e11361c72cb"
+    },
+    "delivered": {
+      "commit": "8ea438b75ddfc194acd1337a0526514053fa9a2e",
+      "path": "src/content/docs/pt-br/guides/backend/neon.mdx",
+      "sha256": "eef110ca54eb51c440a3c6d960abd3e65bdaaec85ada3b3645dc860b708183ed"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_10446_pt",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/10446",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2025-01-09T12:48:42Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "2006125b3608052b55b3993cce9561dc9fee298f",
+      "path": "src/content/docs/en/guides/backend/sentry.mdx",
+      "sha256": "bde838e2f17f3479356f56e15377ee7c91419f250263a63c77c3f0809fbe0103"
+    },
+    "delivered": {
+      "commit": "70bcb841e24210c4900788fd2de596613d7d28ce",
+      "path": "src/content/docs/pt-br/guides/backend/sentry.mdx",
+      "sha256": "8b43fba073fbff03ed8ba8b480bfa9ce5ca27c478f50d2a0faa4929373252857"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_10510_es",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/10510",
+    "decidedBy": "dreyfus92",
+    "decidedAt": "2024-12-24T18:11:34Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "de4d7768995dc93c3fa761fc80c33938ff9a2ea3",
+      "path": "src/content/docs/en/develop-and-build.mdx",
+      "sha256": "24f8a9457116777f60314948045fb60879c6ffab05709179340c6163c70e81c0"
+    },
+    "delivered": {
+      "commit": "cad7a7bbdb4e840eacc01da1f4c9d572b667b2cb",
+      "path": "src/content/docs/es/develop-and-build.mdx",
+      "sha256": "5d80f847130e242a20a79de6083650ff9a378c0846430ebb538d17dec1bec0d6"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_15179_ko",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/15179",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2026-12-11T18:48:51Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "54654da890aa7b2eaf86d8cc570b72c9ccf64ce0",
+      "path": "src/content/docs/en/guides/deploy/instapods.mdx",
+      "sha256": "167293b212ba09740c0ec90704c05c7d7410b8eb030d32ffcf847ebbdd178086"
+    },
+    "delivered": {
+      "commit": "dbea834f8239fac4e4f6194d8ec92f262c2daadf",
+      "path": "src/content/docs/ko/guides/deploy/instapods.mdx",
+      "sha256": "5e8d18882af1b84e2f1d11c30ab80e4acc9b8e60c864050b0c701ac3b87ca60d"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ko",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_15270_ko",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/15270",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-15T11:27:30Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "5ecaa862f1c1da19a901ea1016d846bc394e95b8",
+      "path": "src/content/docs/en/guides/cms/marble.mdx",
+      "sha256": "ad6da6d40ca2ac13552e282729af8593cdfcc1549a412c05bf07bade4cf1f271"
+    },
+    "delivered": {
+      "commit": "ec9cf0c6052b9635a125c3c7e4d3aa9164e55f74",
+      "path": "src/content/docs/ko/guides/cms/marble.mdx",
+      "sha256": "74d90035a2ae9820eea4b08c638849833797d28ccc21ba4f23b3ad001ba3595a"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ko",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_15278_fr",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/15278",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-17T13:55:49Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "587624f58ffff185008913bf20059899870216b9",
+      "path": "src/content/docs/en/guides/deploy/wix.mdx",
+      "sha256": "855ecc53db09e04f8a8e19ce931bcd51ffd700382556cfe6af45f4070b3a782e"
+    },
+    "delivered": {
+      "commit": "5bdcec2a64762fa8e3b2d3613d8469b09d87dc12",
+      "path": "src/content/docs/fr/guides/deploy/wix.mdx",
+      "sha256": "7bdad96599f83069c856bed85c460bc5c55329a0f20a11ace487d5dbcc2f4c6e"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fr",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_15305_ja",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/15305",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-21T11:17:33Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "1273deb2fd6bdb9dd72a72ad9436dee6cd90d952",
+      "path": "src/content/docs/en/guides/cms/microcms.mdx",
+      "sha256": "1d3c350c9251afd88cebadf527748ab05f78bfe3039e5a31641865ad3fc84869"
+    },
+    "delivered": {
+      "commit": "afedec8bd8146e0d6763505d6aeafebd77c6ef4f",
+      "path": "src/content/docs/ja/guides/cms/microcms.mdx",
+      "sha256": "09bc3e5a4afa957d8d7edf68c12ab614006c9aa303e62c2c28669b2994a686fe"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_15325_es",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/15325",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-21T21:23:14Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "91d4e84f03d055e3630715bf7ca7f8cffb311d66",
+      "path": "src/content/docs/en/reference/error-reference.mdx",
+      "sha256": "da8e0bf7e64c9a2b5aa14dc06f7a714c481991e6d421d7becb37b511de67fc25"
+    },
+    "delivered": {
+      "commit": "1ed61ff7ba7f9047ab455fa32002779c3f036a7a",
+      "path": "src/content/docs/es/reference/error-reference.mdx",
+      "sha256": "5f8eb8dee50f95ccdf297f284d218f4b5bdba44c57e79438895fcf42ccefb4f6"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 9,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 9,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_docs_15356_es",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/15356",
+    "decidedBy": "morinokami",
+    "decidedAt": "2026-12-27T06:55:12Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "b75d257b0c457c2e467a2b55aac97d158242bfea",
+      "path": "src/content/docs/en/guides/troubleshooting.mdx",
+      "sha256": "b7747ad9d3f90b4c05da5bfaf7e9f949c9745bdd57872b2f4d63202cf5c20d0c"
+    },
+    "delivered": {
+      "commit": "ab53ca461a5e9030257f2a8310b67ba8b8ae2d25",
+      "path": "src/content/docs/es/guides/troubleshooting.mdx",
+      "sha256": "8a8944355c0af0e4be94d93d3f4a49c5e1a33641bbf327674eb4cd732aee6329"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_15367_es",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/15367",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-28T10:54:37Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29",
+      "path": "src/content/docs/en/guides/deploy/bithut.mdx",
+      "sha256": "30c825b4ab4123b4bb2a5f2257a2f442428a7bcfa4b0b389d855bbb8393bd9de"
+    },
+    "delivered": {
+      "commit": "d4e236cc081295001b543d73828524e5e595a04a",
+      "path": "src/content/docs/es/guides/deploy/bithut.mdx",
+      "sha256": "58894e9c4c7e8f66a019b3ac8532f8e443207b0c36014b246d6eedc845292885"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_3690_ja",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/3690",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2023-07-13T20:52:41Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "c11f616c0a282bee7ee17e180c60c969490b022f",
+      "path": "src/content/docs/en/tutorial/2-pages/3.mdx",
+      "sha256": "bfff2c5409802ff1512a64cf8029e07ebcad6fcb2a01d9a4c345d4a315c62e4a"
+    },
+    "delivered": {
+      "commit": "b3177e418afeada8039957a366444e5145bd78f8",
+      "path": "src/content/docs/ja/tutorial/2-pages/3.mdx",
+      "sha256": "796417e01ab3ce12aae29fb60a9ce11765422bfccc19978fc0b4848549db2be5"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_docs_3703_ja",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/3703",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2023-07-13T21:16:12Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "56eb5a1938682bad280b059a96ef519a35b41af5",
+      "path": "src/content/docs/en/tutorial/3-components/index.mdx",
+      "sha256": "e264e32370ada79afe16b176fc3caae01ca8c7d63d281c38b4fa0f2e503f9373"
+    },
+    "delivered": {
+      "commit": "1bd0f0f255b0c2ecd140070dc00436d81c664fe0",
+      "path": "src/content/docs/ja/tutorial/3-components/index.mdx",
+      "sha256": "c54e69c42cdc4e562d53e335a7c084c20a2b507a04e69a4825e43aec3849a4f1"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_docs_3792_ja",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/3792",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2023-07-27T18:31:40Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "1162d6885cc5ce0b4b0c1a8faf70b51116d3005d",
+      "path": "src/content/docs/en/tutorial/6-islands/3.mdx",
+      "sha256": "6456a9ddf8eae51749de3f87d39c9ca100a656ecd6db0c96ee5d376d42d25a42"
+    },
+    "delivered": {
+      "commit": "1dccb1f7ac56e4e6c224e3ff74f9db268dca10e6",
+      "path": "src/content/docs/ja/tutorial/6-islands/3.mdx",
+      "sha256": "e1c1dd0a6c3a7e04775f8718d0f9240dcd5802adc2afc3c6bbf71721f8675084"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_4359_fr",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/4359",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2023-09-13T17:29:30Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "28fc231361c8a6ab132eba0817ece0fb5a1a4271",
+      "path": "src/content/docs/en/tutorial/1-setup/index.mdx",
+      "sha256": "e57441a310abbe13a7dc79f464180e5e47c71bc12265208df9570d1a8bddb720"
+    },
+    "delivered": {
+      "commit": "bdef7096a9d5b3737ecac911bb4741c6369612ce",
+      "path": "src/content/docs/fr/tutorial/1-setup/index.mdx",
+      "sha256": "80f437cb033363b964df5247e9f9210e7930d892f071c2e9fd18057223085d2d"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fr",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_docs_4607_it",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/4607",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2023-09-25T16:54:50Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "ae988155acfbe2c1269fce4afcf4adae0b9d5368",
+      "path": "src/content/docs/en/tutorial/1-setup/2.mdx",
+      "sha256": "5ded5033e18986ae264e3d1af09eaee0325bcd09ac141faf0881c403d88a888c"
+    },
+    "delivered": {
+      "commit": "045c3cf19e4ded1101eefea2dd85fa62d76d524f",
+      "path": "src/content/docs/it/tutorial/1-setup/2.mdx",
+      "sha256": "c918178fe21a55d843576edbb8feb09e595796b7c1d96639672b69e8c7b65012"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "it",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_docs_4624_it",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/docs/pull/4624",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2023-09-19T10:55:39Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "de813bbad09293cc20778ef36a096828859dc224",
+      "path": "src/content/docs/en/tutorial/1-setup/3.mdx",
+      "sha256": "e4deb3e146fb825e70cd4d2835091cb442fd2771f7be54bdc336141372e9c8de"
+    },
+    "delivered": {
+      "commit": "115cb8b6861da22f76b2ab12b83ca0fe3473d487",
+      "path": "src/content/docs/it/tutorial/1-setup/3.mdx",
+      "sha256": "bd3764c02c085a3db804917e71dc1c1fba9ff11b839646bd91bfd7ec8a94362b"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "it",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_10062_ja",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/10062",
+    "decidedBy": "tiangolo",
+    "decidedAt": "2023-08-14T09:14:38Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "78f38c6bfda67b16d1f84ad6981ffb90a2936679",
+      "path": "docs/en/docs/deployment/concepts.md",
+      "sha256": "f04e33cce8c2acc82cead4fcc6c31044bce6a270670d67b75ceea92df6322020"
+    },
+    "delivered": {
+      "commit": "b9744cddc23f878a9efd76de16b1e4e6a7172e63",
+      "path": "docs/ja/docs/deployment/concepts.md",
+      "sha256": "d8b7d69fcf53935aca099352d52c17c908f95b0892ef357e2dec9f5e1a01d803"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 9,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 9,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_10064_ja",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/10064",
+    "decidedBy": "tiangolo",
+    "decidedAt": "2023-08-14T09:13:28Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "78f38c6bfda67b16d1f84ad6981ffb90a2936679",
+      "path": "docs/en/docs/deployment/server-workers.md",
+      "sha256": "dc7e382a061e8ff6339d925a6dd33681dd45e8f03a822d405274482a2999d0ca"
+    },
+    "delivered": {
+      "commit": "9be58e466145dc52cb2f406bc49d723d74c9387d",
+      "path": "docs/ja/docs/deployment/server-workers.md",
+      "sha256": "6cea815afaf7c77504b6b366f26b86a4aa7fa39166553d9ae61587253e109055"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 8,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 8,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_10196_pl",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/10196",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-05-18T00:50:03Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "bfde8f3ef20dc338bbce8a0ff0f4b441c54d5b64",
+      "path": "docs/en/docs/fastapi-people.md",
+      "sha256": "b04276ce8ec26c09a9437ba4cc31c2b4a48fbee20c1743dcf8ceb69169e8cea3"
+    },
+    "delivered": {
+      "commit": "edad141c49a7de0b39fa04775bc281d481f5eb12",
+      "path": "docs/pl/docs/fastapi-people.md",
+      "sha256": "88cfcd858bfc17662bd6b1bcbd6f1e5e101965bf793662a9e0ac7e1581cd737c"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pl",
+      "minPages": 8,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 8,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_10347_ru",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/10347",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-01-09T17:06:10Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "623ee4460b92617919b974ff97b0927cd289de32",
+      "path": "docs/en/docs/tutorial/request-forms-and-files.md",
+      "sha256": "20eac5eef21debef6753a5c5e33344a3085fc80a9b24c714e4476cd5be04fa5b"
+    },
+    "delivered": {
+      "commit": "da071ef52bdd5a427fe50cbbf1d2cacde407ed94",
+      "path": "docs/ru/docs/tutorial/request-forms-and-files.md",
+      "sha256": "580846ea36f2ce5424bb64223f15a10fd7651627e00bff2dd71037e5553ca334"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ru",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_10357_de",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/10357",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-04-02T02:32:58Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "620cdb5567f709c07a3a641ac2134501415b811d",
+      "path": "docs/en/docs/tutorial/response-status-code.md",
+      "sha256": "0bc25cbe4c963912f49d2faad0eba207931fff72a6f80530f3749b98887354c7"
+    },
+    "delivered": {
+      "commit": "8a425cc405fcd38e9043c3a2adc28034dfec5c63",
+      "path": "docs/de/docs/tutorial/response-status-code.md",
+      "sha256": "6807f32f16005979d2f605f6b5e86b8de3693c25be719fb1aeb1295f64ad2b9a"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "de",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_10374_ru",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/10374",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-01-23T13:56:13Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "bfde8f3ef20dc338bbce8a0ff0f4b441c54d5b64",
+      "path": "docs/en/docs/tutorial/encoder.md",
+      "sha256": "448b750b71ac0d3bfd1458adfa34a6d74ecfc7749a3689253d71fa2dccdb6ed3"
+    },
+    "delivered": {
+      "commit": "76e3e00a595b1dd280c9c7b08aaf1b05dbe4bfa7",
+      "path": "docs/ru/docs/tutorial/encoder.md",
+      "sha256": "5a909b380b2254c6eeca3dbae1002ee7cf39675ef4364ad117c46892f16bdfc3"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ru",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_10933_es",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/10933",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-02-02T18:09:13Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "6f6e786979eb3156b85e7c2f44d0b8af5cf0af17",
+      "path": "docs/en/docs/external-links.md",
+      "sha256": "1042250cd6cb2170ddbaa3c314a7d9d604cd11a4ea3d0eabf47a765a9fbab191"
+    },
+    "delivered": {
+      "commit": "173277f04478693d4375eddeeee8bd2d062cb3e8",
+      "path": "docs/es/docs/external-links.md",
+      "sha256": "d3229c77d9b45723de73a47e1dc7ba06d45807154e4a44afeb125b442a9d2119"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_11100_es",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/11100",
+    "decidedBy": "tiangolo",
+    "decidedAt": "2024-02-06T19:56:23Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "d9cacacf7f786e43eb30ec430ca20ca0d9960171",
+      "path": "docs/en/docs/advanced/response-change-status-code.md",
+      "sha256": "ddf50629ef8ae32764a4fe8c3f5d2cc87a437e25e2155efc02a822fa9b82f972"
+    },
+    "delivered": {
+      "commit": "950722c374a6705791e3eb407ac3d911ef114187",
+      "path": "docs/es/docs/advanced/response-change-status-code.md",
+      "sha256": "94f652f7960d40faf3cb58e4be99471adeb9f18b914f0b803b5a1e1b511f37e2"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_11697_es",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/11697",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-07-14T16:22:03Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "ceaed0a447ed27a1e8049b7158d7d18249741090",
+      "path": "docs/en/docs/how-to/graphql.md",
+      "sha256": "98088460f85b48f09555675f5206c226d2eac49087dff7c786ad1e5629b53de0"
+    },
+    "delivered": {
+      "commit": "65693b5be77fad2c6e2989f9008f3f670cb3bb25",
+      "path": "docs/es/docs/how-to/graphql.md",
+      "sha256": "6dfe2fbb9a41f71de4edeba04b441c53b46572d5b5101a37e27d01838ce7b727"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_11757_pt",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/11757",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-06-26T13:53:13Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "c26931ae1714ded8aae3fff5526183b5c0977d39",
+      "path": "docs/en/docs/tutorial/dependencies/index.md",
+      "sha256": "a0b73d87a7a11064350e1aaf527fe85be8767c8170fe63fb8318c547a8c903df"
+    },
+    "delivered": {
+      "commit": "0d776017f73aed365381c5e99b86b7c20acc33e3",
+      "path": "docs/pt/docs/tutorial/dependencies/index.md",
+      "sha256": "3d54b0eac8b2c2dc8d81ff02e3867aed5d3f1e9ae66983648dfa1a1e5ac581a0"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 11,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 11,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12222_pt",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12222",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-09-20T11:00:09Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "4d6cab3ec619ee1186b975f9520d1f396010f9a4",
+      "path": "docs/en/docs/how-to/configure-swagger-ui.md",
+      "sha256": "27e272671829ed98c3a68ef226b617f6d3d5407cd7bfaaea6f8b528b8b49e061"
+    },
+    "delivered": {
+      "commit": "453237d86cf54c7dd56e023ef59e572be0ab66dc",
+      "path": "docs/pt/docs/how-to/configure-swagger-ui.md",
+      "sha256": "074f8b21c6c8a348ffc7622fd139dd98fd70dc51c8066bbd6f40b0b7b91a864c"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_12266_pt",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12266",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-10-04T11:00:29Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "10f3cb5ab1d5e2848146b85256df056c1bcc9753",
+      "path": "docs/en/docs/advanced/response-directly.md",
+      "sha256": "90080a4a130544e9a783389ea7fdfd2a776406287bd3a5f624cc79e9c0792bc8"
+    },
+    "delivered": {
+      "commit": "1169d5a48340c0f3dc641487754e243ac8096fbf",
+      "path": "docs/pt/docs/advanced/response-directly.md",
+      "sha256": "d54d739790255ff3ef7c6f5906ce71d7cd28a2d8a921ef96aabf67dcbaa7dfb7"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12436_ru",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12436",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-10-15T11:38:58Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "be03a7313e9e2e0a5d247129ac68afc42928ffa3",
+      "path": "docs/en/docs/environment-variables.md",
+      "sha256": "98be2ff590b9f9fa65fafebeb5d331f826335ab3c76662d36933f0df75fdab84"
+    },
+    "delivered": {
+      "commit": "8afb896ed7d617664c3af92f63e1701eafa65757",
+      "path": "docs/ru/docs/environment-variables.md",
+      "sha256": "af1a2d998c3acd0f1c429d30a70815d40f6ed5f7eb7d705934c6f795c85104fc"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ru",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_12439_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12439",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-10-18T12:10:01Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "529155e72e196f82e0289f173a185e8ddb2888ce",
+      "path": "docs/en/docs/deployment/index.md",
+      "sha256": "6a219bf6074b86e8da9bf08096bea5b48707c211c7927452f040f2b27d103048"
+    },
+    "delivered": {
+      "commit": "e592517c576425a6a77f4183d62944a3c0d23357",
+      "path": "docs/zh-hant/docs/deployment/index.md",
+      "sha256": "71616960223b62f174ff522b97a48b225d410bc769163a6c0ae9487fc5387649"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12440_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12440",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-10-15T12:33:08Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "529155e72e196f82e0289f173a185e8ddb2888ce",
+      "path": "docs/en/docs/deployment/cloud.md",
+      "sha256": "3d4b814130ea2f45160b4a0aac47c816c02edfa631367936220bc5fc7fb43ce2"
+    },
+    "delivered": {
+      "commit": "417e8958cae5ee4d4b528b7055502db900012f6f",
+      "path": "docs/zh-hant/docs/deployment/cloud.md",
+      "sha256": "f52340bc86c2f93acda456ce0a2ed0221a34ddce37372b69b7a17b8bee53cd2a"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_1253_es",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/1253",
+    "decidedBy": "tiangolo",
+    "decidedAt": "2021-07-04T17:06:18Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "06e42a4e5de9facf6061cb47d5c34c36a58fa898",
+      "path": "docs/en/docs/advanced/response-directly.md",
+      "sha256": "d7ee0eda00295a3e19373fdbfc77278af7a9a99a94480272504a3c45d736875e"
+    },
+    "delivered": {
+      "commit": "cef45e135c780ca3a12123f215957abb8ca56dc7",
+      "path": "docs/es/docs/advanced/response-directly.md",
+      "sha256": "7f8dd786e2329797c81aa4662eb7b2ecf01af4abd6d31aceb557abe91cdd029b"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12705_pt",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12705",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-10-30T19:53:04Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "8669a92dac5ec065f144705bf682226362277c1c",
+      "path": "docs/en/docs/advanced/openapi-callbacks.md",
+      "sha256": "f8725091d5f1944fba20b6694a0004157858b7b4d2ca0518fda5d8db42132c78"
+    },
+    "delivered": {
+      "commit": "ee137b7092cfa14f49d53a17be58a967376f61c8",
+      "path": "docs/pt/docs/advanced/openapi-callbacks.md",
+      "sha256": "2b6c05a28d7c91331cc961cd4b9b5d2462a8a21c78cd7239c4bd85a4e8da83d2"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12785_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12785",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-11-09T12:17:55Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "0c7296b19ed5cecbafb01a8d0592bcd66e703153",
+      "path": "docs/en/docs/environment-variables.md",
+      "sha256": "98be2ff590b9f9fa65fafebeb5d331f826335ab3c76662d36933f0df75fdab84"
+    },
+    "delivered": {
+      "commit": "b180fd0ef289c168fedd3ae696e8e5fa51b0fa20",
+      "path": "docs/zh-hant/docs/environment-variables.md",
+      "sha256": "b4b05c0c6fbc9b3419fa82027f08964cf02658667bfe14d8a8099dfb2ff6c470"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12791_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12791",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-09T22:39:33Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "8255edfecfe539f09c2655016ea3ef3e4fb50881",
+      "path": "docs/en/docs/virtual-environments.md",
+      "sha256": "93709e3064ad5c7a43a4a718612fa9e9ce1f3247a676ef7190495fd58a4533c6"
+    },
+    "delivered": {
+      "commit": "8d782a89cef78ae0ccf579e13cee65de655c0027",
+      "path": "docs/zh-hant/docs/virtual-environments.md",
+      "sha256": "3e7ebfb8fc1fb6109fb449b614ded66778c5378e5863265ea662ef576961556b"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 20,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 20,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12918_ko",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12918",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-10T11:03:16Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "d05d970c4d87347d4471604c0a0abce482dded6c",
+      "path": "docs/en/docs/advanced/async-tests.md",
+      "sha256": "9909f69da04a8ffa2acc7a1eb67cccc9a17bfb1e46805af3e238dfba39386bf4"
+    },
+    "delivered": {
+      "commit": "949b01c0ae43c1a72d739dcf415f32caa65cd09a",
+      "path": "docs/ko/docs/advanced/async-tests.md",
+      "sha256": "e898960cf12dc5515f7459c6e9540f83c61dc8c0a5170cd505e839a2ecc7e944"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ko",
+      "minPages": 7,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 7,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_12931_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/12931",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-11-26T22:06:31Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "bffb4115a9b63127948cc5e1aa14d73940734f75",
+      "path": "docs/en/docs/tutorial/query-param-models.md",
+      "sha256": "499a50d359670de01b3b124e99dcae9af4a26a26874132258a2be4dc820c1025"
+    },
+    "delivered": {
+      "commit": "01f1aad1a66335ea81333c34656edcd07099ebc9",
+      "path": "docs/zh/docs/tutorial/query-param-models.md",
+      "sha256": "c2690e28e076800447e87cbfacef0dd92f03b28c86ddc362eacafec041b48b92"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_13000_ko",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13000",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-09T12:47:02Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "8255edfecfe539f09c2655016ea3ef3e4fb50881",
+      "path": "docs/en/docs/tutorial/cookie-param-models.md",
+      "sha256": "c8784450491ffb5cb5965ba605f96a5566ae1e3c3f18341864cb39ab2772c5d2"
+    },
+    "delivered": {
+      "commit": "9bad893d876e5fd0cded1a04935fe8f9bbd1c238",
+      "path": "docs/ko/docs/tutorial/cookie-param-models.md",
+      "sha256": "687c59949a1efc328711a6d646519ea0e76673b91df1991d85d3ab56edf29e37"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ko",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_13020_uk",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13020",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-17T21:33:34Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "8255edfecfe539f09c2655016ea3ef3e4fb50881",
+      "path": "docs/en/docs/fastapi-cli.md",
+      "sha256": "3c3785dacbebc3dab0c27b0b546247dbc44689d46aee67996215406986a0070e"
+    },
+    "delivered": {
+      "commit": "fd741dc412034881111a7aa58eb9571b6c8ebb1e",
+      "path": "docs/uk/docs/fastapi-cli.md",
+      "sha256": "53e8b1ce6689b3ede5f07189c4ac880a8cbd0ee90237ba42614f2a3a7b77d2d3"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "uk",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_13040_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13040",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-15T16:44:11Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "d7f88623e1304667c67da17dfd278b5099522ef9",
+      "path": "docs/en/docs/tutorial/header-param-models.md",
+      "sha256": "779da66d17e2967a6e35c8e7ca1d783fe841eba6a7fec525a798f0deae767e84"
+    },
+    "delivered": {
+      "commit": "5aab79c6d6af0c45f4b465690aea5b8921f13065",
+      "path": "docs/zh/docs/tutorial/header-param-models.md",
+      "sha256": "8cff889e2a0c1667e815fb1ccb0f1c7162f40ddc9ad856a6fd23753286c136ef"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_13045_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13045",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-10T20:36:09Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "f9514ac4b263be971c50f7e0f719b7a6d361e192",
+      "path": "docs/en/docs/tutorial/request-form-models.md",
+      "sha256": "08bebb44aae28ad0f80bc40e5bb5c67e00eef6fdedae891fef7b67d06ffe0fba"
+    },
+    "delivered": {
+      "commit": "5952783a41770afb7a6424d1d90e3d8c637bbc3a",
+      "path": "docs/zh/docs/tutorial/request-form-models.md",
+      "sha256": "0db38b081805c203e097cdbe601e17743d9b71d87e13bc8d64eda02cab2fdbef"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_13086_id",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13086",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-24T16:16:02Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "986d363a3810f0b7c19228b58f2389a02eae477c",
+      "path": "docs/en/docs/tutorial/path-params.md",
+      "sha256": "4782a7e3a01d43cab8f32940eda3dda90b8674483f14319960d011f15b04ad88"
+    },
+    "delivered": {
+      "commit": "bed155d89b973fd9469a8aaa50c46a63cc01bac2",
+      "path": "docs/id/docs/tutorial/path-params.md",
+      "sha256": "abcab38d5ca27b0be81eacfdf2e7cbdf4d0340aee90fb104033abc4aef0ea2f9"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "id",
+      "minPages": 11,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 11,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_13091_zh",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13091",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-19T15:30:39Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "986d363a3810f0b7c19228b58f2389a02eae477c",
+      "path": "docs/en/docs/advanced/openapi-webhooks.md",
+      "sha256": "be25e9f77875bf6fbcd9569ac11ffa88cd91ff0aa698e2e937e032d29b141cf9"
+    },
+    "delivered": {
+      "commit": "5aa7817b066931da469dd0ef3ed9edd5a1d574f3",
+      "path": "docs/zh/docs/advanced/openapi-webhooks.md",
+      "sha256": "75a6e98882f9490b8f2d6397f3936ee63c6e7f69f2ce2b7c875e33ff63b0a298"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_13092_id",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13092",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2025-01-10T20:31:14Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "dd649ff81464e5c3a2dd25b092f30c424db7586c",
+      "path": "docs/en/docs/tutorial/static-files.md",
+      "sha256": "551c63263cafceda355db19bcbdea99ce75da7ba92126d37bd7f95968e3412db"
+    },
+    "delivered": {
+      "commit": "f7b675bf2a73a96d551c16e8013433c7da04d0cf",
+      "path": "docs/id/docs/tutorial/static-files.md",
+      "sha256": "0759d8160ed450455b6c28900a68b79dc0d8c4b1b47591e37121df9714f97db3"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "id",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_13093_ko",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13093",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-12-24T16:14:29Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "d041f12331081110a2098d7ba9ecac4de55b1661",
+      "path": "docs/en/docs/tutorial/sql-databases.md",
+      "sha256": "4493f9b111b2644e9a6ee6000493b1f20bb67e14d0bd0253587daed7e4910035"
+    },
+    "delivered": {
+      "commit": "f648d497d225d3327e0a0ff93b0731bbd1af3053",
+      "path": "docs/ko/docs/tutorial/sql-databases.md",
+      "sha256": "4a81b729f01e0dbee1ecc39ccf01bc1665f62aecdf6145ba27e4f09e4ede0b74"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ko",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_fastapi_13304_ja",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/13304",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2025-03-19T12:22:34Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "133fe8170aeb9b82a8fb1aa6381119323876794b",
+      "path": "docs/en/docs/virtual-environments.md",
+      "sha256": "5660ac53f7ab84eeadbf0a8f306a4bbb412b7a16db3e9aef859633c5c5d435ad"
+    },
+    "delivered": {
+      "commit": "e8abc9457dccc22f2beb735bfe1aacdd731f3b41",
+      "path": "docs/ja/docs/virtual-environments.md",
+      "sha256": "1762f3a8a2444fef36bc536aee4d1340515abb06826c708e9466dab37297ad83"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 20,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 20,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_5798_ja",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/5798",
+    "decidedBy": "alejsdev",
+    "decidedAt": "2024-01-23T13:10:49Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "47524eee1bd16d2680ff0a49706ad72d742e4e30",
+      "path": "docs/en/docs/tutorial/security/index.md",
+      "sha256": "aed7f65d98ef00573a4907aa7e99fdb31a4e89b7e440b6309c7e6e932d939a1b"
+    },
+    "delivered": {
+      "commit": "83cc6ccb936ff87eebe78c5fddfb6a228fc25f49",
+      "path": "docs/ja/docs/tutorial/security/index.md",
+      "sha256": "b7ffee4fc2e92ff4b18c1c4f0e88c094609d0c920e505e3fbc390fdf859c6fdc"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_fastapi_9963_ru",
+    "decision": "accepted",
+    "url": "https://github.com/fastapi/fastapi/pull/9963",
+    "decidedBy": "tiangolo",
+    "decidedAt": "2023-08-02T15:14:19Z",
+    "licence": "MIT",
+    "repo": "fastapi/fastapi",
+    "source": {
+      "commit": "cd6d75e451cd998cb511c20a72055110035b63ed",
+      "path": "docs/en/docs/tutorial/security/index.md",
+      "sha256": "aed7f65d98ef00573a4907aa7e99fdb31a4e89b7e440b6309c7e6e932d939a1b"
+    },
+    "delivered": {
+      "commit": "8d23b40d1cfaa210314eed424b25f2c019303f14",
+      "path": "docs/ru/docs/tutorial/security/index.md",
+      "sha256": "55e699fccae1ad0f956f6e474c9c9369dd5542ce7e5e7fda03b6b92773120f67"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ru",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 2
+  },
+  {
+    "id": "accepted_starlight_1250_id",
+    "decision": "accepted",
+    "url": "https://github.com/withastro/starlight/pull/1250",
+    "decidedBy": "HiDeoo",
+    "decidedAt": "2023-12-08T16:36:02Z",
+    "licence": "MIT",
+    "repo": "withastro/starlight",
+    "source": {
+      "commit": "445ead2d1e0bc33b41fbf5912e5e3ca296dc61de",
+      "path": "docs/src/content/docs/guides/site-search.mdx",
+      "sha256": "3ca18d07cb66d05cae04446eae3daed3a3ea188872d94d3c4526f2a82ca98230"
+    },
+    "delivered": {
+      "commit": "ff2d9bb39a17906b4f7a966ce2bfd3c6e307b695",
+      "path": "docs/src/content/docs/id/guides/site-search.mdx",
+      "sha256": "43e3c19fc6686cdca30b2b73160991b9c0db6a5aeb74d091ecb10f993faf775b"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "id",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_13431_fr",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/13431",
+    "decidedBy": "rbenzair",
+    "decidedAt": "2019-10-21T09:43:38Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "4bc6196ac088c8e02e97a66dbe03725fd43bb94d",
+      "path": "content/en/docs/contribute/localization.md",
+      "sha256": "b357b0153b9338078e4c43a1170c27719a579908cb09a30d25a942a6cf146643"
+    },
+    "delivered": {
+      "commit": "85a54f99e06f9475f083075dc3335f957c77dca2",
+      "path": "content/fr/docs/contribute/localization.md",
+      "sha256": "58d60949d0c024208ee900f340ac0209ec5604d99e0ebaa5da98e32fb331338e"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fr",
+      "minPages": 7,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_14087_de",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/14087",
+    "decidedBy": "rlenferink",
+    "decidedAt": "2019-04-29T19:53:37Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "363ee424f5f31ed7b5494afba02000b81c5ef250",
+      "path": "content/en/docs/reference/tools.md",
+      "sha256": "f29caa8d89d85904a2e8494fb5aa0ef3d1c86077b838141102053b8292b553c2"
+    },
+    "delivered": {
+      "commit": "3547f0add0ea2e769bb28edd1eee8d2f02bca0f2",
+      "path": "content/de/docs/reference/tools.md",
+      "sha256": "66727f83bce3b9cc6af3fd9755e1e752dad56dba06b01706dd886fe160964e1f"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "de",
+      "minPages": 8,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 8,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_14951_fr",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/14951",
+    "decidedBy": "remyleone",
+    "decidedAt": "2019-06-25T07:52:36Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "c0612aed8de782f385b69d2b7ecb03c9a190a033",
+      "path": "content/en/docs/reference/glossary/application-architect.md",
+      "sha256": "17049d7b1d40ea623fb1b88e7b684b11609d47dba1f81b08dee850cbf9454613"
+    },
+    "delivered": {
+      "commit": "b425e87f6d515e8ee292eceebe824580da28ee25",
+      "path": "content/fr/docs/reference/glossary/application-architect.md",
+      "sha256": "993dae1e4d7967d1a466aaf1431762314dff0d0d0f0ad17309ac1451c8f3b574"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fr",
+      "minPages": 1,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 1,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_39909_de",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/39909",
+    "decidedBy": "bene2k1",
+    "decidedAt": "2023-03-14T09:46:17Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "2bf1a8aed2705eac4688556ac50fa50d2322eb57",
+      "path": "content/en/blog/_posts/2023-02-06-k8s-gcr-io-freeze-announcement.md",
+      "sha256": "0c2287d9fadfd24a1becc19015594051d18ee84eed9ff9cb32229ec68413761b"
+    },
+    "delivered": {
+      "commit": "424ca659314ece7aa7c0dbd73806e7864118c221",
+      "path": "content/de/blog/_posts/2023-02-06-k8s-gcr-io-freeze-announcement.md",
+      "sha256": "a55949cb79b18ed44397799046e1d0926fff274a46b8d44984759f93825598a6"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "de",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_39927_pt",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/39927",
+    "decidedBy": "stormqueen1990",
+    "decidedAt": "2023-03-13T03:18:42Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "cb036097b60483b9c72296bcdca1d65a02d93032",
+      "path": "content/en/blog/_posts/2023-03-10-image-registry-change.md",
+      "sha256": "5678ce22c33ae28e8d9f249a8c498378c436b8e1c2b9dce7446f06883e9f7d74"
+    },
+    "delivered": {
+      "commit": "456fc2556ecebe1d29522579896eb621157b3862",
+      "path": "content/pt-br/blog/_posts/2023-03-10-image-registry-change.md",
+      "sha256": "995c6455157311be4715bf8f79e552c3a5cb6a8c59cc76d123163a7af5f0ab36"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 11,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 11,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_41911_fr",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/41911",
+    "decidedBy": "perriea",
+    "decidedAt": "2023-07-06T15:15:04Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "8001e52c397c44e0cc36bd2763f136041ffad594",
+      "path": "content/en/docs/reference/glossary/quantity.md",
+      "sha256": "ef18d06d81d3b8ef7c9c1c41ee7df66fd0647b6b090ee90af1e4aa0cedd64058"
+    },
+    "delivered": {
+      "commit": "7eb218c969e7fae761f14fb15eaacc2c5a03d981",
+      "path": "content/fr/docs/reference/glossary/quantity.md",
+      "sha256": "972dede37038faf93cf9899c340c7a267dc19e5b5ea87884bc49f1a4d5f89924"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fr",
+      "minPages": 1,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 1,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_51864_ko",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/51864",
+    "decidedBy": "Eundms",
+    "decidedAt": "2025-08-19T19:53:27Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "96a7ca789f5277a190ba405523841a92012ca57b",
+      "path": "content/en/docs/concepts/workloads/autoscaling.md",
+      "sha256": "4d48243fb0881ae7226c3bd13f1d4327c3881b26b719d0563a4d11d87853469e"
+    },
+    "delivered": {
+      "commit": "3997b623490cf3d08b9d4fc9464017ac9b197e35",
+      "path": "content/ko/docs/concepts/workloads/autoscaling.md",
+      "sha256": "3c580a6a78a545a03f618cf3b9553a56f6427132d7efa6c9cb24734840f67e17"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ko",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_52103_ko",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/52103",
+    "decidedBy": "hyorimlee",
+    "decidedAt": "2025-09-26T14:36:18Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "06ce4cb659c4aa8de0013169187ebc41f2e87dfe",
+      "path": "content/en/docs/tutorials/configuration/updating-configuration-via-a-configmap.md",
+      "sha256": "9e22386fd61bc1751b45fc448b281e9b810f3208de0752c913967835a6d00251"
+    },
+    "delivered": {
+      "commit": "bfb373036fd062dbee3e0af27fb844a9f69a774d",
+      "path": "content/ko/docs/tutorials/configuration/updating-configuration-via-a-configmap.md",
+      "sha256": "2372ecd217c0dd27fc6ceada1b32db055e7c41085499419643457d5cd77afd37"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ko",
+      "minPages": 10,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 10,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_55063_ja",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/55063",
+    "decidedBy": "Okabe-Junya",
+    "decidedAt": "2026-04-05T08:19:28Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "38f6bf4d023547d0e8cd3c3a550d1c59df6d7b7a",
+      "path": "content/en/docs/tasks/configure-pod-container/enforce-standards-namespace-labels.md",
+      "sha256": "c56331f1115e86ff6ab59f7c2774fbf9c3e42189bb6aa7e2b8f86f5d07ed4c13"
+    },
+    "delivered": {
+      "commit": "a796c184eda0d5e7f9b3cb368f599115eed1a641",
+      "path": "content/ja/docs/tasks/configure-pod-container/enforce-standards-namespace-labels.md",
+      "sha256": "1dd22817bd275385362523ce5142a778296e655f016f297be6e57f649d698fd3"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_55493_ja",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/55493",
+    "decidedBy": "Okabe-Junya",
+    "decidedAt": "2026-04-30T15:11:26Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "2de7dde15b08c26d27fde3b772839143d3b4b050",
+      "path": "content/en/blog/_posts/2026/kubernetes-v1-36-release/index.md",
+      "sha256": "0cd923a34acaa94b3cd133bddebc10d1963c18864ff74910c50f4b34e5bcd793"
+    },
+    "delivered": {
+      "commit": "d2252bd8303afffd2d0aa05dd4756c78b1b5bd1e",
+      "path": "content/ja/blog/_posts/2026/kubernetes-v1-36-release/index.md",
+      "sha256": "c356d863ca290a634efd2b249403ca89f99d458da7faebf18824b6ec4552ffdf"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 16,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 16,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_56709_ja",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/56709",
+    "decidedBy": "Okabe-Junya",
+    "decidedAt": "2026-08-01T06:37:29Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "9bfb67d8bca650d0e52fd9d9f5baabef8bf9954b",
+      "path": "content/en/docs/reference/glossary/dra.md",
+      "sha256": "d336447e1df737052a51dc174e171bd2a622bfaaeb166bc2d91ca53ee01ddbd7"
+    },
+    "delivered": {
+      "commit": "c95c9ad55528c0ecaea04f82c3f04562ecc98bce",
+      "path": "content/ja/docs/reference/glossary/dra.md",
+      "sha256": "9aa137aa90e31e8e14be055a62400660c1ac792fe2e791a6286fcb336d7596d9"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 1,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 1,
+    "approvals": 1
+  },
+  {
+    "id": "accepted_website_56815_ja",
+    "decision": "accepted",
+    "url": "https://github.com/kubernetes/website/pull/56815",
+    "decidedBy": "Okabe-Junya",
+    "decidedAt": "2026-08-14T18:10:13Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "9e00dd62974dd8c1e1309d631fcefba9f24d9f0a",
+      "path": "content/en/docs/tasks/administer-cluster/network-policy-provider/cilium-network-policy.md",
+      "sha256": "ffa351bf47338f6dc7c6109fd82b6989ffe4fab1ccbb93498da1602c2c855fda"
+    },
+    "delivered": {
+      "commit": "a6112d72c682b0c23aa192414e39bbbcd6ed38ad",
+      "path": "content/ja/docs/tasks/administer-cluster/network-policy-provider/cilium-network-policy.md",
+      "sha256": "dc6a2bbaa52efcb7de43b7e88a5bbc46ff1bdf372635b817fc8919c4b9af1fcd"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "approvals": 1
+  },
+  {
+    "id": "refused_agent_4166_zh",
+    "decision": "refused",
+    "url": "https://github.com/buildkite/agent/pull/4166",
+    "decidedBy": "DrJosh9000",
+    "decidedAt": "2026-08-04T01:06:11Z",
+    "licence": "MIT",
+    "repo": "buildkite/agent",
+    "source": {
+      "commit": "979ecc499aad509c73454f1ad74d281b2da4d7e5",
+      "path": "README.md",
+      "sha256": "ec8b52345344dec47faaaf05e049003160bc02e2611a93344cc0d24f346f91aa"
+    },
+    "delivered": {
+      "commit": "5ee2670e3532d72791346d268583b2377393a172",
+      "path": "README.zh-CN.md",
+      "sha256": "46ee9b76bc88e6104931473a68457a0002cee17c9625939f02ad960e4b346f2e"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 9,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 10,
+    "reason": "appears machine generated; also upkeep cost"
+  },
+  {
+    "id": "refused_awesome-reverse-engineer_1_es",
+    "decision": "refused",
+    "url": "https://github.com/ZX41R/awesome-reverse-engineering-and-malware-analysis/pull/1",
+    "decidedBy": "ZX41R",
+    "decidedAt": "2026-08-03T17:30:28Z",
+    "licence": "CC0-1.0",
+    "repo": "ZX41R/awesome-reverse-engineering-and-malware-analysis",
+    "source": {
+      "commit": "3e8a3c39b10381c69700367f726a470bd238c5dc",
+      "path": "README.md",
+      "sha256": "45e4fd9feed28f03bdfb3f147812bb69791d44c40ed4eb33794d7c2e246c55ef"
+    },
+    "delivered": {
+      "commit": "d8692e92b01bf09bb1dba1fa424a577ec67573bd",
+      "path": "README.es-ES.md",
+      "sha256": "ad797fe3df27b42f0e0d25844821b9afcd02176f484c81e510f782e1b6c05793"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 7,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 7,
+    "reason": "broken markup and links; machine translation"
+  },
+  {
+    "id": "refused_docs_13085_zh",
+    "decision": "refused",
+    "url": "https://github.com/withastro/docs/pull/13085",
+    "decidedBy": "yanthomasdev",
+    "decidedAt": "2026-01-23T12:37:39Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "e84793f5da52c808b4d5313b9834f2733bdee5f9",
+      "path": "src/content/docs/en/guides/build-with-ai.mdx",
+      "sha256": "7ae46afc69180608eb9bd3d146e5f57e6c43645dc56458e3ce630f94784b5fc9"
+    },
+    "delivered": {
+      "commit": "dea54698c51f6884f569fe7c1fa6630765a6894f",
+      "path": "src/content/docs/zh-cn/guides/build-with-ai.mdx",
+      "sha256": "40c7b9635cb5d03e5b23c3081db3fb1efff89279dfbff282af286115055616e6"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_docs_15006_es",
+    "decision": "refused",
+    "url": "https://github.com/withastro/docs/pull/15006",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-03T21:15:34Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "a83d95cfa8d1524565e4296147d4b69bc863e32c",
+      "path": "src/content/docs/en/guides/migrate-to-astro/from-hugo.mdx",
+      "sha256": "9f316e574a62de3c098c0fffd6e9ba725c28d81941cabf7048da1bf0bc260047"
+    },
+    "delivered": {
+      "commit": "c800f056c3f8153c7bad09dda0f50e06644d9f84",
+      "path": "src/content/docs/es/guides/migrate-to-astro/from-hugo.mdx",
+      "sha256": "8da14f935b200b4c2f99c93ba0216f64de153a886eb69a278ddc98c2fd2a15c0"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_docs_15035_ja",
+    "decision": "refused",
+    "url": "https://github.com/withastro/docs/pull/15035",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-02T11:16:18Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "120d31e19aa07505f378a453aa58958aebaceabd",
+      "path": "src/content/docs/en/recipes/reading-time.mdx",
+      "sha256": "84e8039f2e25e4994d606b1eaa8df67816dfcbae88146daa22663acf95e21631"
+    },
+    "delivered": {
+      "commit": "bd5839612b51567817988fadca85e359c04acdcd",
+      "path": "src/content/docs/ja/recipes/reading-time.mdx",
+      "sha256": "1fd8b65fabbef1812753b09bae54bde659dd73a56617d87f08d55a15568eaad2"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ja",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_docs_15348_pt",
+    "decision": "refused",
+    "url": "https://github.com/withastro/docs/pull/15348",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-22T20:43:57Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "a61b6181528684a5cb836d608efe05824f1115f8",
+      "path": "src/content/docs/en/guides/deploy/bithut.mdx",
+      "sha256": "30c825b4ab4123b4bb2a5f2257a2f442428a7bcfa4b0b389d855bbb8393bd9de"
+    },
+    "delivered": {
+      "commit": "3823e95e333745b6d0f5227b9a15bb1276af49a3",
+      "path": "src/content/docs/pt-br/guides/deploy/bithut.mdx",
+      "sha256": "ac75352ffcc69a7e167754a5cce9a12c265cd0e715c97c47b216bdd2882db70f"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "pt",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_docs_15385_ar",
+    "decision": "refused",
+    "url": "https://github.com/withastro/docs/pull/15385",
+    "decidedBy": "ArmandPhilippot",
+    "decidedAt": "2026-12-28T17:10:53Z",
+    "licence": "MIT",
+    "repo": "withastro/docs",
+    "source": {
+      "commit": "edce5a0975354ac50648a74549a9916c7ef343d6",
+      "path": "src/content/docs/en/guides/data-fetching.mdx",
+      "sha256": "66f60cb8d1b0a7b59c85dccf948ec069abd9b66d3287b46c24b61f886facf667"
+    },
+    "delivered": {
+      "commit": "fd76cb5e5da38dd4822b5a3447fa1271097d927b",
+      "path": "src/content/docs/ar/guides/data-fetching.mdx",
+      "sha256": "d56046c5ac529b7a08072cf46573c3bcfa7a4d2adae8a62cc3840aa49a91c90a"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "ar",
+      "minPages": 6,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 6,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_goose_9096_zh",
+    "decision": "refused",
+    "url": "https://github.com/aaif-goose/goose/pull/9096",
+    "decidedBy": "DOsinga",
+    "decidedAt": "2026-05-12T20:49:51Z",
+    "licence": "Apache-2.0",
+    "repo": "aaif-goose/goose",
+    "source": {
+      "commit": "f5fe8a1e903dda55f39714ae59778435e6a34bae",
+      "path": "README.md",
+      "sha256": "03b2d5d8b9cbda0be05a9d7506c90c135c685c6b2aae4a0b590f315cb9a37f3e"
+    },
+    "delivered": {
+      "commit": "4f41f554b69b74c6844d9a4a11b7a3441ccc36cd",
+      "path": "README.zh-CN.md",
+      "sha256": "b24c45687f8103e2adbb5874a9abc262dbe0c32b969c895c85a4ee6d5609312c"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 2,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 2,
+    "reason": "machine generated; also no prior discussion"
+  },
+  {
+    "id": "refused_starlight_4489_fa",
+    "decision": "refused",
+    "url": "https://github.com/withastro/starlight/pull/4489",
+    "decidedBy": "delucis",
+    "decidedAt": "2026-12-13T09:38:33Z",
+    "licence": "MIT",
+    "repo": "withastro/starlight",
+    "source": {
+      "commit": "36d2f081b89747570f5c5078c424df5a1cca3474",
+      "path": "docs/src/content/docs/guides/pages.mdx",
+      "sha256": "2b040fd993f8abaa794bbc64f261cc26ee9a35ca66b563a94520d245e019fda0"
+    },
+    "delivered": {
+      "commit": "e050088bc9390dfe639a8c5fde8a79eaf554d67c",
+      "path": "docs/src/content/docs/fa/guides/pages.mdx",
+      "sha256": "b9b30dcf05f038ba5ffc06b33306c45732d153f40ceb44681c3252e3a53c2890"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fa",
+      "minPages": 3,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 3,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_starlight_4490_fa",
+    "decision": "refused",
+    "url": "https://github.com/withastro/starlight/pull/4490",
+    "decidedBy": "delucis",
+    "decidedAt": "2026-12-13T09:40:05Z",
+    "licence": "MIT",
+    "repo": "withastro/starlight",
+    "source": {
+      "commit": "36d2f081b89747570f5c5078c424df5a1cca3474",
+      "path": "docs/src/content/docs/components/asides.mdx",
+      "sha256": "379bfa29009b004613eef9d08423869b5a8374101b48fbecf0134656fb42d9dc"
+    },
+    "delivered": {
+      "commit": "38d2b8de43ea8b88be5a6458bb468b9a44f4c808",
+      "path": "docs/src/content/docs/fa/components/asides.mdx",
+      "sha256": "7608d71913a32db7f61ac3952acc31ceabef1a93b1015fa52d600cccf24a9017"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fa",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_starlight_4491_fa",
+    "decision": "refused",
+    "url": "https://github.com/withastro/starlight/pull/4491",
+    "decidedBy": "delucis",
+    "decidedAt": "2026-12-13T09:41:33Z",
+    "licence": "MIT",
+    "repo": "withastro/starlight",
+    "source": {
+      "commit": "36d2f081b89747570f5c5078c424df5a1cca3474",
+      "path": "docs/src/content/docs/components/card-grids.mdx",
+      "sha256": "a1839afe0568991f334b01629512e3254c2be47df9cd9dd6fecac13e3dccdcba"
+    },
+    "delivered": {
+      "commit": "5e5971a3f554aaaa06ee9a8b269c67e2447d7c0e",
+      "path": "docs/src/content/docs/fa/components/card-grids.mdx",
+      "sha256": "628d62cea46f0024e7f0870ea939c03b76b9add6df08a1bf9ef735521d3aabea"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fa",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_starlight_4492_fa",
+    "decision": "refused",
+    "url": "https://github.com/withastro/starlight/pull/4492",
+    "decidedBy": "delucis",
+    "decidedAt": "2026-12-13T09:42:56Z",
+    "licence": "MIT",
+    "repo": "withastro/starlight",
+    "source": {
+      "commit": "36d2f081b89747570f5c5078c424df5a1cca3474",
+      "path": "docs/src/content/docs/components/file-tree.mdx",
+      "sha256": "435a5a3dcfe73c5123edd7ec3bb8088308d0d8ca8ac7a50ef22f3a71007a8fd9"
+    },
+    "delivered": {
+      "commit": "c8d440895a73d424435c75c6e15b6ec038a7983b",
+      "path": "docs/src/content/docs/fa/components/file-tree.mdx",
+      "sha256": "8d2622a76155f5698fbcab54c6af083547ce682d1ace2455f1b9cd8c76c84b33"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fa",
+      "minPages": 4,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 4,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_starlight_4493_fa",
+    "decision": "refused",
+    "url": "https://github.com/withastro/starlight/pull/4493",
+    "decidedBy": "delucis",
+    "decidedAt": "2026-12-13T09:44:03Z",
+    "licence": "MIT",
+    "repo": "withastro/starlight",
+    "source": {
+      "commit": "36d2f081b89747570f5c5078c424df5a1cca3474",
+      "path": "docs/src/content/docs/components/tabs.mdx",
+      "sha256": "5b8a21e92a9652d0f6c4ad586bdb535abfa399a1f2f4755570704f2f79cf4873"
+    },
+    "delivered": {
+      "commit": "38aca5a518b9c5da6079bacd13ae6c3691b708bc",
+      "path": "docs/src/content/docs/fa/components/tabs.mdx",
+      "sha256": "70097fd5f1a5717eb5be7a2f366c55f9826af180aaf4e22911e3551bd196c0d6"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "fa",
+      "minPages": 5,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 5,
+    "reason": "machine translation not accepted"
+  },
+  {
+    "id": "refused_vault-cortex_409_es",
+    "decision": "refused",
+    "url": "https://github.com/aliasunder/vault-cortex/pull/409",
+    "decidedBy": "aliasunder",
+    "decidedAt": "2026-08-06T04:23:51Z",
+    "licence": "MIT",
+    "repo": "aliasunder/vault-cortex",
+    "source": {
+      "commit": "b3a35e4322e3ec17d931645d7d4062fe444726d2",
+      "path": "README.md",
+      "sha256": "53a9018690689d4ed7dd6e6b36753cfcb6ed62f734860e95d7de61bafdf68fb7"
+    },
+    "delivered": {
+      "commit": "dceeb6e4c7f91595a11de12d655a9f024c3a6d37",
+      "path": "README.es-ES.md",
+      "sha256": "8c862fb23346cebd730a77a10e891239c885b86a8ea661a556221bbad2f8b837"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "es",
+      "minPages": 22,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 22,
+    "reason": "unreviewed machine output; broken internal links"
+  },
+  {
+    "id": "refused_website_36037_zh",
+    "decision": "refused",
+    "url": "https://github.com/kubernetes/website/pull/36037",
+    "decidedBy": "Sea-n",
+    "decidedAt": "2022-08-28T12:37:50Z",
+    "licence": "CC-BY-4.0",
+    "repo": "kubernetes/website",
+    "source": {
+      "commit": "1cdf20440c51065d4e4b6943d761f2188cf3c69d",
+      "path": "content/en/blog/_posts/2016-06-00-Illustrated-Childrens-Guide-To-Kubernetes.md",
+      "sha256": "cf19890f30060794488ef59447435cf7f3bc1580aa30fae54d9ecf80235cc5f8"
+    },
+    "delivered": {
+      "commit": "3fb097eb9f4d62d12621f543122226337ab38ca3",
+      "path": "content/zh-cn/blog/_posts/2016-06-00-Illustrated-Childrens-Guide-To-Kubernetes.md",
+      "sha256": "2a209c83c3b6aaff3a252bb8aadc16c9f78736bb0d94832a56441a4cc6d3049a"
+    },
+    "condition": {
+      "kind": "document.translation",
+      "lang": "zh",
+      "minPages": 1,
+      "maxUntranslatedSegments": 0
+    },
+    "deliveredPages": 1,
+    "reason": "low quality, not proofread"
+  }
+]
