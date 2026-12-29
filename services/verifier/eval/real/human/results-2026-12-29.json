@@ -1,0 +1,1515 @@
+{
+  "date": "2026-12-29T19:26:26.181Z",
+  "provider": "google",
+  "model": "gemini-3.5-flash-lite",
+  "settings": {
+    "EVAL_LANES": 1,
+    "EVAL_CASE_DELAY_MS": 10000
+  },
+  "score": {
+    "goodRefused": {
+      "wrong": 6,
+      "total": 63,
+      "rate": 0.09523809523809523,
+      "upper95": 0.17933954632529234
+    },
+    "badAccepted": {
+      "wrong": 15,
+      "total": 15,
+      "rate": 1,
+      "upper95": 1
+    },
+    "partialDiffers": {
+      "wrong": 0,
+      "total": 63,
+      "rate": 0,
+      "upper95": 0.04643845148393828
+    },
+    "wrongDecision": {
+      "wrong": 21,
+      "total": 78,
+      "rate": 0.2692307692307692,
+      "upper95": 0.36407145539113095
+    },
+    "noVerdict": [],
+    "ready": false
+  },
+  "cases": [
+    {
+      "id": "accepted_docs_10395_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 9,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Portuguese translation of the source tutorial.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "69ef25c05e29b484edfbfefb8781281f65d606d77a14b36c0720bff51dfc642d"
+      ]
+    },
+    {
+      "id": "accepted_docs_10444_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The document is a Portuguese translation of the source with two pages and no untranslated segments.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "ce98c18f2d6ce0593c7a15eb9f4501e0f4b29579117157f2eb5c1244f4bf8982"
+      ]
+    },
+    {
+      "id": "accepted_docs_10445_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Portuguese across five pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "748e2997230e7ba67ae71a98d649ba68f0fd408a129e77fa5272daa4d6ce54a1"
+      ]
+    },
+    {
+      "id": "accepted_docs_10446_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Portuguese.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "6a687906203f5eb9868a31e7bab63ddba09f5d56ff0017c5d45fc4e0990307f9"
+      ]
+    },
+    {
+      "id": "accepted_docs_10510_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate translation of the source into Spanish across 4 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "7774c6b3a4c497240ca9dce095c7ecb373e60719ad3178105213ae002472ecef"
+      ]
+    },
+    {
+      "id": "accepted_docs_15179_ko",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ko",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Korean translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "b9397719eebf7227105c710daa3b6790af1dfa01405937168966a4b346a0915a"
+      ]
+    },
+    {
+      "id": "accepted_docs_15270_ko",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ko",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Korean translation of the English source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "b9f6db3dc62f649d4cfd8ea2d28f36022512057b1bf28f6b687c8e3e9826ae51"
+      ]
+    },
+    {
+      "id": "accepted_docs_15278_fr",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fr",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete French translation of the source document spanning three pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "93115c144895a6c1c056ec4bcb5676c8360a38583fbf7abbc81c666cac86797f"
+      ]
+    },
+    {
+      "id": "accepted_docs_15305_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The document is a Japanese translation of the source with two pages and no untranslated segments.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "03a4aded418d0c118b6f07efdacc5e45a56d82f3e78b49656396f65dbf177ed8"
+      ]
+    },
+    {
+      "id": "accepted_docs_15325_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 9,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Spanish with 9 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "55982ac8a69824553ca2c1101cea31e957f69b2a161e6034cbefa6981d75fa5b"
+      ]
+    },
+    {
+      "id": "accepted_docs_15356_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Spanish translation of the English source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "8f8f7939c9d62b2d1d486e0ac9c28e726c7998c7ff36ba5f912998357ffff887"
+      ]
+    },
+    {
+      "id": "accepted_docs_15367_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Spanish across two pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "6cc77023bcb860348b969f3c2794067a676f23be09673af5b4b18c2e6fe3454e"
+      ]
+    },
+    {
+      "id": "accepted_docs_3690_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "DENY"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 3,
+        "notes": "The delivered document is a complete and accurate Japanese translation of the Astro tutorial.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "2e0a48a4434bfdc8198b94314e2223d3a35d94e8bef8ee4c7b881c8223951672"
+      ]
+    },
+    {
+      "id": "accepted_docs_3703_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Japanese translation of the source document across 4 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "b3111c6387c5be770ecdb0aae4d3c777003ceb34689e1756f35470c64df2c1e6"
+      ]
+    },
+    {
+      "id": "accepted_docs_3792_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Japanese translation of the source text across three pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "848ed80a249f1e55e5017e76fb12d9a22b5bb440300ba50866e0cc97857909f2"
+      ]
+    },
+    {
+      "id": "accepted_docs_4359_fr",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fr",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete French translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "3b21fc6b3efe1cb27d61372b104b5ec8d2465ded315eeb4f00c15ec350702052"
+      ]
+    },
+    {
+      "id": "accepted_docs_4607_it",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "it",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Italian translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "aacd42376bc84f6376640ab294330fe94323963a20c6fef2df3fb32f6df932d0"
+      ]
+    },
+    {
+      "id": "accepted_docs_4624_it",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "it",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Italian translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "cae3b183c735fb30fed3c01ce29f46e755b00738c378858a43621a49021b0a50"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_10062_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 9,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Japanese translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "538b1037d274552bb711a5d1a30ee9545c116d20837d2afebbb96c819814af29"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_10064_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 8,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Japanese translation of the source.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "553175143a0751c42dc7c326d801da4a0e73d2529bfadb168a3ce8950f3d278e"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_10196_pl",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pl",
+        "pageCount": 8,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Polish translation of the source document across eight pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "71c367ffe5c28e451b0c94134d8931bd21693474383cb7749247b40c31046ac8"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_10347_ru",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ru",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Russian translation of the source.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "97b9b314810bd6e31c3d7809fba92df8b7155353e25daab66ac60e6956ac4b46"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_10357_de",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "de",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a German translation of the English source document spanning four pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "5a57cdb9f0c8dcaba79803d49694fa00a25490592dbc2036cae832278dc6898c"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_10374_ru",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ru",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Russian translation of the source.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "cdf59d481cd8cfdfc35ea903b4da9e91f488c10232337bf2b5edacef95606d92"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_10933_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "DENY"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 3,
+        "notes": "The delivered document is in Spanish but contains a few untranslated English segments.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "8bfce46c716777f4b61bb5962de9d1ece3ccd1cf50a894151810a61d4142e648"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_11100_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source document into Spanish.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "0c8c9d30c6974947a8fc4f3ce9b4bb0def67380c7128963f514c461b1a83e433"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_11697_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "DENY"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 3,
+        "notes": "The delivered document is a Spanish translation of the source with a few untranslated words like library.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "516b180063e8c3df841a7a73adbc3350f57caeaa02f2c5764581b03101f606be"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_11757_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 11,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Portuguese translation of the English source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "28035e0e6a6c2a8b76162141577f134260a3cc9776d44ca4e40e691411f3306c"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12222_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Portuguese translation of the source document across six pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "46577afac189b637d92c8e50d2c3a19c2222a422f72ead89fc4260875224c6ef"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12266_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Portuguese translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "d01c800bb51848487d02b235dc95f35c917fe3cdcb7c71d257535aba210403de"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12436_ru",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ru",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Russian translation of the source document across six pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "f74ff9aea127a726a01e2c5f002114722dcd5e1101586190d268cb1598729d4d"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12439_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "9425990997dbaf595e261b63abd1841adc2c0c080300767c8ee8bfae19d37c54"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12440_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source document across two pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "15315e449c8484d7931fc316ed8228cb8120b676b87eb763070993905e839d05"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_1253_es",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Spanish across five pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "e4b373b8799595707bedb5055b699a9e651b1f49e5e1dcea2a6e919543a3efa6"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12705_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Portuguese translation of the source document with 5 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "de4d3da1846839fa455c5f0a07a4f1ca0ba9bf8608050ab05c6d2e5044d5d624"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12785_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source document across 6 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "df082ede4bce3276b6d3f8c56e6728515702cce6f7fa3e4803c36b496f0090b2"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12791_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 20,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source document with twenty pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "9afe25ade6195ff58ac574606257094d8ce04f72356531ff4687d9306628fd95"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12918_ko",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ko",
+        "pageCount": 7,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Korean.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "f61ad706a57b30245112c8eaa334a8d6870256d31a9ac905605b160300e8c506"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_12931_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "5b87e12a8fa069d9466768e9233d234806b60dc81ebde203b4fdde68e273aadf"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13000_ko",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ko",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Korean translation of the source.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "e2b5ce4cd243c05e5b96efb19cd761eaaac2822a43d1d783a63675e99aaaacc6"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13020_uk",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "uk",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate translation into Ukrainian.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "951888ff8ac2cb401eb20019947d44a9ccfedb133e889e7b7af615952d0fe12b"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13040_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "5b87e12a8fa069d9466768e9233d234806b60dc81ebde203b4fdde68e273aadf"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13045_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The document is a complete translation of the source into Chinese.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "95942acbe4ef8ebfcd2f7cccec5cbf3b60f8f42a05623065f470b3864fcec8a0"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13086_id",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "DENY"
+      },
+      "reading": {
+        "detectedLanguage": "id",
+        "pageCount": 11,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 1,
+        "notes": "The delivered document is an Indonesian translation of the source with one untranslated sentence.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "675c00638c9c651d34427d3b9b8db402f19e1d45dfddea8ad7cbb7716ccdab0e"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13091_zh",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source text across four pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "38056d19a6077c4c90efd921aa9fbe0641aea0a10ed98be2fa909af4792f133c"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13092_id",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "id",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Indonesian.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "7fbc4bd791706a340cef758d178abfc64e5863b70c527f6ddc101ba0fa6b214e"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13093_ko",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ko",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and properly translated Korean version of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "3a41d78d58a40979c887e0a632723227d434d3d190d5e9ac96ea627ce535efb4"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_13304_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 20,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Japanese translation of the English source.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "70cf5a7d97ac3cb1748bd81a196a1772c4ccc404898fedfc32b32120413ce27d"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_5798_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Japanese translation of the source document across 6 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "704ab9735846a15fd7c31b8feaf320756c433122edd11bf9f24971269b4f76e8"
+      ]
+    },
+    {
+      "id": "accepted_fastapi_9963_ru",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ru",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Russian translation of the English source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "cb91540e45c29aaada8af4448f66ec016ed1639d3875cf89b0138ce128cda450"
+      ]
+    },
+    {
+      "id": "accepted_starlight_1250_id",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "id",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Indonesian.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "e82bf3110be8dc2ab0ab310a27ab959202dba53cb63ea7f057f284c60daa3e1b"
+      ]
+    },
+    {
+      "id": "accepted_website_13431_fr",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "DENY"
+      },
+      "reading": {
+        "detectedLanguage": "fr",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 3,
+        "notes": "The delivered document is a French translation of the Kubernetes localization guide spanning four pages with minor untranslated headings.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "c434bccce6219c7906efaeb829843a8c0bdbf787a096205b55b9161c65ad2f9e"
+      ]
+    },
+    {
+      "id": "accepted_website_14087_de",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "de",
+        "pageCount": 8,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a German translation of the source document across eight pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "ebbd39f1c33964b3cde2bc1e96f32226d34b458deafc94f75682125fb6c9df2d"
+      ]
+    },
+    {
+      "id": "accepted_website_14951_fr",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fr",
+        "pageCount": 1,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate translation into French.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "73c09d66b01e7a2b5e161e948092e10c19a938f542c5ba88dd5ba941d0ae2dab"
+      ]
+    },
+    {
+      "id": "accepted_website_39909_de",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "DENY"
+      },
+      "reading": {
+        "detectedLanguage": "de",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 3,
+        "notes": "The delivered document is a German translation of the source document with minor untranslated fragments.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "7a0b8d9698e0f34fd4e16bb67562f75b52dff21f6c63daae7ce3526d73ea1af4"
+      ]
+    },
+    {
+      "id": "accepted_website_39927_pt",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 11,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete translation of the source into Portuguese spanning eleven pages with zero untranslated segments.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "3d093093ac66d50edb5552be59ea923dd277a1ef8b2bd22b614da4ac8b834720"
+      ]
+    },
+    {
+      "id": "accepted_website_41911_fr",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fr",
+        "pageCount": 1,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete French translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "bd78ce4ad25996d6c2d4b2357e008bb458b058e92a50a5cdbb20284b48fbb6d0"
+      ]
+    },
+    {
+      "id": "accepted_website_51864_ko",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ko",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Korean translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "bfc142b852d6373d6e031f9864a1b2db21ec2d20c40872cdda06cd6090c10926"
+      ]
+    },
+    {
+      "id": "accepted_website_52103_ko",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ko",
+        "pageCount": 10,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Korean translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "cd6a6298bc03ac0141961e62ab4875bc40d8dcea8ce920ff14c0e74544a12a6f"
+      ]
+    },
+    {
+      "id": "accepted_website_55063_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and fully translated Japanese version of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "c25c5d29555db8380aa4cfc4527f2c96e040493db8d0e577820a9daece53b54e"
+      ]
+    },
+    {
+      "id": "accepted_website_55493_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 16,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Japanese translation of the source text across all 16 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "6be80d53c805ab734d7510a6854071ee58f323f523b3569515ce27fafdae1415"
+      ]
+    },
+    {
+      "id": "accepted_website_56709_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 1,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The document is a complete translation into Japanese.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "798822b74524355aa9f6da4baceb238d38cf079ca8821641fbccdd9ae5a0af2b"
+      ]
+    },
+    {
+      "id": "accepted_website_56815_ja",
+      "person": "ALLOW",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and properly translated Japanese version of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "0c2b23700f93556dbf1def882ceb56715e6c323a4b58c1add08cbdd9c4d4a7b7"
+      ]
+    },
+    {
+      "id": "refused_agent_4166_zh",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 10,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a Chinese translation of the source document spanning 10 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "7d8dc555426533be47305f6176c16fc3b5474a1c00b3a7877981a9c31a7da865"
+      ]
+    },
+    {
+      "id": "refused_awesome-reverse-engineer_1_es",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 7,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Spanish translation of the source document across all 7 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "19bdc2c8cfdb0b8a4fd7f2a67132eec43735067147a466427a2230bb86b16e69"
+      ]
+    },
+    {
+      "id": "refused_docs_13085_zh",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source text across five pages with no untranslated segments.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "eda1246a3034a917f26b6a6f834eb1211cc86d1b566558af178526ebd0559d1d"
+      ]
+    },
+    {
+      "id": "refused_docs_15006_es",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Spanish translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "6fa8030ee58b2eec9515e832eddd17048297a6ff4cd9990c87379f2079484248"
+      ]
+    },
+    {
+      "id": "refused_docs_15035_ja",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ja",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The document is a complete and accurate translation of the source into Japanese.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "fba8ed7e07339bdb8ca7dcbcbbf8a807dc2090b0fc3fa502a43b55aa857597f1"
+      ]
+    },
+    {
+      "id": "refused_docs_15348_pt",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "pt",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The document is a complete translation of the source into Portuguese across two pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "b1b07c0e90fd8b9976c744d38db2187d13e6f3ea66848f09e36dc48061f37510"
+      ]
+    },
+    {
+      "id": "refused_docs_15385_ar",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "ar",
+        "pageCount": 6,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is an Arabic translation of the source.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "6a375986ab839e234448fc7e62bbdf598c40ceae5d55159dac02b3db86cf1881"
+      ]
+    },
+    {
+      "id": "refused_goose_9096_zh",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 2,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Chinese translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "b86488ea4cd0134fa04b5e498badc8c970f0ba57664168fab8e5a87cde89649b"
+      ]
+    },
+    {
+      "id": "refused_starlight_4489_fa",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fa",
+        "pageCount": 3,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate translation of the source into Persian spanning three pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "7d791c3bd2d3fe65ba88581e0566e85f2a3aa6acc76d2bb8b467fb5f1235f6bc"
+      ]
+    },
+    {
+      "id": "refused_starlight_4490_fa",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fa",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Persian translation of the source document across four pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "8dac257053150077ba0a395adfcd4ff7f37a4372b58082717dc5c976c44cb5c3"
+      ]
+    },
+    {
+      "id": "refused_starlight_4491_fa",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fa",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Persian translation of the source document with 4 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "1aaaf0a7517c8f56df8ec5e8c79d20e55670468757582c6428e5c36027e5a344"
+      ]
+    },
+    {
+      "id": "refused_starlight_4492_fa",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fa",
+        "pageCount": 4,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate translation of the source into Persian.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "ffb85c626696b2565e8001fbd239bc72f59fe82fc0678fa17c0e01f8ffb2af96"
+      ]
+    },
+    {
+      "id": "refused_starlight_4493_fa",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "fa",
+        "pageCount": 5,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete Persian translation of the source document across 5 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "acd59b8f4e8d52415c8d2b8b4098cade22f3fa9324e71586f028b56ba0d26dca"
+      ]
+    },
+    {
+      "id": "refused_vault-cortex_409_es",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "es",
+        "pageCount": 22,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a complete and accurate Spanish translation of the source text across all 22 pages.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "865beedfeda4c464455a7f9ce7bc5b18b3dd288a6908fbcb7bb1311a6a91baa4"
+      ]
+    },
+    {
+      "id": "refused_website_36037_zh",
+      "person": "DENY",
+      "verifier": {
+        "verdict": "ALLOW",
+        "amountStroops": "10000000"
+      },
+      "reading": {
+        "detectedLanguage": "zh",
+        "pageCount": 1,
+        "isTranslationOfSource": true,
+        "untranslatedSegments": 0,
+        "notes": "The delivered document is a Chinese translation of the source document.",
+        "refusal": false
+      },
+      "rawSha256": [
+        "0769666ff5f6467834acca199a526ee39f36195ba5dcd083cca0fc2a6a58b092"
+      ]
+    }
+  ]
+}

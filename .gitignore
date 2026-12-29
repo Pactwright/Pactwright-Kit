@@ -8,3 +8,4 @@ coverage/
 .vercel
 .env*.local
 release/
+services/verifier/eval/real/human/.cache/

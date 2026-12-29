@@ -16,7 +16,8 @@ export interface RealCase {
   /** Rendered source document, or null when the buyer supplied none. */
   source: string | null;
   delivered: string;
-  truth: DocumentTranslationReading;
+  /** Only the fields known for certain; people's decisions (`human/`) come without a reading. */
+  truth: Partial<DocumentTranslationReading>;
   expected: { verdict: "ALLOW" | "DENY"; amountStroops?: string };
 }
 
