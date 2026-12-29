@@ -27,8 +27,9 @@ if (!process.argv.includes("--dry-run")) {
   const baseUrl = env("LLM_BASE_URL");
   const adapter = new ProviderNeutralLLMAdapter({ provider, modelId, apiKey, ...(effort ? { effort } : {}), ...(baseUrl ? { baseUrl } : {}) });
 
-  // A few jobs at a time, so a run takes about a minute.
-  const lanes = Math.max(1, Number(env("EVAL_LANES") ?? 4));
+  // One job at a time with a pause: four at once hit the provider's rate limit (HTTP 429).
+  const lanes = Math.max(1, Number(env("EVAL_LANES") ?? 1));
+  process.env.EVAL_CASE_DELAY_MS ??= "10000";
   const shards = Array.from({ length: lanes }, (_, lane) => cases.filter((_, i) => i % lanes === lane));
   const meta = { provider, model: modelId, ...(effort ? { effort } : {}) };
   const reports = await Promise.all(shards.map((shard: RealCase[]) => runRealModelEval(adapter, meta, shard)));
