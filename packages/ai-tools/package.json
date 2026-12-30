@@ -39,11 +39,11 @@
     "dist"
   ],
   "devDependencies": {
-    "@langchain/core": "1.5.5",
-    "@openai/agents": "0.23.2",
+    "@langchain/core": "1.5.7",
+    "@openai/agents": "0.25.0",
     "@pactwright-kit/seller": "workspace:*",
     "@pactwright-kit/testing": "workspace:*",
-    "ai": "7.1.7",
+    "ai": "7.1.21",
     "hono": "^4.13.23"
   },
   "peerDependencies": {
