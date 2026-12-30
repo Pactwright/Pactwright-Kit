@@ -13,7 +13,7 @@
     "build:vercel": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
+    "@hono/node-server": "^2.2.0",
     "@pactwright-kit/core": "workspace:*",
     "@pactwright-kit/seller": "workspace:*",
     "@x402/core": "2.31.0",
